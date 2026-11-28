@@ -206,16 +206,22 @@ The present contribution is a bounded method and provisional synthesis, not an e
 
 The first filing pass confirmed four of the five initial figures and superseded the fifth; later passes and review can still correct numbers or change the case-study framing. Failure to authenticate the anchor must produce an evidence-gap analysis, not a modeled company result. Failure of the six-month hypothesis is a valid finding. Future results should distinguish task price, workload growth, model substitution, provider allocation and facility intensity rather than report one efficiency score.
 
-Still unknown after the first literature tranche ([S7](../research/LITERATURE-TRANCHE-01.md#s7)): any measured distribution of open/closed lags at any of the three clocks; open-weight results under protocols matched to frontier results; dollar cost and energy per successful task for any current model; whether token-efficiency gains offset rising test-time budgets; and any identified AI price elasticity.
+Still unknown after the first literature tranche ([S7](../research/LITERATURE-TRANCHE-01.md#s7)) and Phase 1:
+- a benchmark-clock distribution on a primary task set with enough frontier references to label (Phase 1 reaches a label only on the secondary agent set, and that label is fragile);
+- any workload- or commercial-clock lag;
+- dollar cost and energy per successful task for any current model;
+- whether token-efficiency gains offset rising test-time budgets;
+- any identified AI price elasticity.
 
 **Questions for review.** Each question points to the record a reviewer would check.
 
 | Area | Question | Where to check |
 | --- | --- | --- |
-| Filing evidence | Do the W1 dispositions hold, and is a four-quarter comparison across the 2026 change in expense composition defensible? (Capture authenticity was attested by the author on 2026-11-28.) | [W1 §8–10](../research/W1-FILING-RECONSTRUCTION.md#w1-claims), `evidence.html#claims` |
+| Filing evidence | The author's financial review confirmed the W1 dispositions on 2026-11-28. Does an independent reviewer agree, including the four-quarter comparison across the 2026 change in expense composition? | [W1 §8–10](../research/W1-FILING-RECONSTRUCTION.md#w1-claims), `evidence.html#claims` |
 | Commitments | Is treating the conditional $186.2B as a characteristic rather than a component the right reading? Should Nscale and Fluidstack enter the provider cohort? | [W1 §5–6](../research/W1-FILING-RECONSTRUCTION.md#w1-commitments), `providers.html` |
-| Rubrics | Rubric `0.4.0` was adopted on 2026-11-28. Once Phase 1 data arrive, do the size-dependent margin and the single-harness rule leave enough comparable pairs? | [Rubric 0.4.0](../research/WORKLOAD-RUBRICS.md#selections) |
-| Equivalency | Are the three clocks and the separate “not comparable” status the right structure for P04? | [Tranche 01 S1](../research/LITERATURE-TRANCHE-01.md#s1) |
+| Rubrics | Rubric `0.4.1` requires five references for a label and ends follow-up when a source stops publishing. The banking secondary set reads "refuted" on two matches: should a minimum number of matches, or of references followed for six months, also be required? | [Agent tranche §3–4](../research/PHASE1-AGENT-HISTORY.md#ph1a-issues), [rubric change log](../research/WORKLOAD-RUBRICS.md#change-log) |
+| Equivalency | Are the three clocks and the separate “not comparable” status the right structure for P04? Is dating open models by weight availability, and counting only released checkpoints (the Qwen 3.8 Max case), right? | [Tranche 01 S1](../research/LITERATURE-TRANCHE-01.md#s1), [agent tranche §1](../research/PHASE1-AGENT-HISTORY.md#ph1a-method), `equivalency.html` |
+| Own runs | Is the Phase 2 Stage A model list right, and should own coding runs move to SWE-Bench Pro V2 (642 validated tasks, locked protocol)? | [Phase 2 plan §3, §6](../research/PHASE2-RUN-PLAN.md#ph2-models) |
 | Demand | Is the successful-task own-price elasticity the right estimand? Should the scenarios add a capacity-constrained regime? | [W4 note](../research/W4-DEMAND-IDENTIFICATION.md#w4-review) |
 | Model | Are the indexed presets and the threshold explorer clear about what they are not? | [Data dictionary](../DATA-DICTIONARY.md), `rebound.html` |
 | Stress triggers | Are the illustrative 60% triggers useful, given that the reported history crosses one during a ramp? | [W1 §7](../research/W1-FILING-RECONSTRUCTION.md#w1-stress), `uncertainty.html` |
@@ -252,6 +258,17 @@ The following references are stable **discovery records**, not claims of complet
 **v0.4 intake update, 2026-11-28:** Requested text intake complete; claim reconciliation pending. PDF retrieval waived by author; non-analytical demo shell authorized and revised specification/plan/backlog separately approved. Evidence cutoff stays 2026-11-27; analytical release is not approved.
 
 **v0.4 W1 update, 2026-11-28:** Text-based filing reconstruction: located passages and line locators for all initial company claims; 22 derived checks pass; CL-005 superseded by CL-020; new claims CL-020–CL-025; P02/P03/P05/P06/P09 revised. All company claims remain unverified pending origin authentication and financial review.
+
+**v0.4 review snapshot r2, 2026-11-28:** The git tag `v0.4-review.2` pins the commit containing this entry. PDFs of this reader and the evidence room, printed from that commit with every repository link pointing at the tag, are published under `docs/snapshots/v0.4-review.2/` with SHA-256 checksums. Changes since r1:
+- the author's decisions;
+- rubric `0.4.0`, then `0.4.1`;
+- the Phase 1 benchmark clocks (CL-055–CL-058) and the live F03 view;
+- the frozen `ffx-0.4` extraction set;
+- the recorded financial review, with the 15 company claims now `verified`;
+- the Phase 2 plan, with spend approved and nothing run;
+- the lab design-system presentation.
+
+Review comments should cite r2. This is still a review draft, not an analytical release.
 
 **v0.4 Phase 2 preparation, 2026-11-28:** Extraction runner and scorer for `ffx-0.4` (rubric §3, T5, T6), a model registry with every entry unconfirmed, a staged run plan with ceilings, and data requests for SWE-Bench Pro and Terminal-Bench. Nothing has run and nothing has been spent. SWE-Bench Pro V2 (642 tasks, locked protocol) is noted and proposed for own coding runs in `0.4.2`.
 
