@@ -19,7 +19,7 @@
     "median_days": 97,
     "median_months": 3.19,
     "ci_lower_months": 2.07,
-    "ci_upper_months": 4.86,
+    "ci_upper_months": 6.34,
     "within_6_months": 4,
     "adopted_rule_label": "consistent"
   },

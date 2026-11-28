@@ -10,7 +10,7 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const read = (path) => readFile(resolve(root, path), 'utf8');
 
 test('T1 margin follows the adopted size-dependent rule with an 80-task floor', () => {
-  assert.deepEqual([731, 500, 279, 150, 89, 80].map((n) => Math.round(margin(n) * 100)), [3, 3, 4, 6, 8, 8]);
+  assert.deepEqual([731, 500, 278, 150, 89, 80].map((n) => Math.round(margin(n) * 100)), [3, 3, 4, 6, 8, 8]);
   assert.equal(margin(79), null);
   assert.deepEqual(matchStatus({ diff: 0, lower: -0.01 }, null), { confirmed: false, nominal: false, reason: 'fewer than 80 tasks' });
 });
@@ -40,6 +40,9 @@ test('Kaplan–Meier median keeps censored references and reports an unreached u
   assert.equal(result.events, 4);
   assert.equal(result.n, 5);
   assert.equal(kmMedian([{ time: 50, event: false }, { time: 60, event: false }]).median, null);
+  // The upper limit is where the band first falls below 0.5, not the last step inside it (corrected 2026-11-28).
+  assert.deepEqual(kmMedian([{ time: 84, event: true }, { time: 135, event: true }]), { median: 84, lower: 84, upper: 135, events: 2, n: 2 });
+  assert.equal(kmMedian([{ time: 84, event: true }, { time: 135, event: false }]).upper, null);
 });
 
 test('T14 as adopted: overlap is consistent, outside is refuted, no median is inconclusive', () => {

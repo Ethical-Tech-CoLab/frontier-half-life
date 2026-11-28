@@ -61,16 +61,14 @@ export function kaplanMeier(observations) {
   return steps;
 }
 
-// Median and Brookmeyer–Crowley 95% interval: times where |S(t) − 0.5| ≤ 1.96·SE(t).
+// Median and Brookmeyer–Crowley 95% interval (plain scale): the times t with |S(t) − 0.5| ≤ 1.96·SE(t).
+// S is a step function, so the lower limit is the first event time where S − 1.96·SE ≤ 0.5 and the
+// upper limit is the first event time where S + 1.96·SE < 0.5 (null when that never happens: "not reached").
 export function kmMedian(observations) {
-  const steps = kaplanMeier(observations);
+  const steps = kaplanMeier(observations).map((step) => ({ ...step, se: step.survival === 0 ? 0 : step.se }));
   const median = steps.find((step) => step.survival <= 0.5)?.time ?? null;
-  const inside = steps.filter((step) => Number.isFinite(step.se) && Math.abs(step.survival - 0.5) <= Z_TWO_SIDED_95 * step.se);
-  const last = steps.at(-1);
-  const lower = inside.length ? inside[0].time : median;
-  // If S never falls clearly below 0.5 within follow-up, the upper bound is not reached.
-  const upperReached = last && last.survival < 0.5 && !(Number.isFinite(last.se) && Math.abs(last.survival - 0.5) <= Z_TWO_SIDED_95 * last.se);
-  const upper = upperReached ? (inside.at(-1)?.time ?? median) : null;
+  const lower = steps.find((step) => step.survival - Z_TWO_SIDED_95 * step.se <= 0.5)?.time ?? null;
+  const upper = steps.find((step) => step.survival + Z_TWO_SIDED_95 * step.se < 0.5)?.time ?? null;
   return { median, lower, upper, events: observations.filter((o) => o.event).length, n: observations.length };
 }
 
