@@ -59,9 +59,11 @@ uncalibrated scenarios computed in the browser by the shared task-energy model.
   as hatched bars, the banking sensitivity collapsed, and the workload and
   commercial clocks stated as not evaluated.
 - Views whose figures are still planned (impacts) are explicitly unavailable.
-- Navigation collapses into the menu at 1240px and below, and the masthead
-  subtitle hides below 1360px, so eight items never overlap or truncate the
-  project name (measured in headless Chrome).
+- Navigation is Overview · Paper · Evidence · **Dashboard ▾** (the five views) ·
+  Research docs, following the lab's Portfolio dropdown. It collapses into the
+  menu at 1100px and below; above that, the wordmark, subtitle, links, CTA and
+  theme picker fit one row without overlap (measured in headless Chrome at 1101,
+  1440 and 390px).
 
 ## Rebound lab model and static fallback
 
@@ -85,6 +87,23 @@ optional maintenance command; serving `docs/` requires no build or dependencies.
 The reader renders the manuscript; it never maintains a separate copy of it.
 
 ## Design and theme provenance
+
+**Lab design system (2026-11-28).** The CoLab presets follow the Ethical Tech CoLab
+design system and its replication checklist
+([DESIGN-SYSTEM.md at ae3d37d](https://github.com/Ethical-Tech-CoLab/website/blob/ae3d37df1e661c03db4c9e1d04a7547eabcdb9c0/docs/DESIGN-SYSTEM.md),
+open pull request #60 in the website repository; re-check when it merges):
+
+| Lab spec | Here |
+| --- | --- |
+| §1 tokens: ground, surface, card, lime/olive accent, violet glow, purple hairlines, chart steps | Same values in `themes.mjs` (`--line`, `--line-strong`, `--glow-2`, `--chart-*`). Muted text stays contrast-adjusted rather than the lab's 52% alpha |
+| §2 Bebas Neue 400 display; Space Mono 400/700 normal and italic | Self-hosted; italics copied from the lab's font set |
+| §3 grain, aura | CoLab presets only. Aura pools are pre-mixed with the ground and tested so text keeps 4.5:1 on the worst case; grain strength is baked into the image. **No photographic ground**: the lab's NYU photograph is not reused for a project site |
+| §5.1 sticky glass header (62% ground, blur 14px), Space Mono wordmark (14px, bold, .18em), muted → foreground pills, no accent fill for the current page, accent CTA with hover scale and 550ms sweep, Portfolio-style dropdown with keyboard disclosure | Implemented. The current page also gets a thin underline so its state does not rely on colour alone. The dropdown opens on fine-pointer hover or Enter/Space, and closes on Escape (focus returns), outside pointer-down, focus loss or link activation. Before or without JavaScript it opens on hover and focus-within |
+| §5.2 cohort-card tilt: perspective 900px, ±7°, spring 170/16/0.5, directional white sheen, glow shadow, focus-within static highlight | The three overview cards (`assets/js/tilt.mjs`). No rotation on touch, coarse pointers or reduced motion; coordinates come from the untransformed scene |
+| §5.3 footer shell: brand/blurb/social, Navigate, Connect, metadata and legal bands | Project identity, an honest lab relationship ("a research project in the Ethical Tech CoLab"), project-specific research disclaimers; the lab's NYU/Microsoft legal statement is not copied |
+| §1.5 pre-paint theme | An inline script applies a valid `?brand=` or saved preset before CSS paints, with the same validation as `site.mjs` |
+
+**Known limitation:** the glass header is 62% ground over whatever scrolls beneath it. When a lime control passes directly under nav text, contrast drops transiently below 4.5:1. This is the lab's own trade-off and is accepted for fidelity.
 
 The CoLab default uses near-black purple and lime with **self-hosted Bebas Neue
 400 headings and Space Mono 400/700 body/UI text**, matching the lab's deliberate

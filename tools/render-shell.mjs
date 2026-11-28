@@ -2,7 +2,8 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { SITE, documentURL } from '../docs/assets/js/config.mjs';
 import { SECTIONS, FILINGS } from '../docs/assets/js/research.mjs';
-import { THEMES, tokensFor } from '../docs/assets/js/themes.mjs';
+import { THEMES, tokensFor, DEFAULT_BRAND, BRAND_ALIASES } from '../docs/assets/js/themes.mjs';
+import { STORAGE_KEY } from '../docs/assets/js/site.mjs';
 import { paperBody, evidenceBody, loadResearch } from './render-reader.mjs';
 import { providersBody, uncertaintyBody, efficiencyBody, equivalencyBody } from './render-views.mjs';
 import { MODEL_VERSION, TOLERANCE, SWEEP_VALUES, SYNTHETIC_FIXTURES, compute, sweepElasticity } from '../docs/assets/js/model/task-energy.mjs';
@@ -18,6 +19,23 @@ const docLink = (path, label, className = '') =>
 const siteLink = (path, label, className = '') =>
   `<a href="${escape(path)}" data-site-link${className ? ` class="${className}"` : ''}>${escape(label)}</a>`;
 
+// Primary pages, then the dashboard views grouped like the lab's Portfolio dropdown (§5.1, §6).
+const PRIMARY = [['index.html', 'Overview'], ['paper.html', 'Paper'], ['evidence.html', 'Evidence']];
+const DASHBOARD = [['rebound.html', 'Rebound lab'], ['efficiency.html', 'Efficiency'], ['equivalency.html', 'Equivalency'], ['providers.html', 'Providers'], ['uncertainty.html', 'Stress']];
+const NAV = [...PRIMARY, ...DASHBOARD];
+const REPOSITORY = 'https://github.com/Ethical-Tech-CoLab/frontier-half-life';
+const LAB_SITE = 'https://ethical-tech-colab.github.io/website/';
+const GITHUB_ICON = '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>';
+
+// Pre-paint theme (lab §1.5): apply ?brand= or the saved preset before CSS paints, with the same
+// validation as site.mjs; unknown values fall back to the default and site.mjs reports them.
+export function prePaintScript() {
+  const ids = JSON.stringify(Object.keys(THEMES));
+  return `<script>(function(){try{var ids=${ids},aliases=${JSON.stringify(BRAND_ALIASES)},p=new URLSearchParams(location.search),r=p.has('brand')?p.get('brand'):null;if(r===null){try{r=localStorage.getItem('${STORAGE_KEY}')}catch(e){}}if(r!==null&&Object.prototype.hasOwnProperty.call(aliases,r))r=aliases[r];if(r!==null&&ids.indexOf(r)>-1)document.documentElement.setAttribute('data-brand',r)}catch(e){}})();</script>`;
+}
+
+const navLink = (file, label, page) => `<a href="${file}" data-site-link${page === file ? ' aria-current="page"' : ''}>${label}</a>`;
+
 function header(page) {
   return `<a class="skip-link" href="#main" data-site-link>Skip to content</a>
   <header class="masthead" id="masthead">
@@ -27,8 +45,16 @@ function header(page) {
         <span class="identity-text"><strong>Frontier half-life</strong><small>Ethical Tech CoLab · research demo</small></span>
       </a>
       <nav class="site-nav" id="primary-nav" aria-label="Main navigation">
-        ${[['index.html', 'Overview'], ['paper.html', 'Paper'], ['evidence.html', 'Evidence'], ['rebound.html', 'Rebound lab'], ['efficiency.html', 'Efficiency'], ['equivalency.html', 'Equivalency'], ['providers.html', 'Providers'], ['uncertainty.html', 'Stress']].map(([file, label]) =>
-          `<a href="${file}" data-site-link${page === file ? ' aria-current="page"' : ''}>${label}</a>`).join('\n        ')}
+        ${PRIMARY.map(([file, label]) => navLink(file, label, page)).join('\n        ')}
+        <div class="nav-menu" id="dashboard-nav">
+          <button type="button" class="nav-menu-button" id="dashboard-button" aria-controls="dashboard-menu"${DASHBOARD.some(([file]) => file === page) ? ' data-current' : ''}>Dashboard <svg class="chevron" viewBox="0 0 12 12" aria-hidden="true"><path d="m2.5 4.5 3.5 3.5 3.5-3.5"/></svg></button>
+          <div class="nav-menu-panel" id="dashboard-menu">
+            <span class="nav-menu-heading" aria-hidden="true">Dashboard</span>
+            <ul class="nav-menu-list" aria-label="Dashboard views">
+              ${DASHBOARD.map(([file, label]) => `<li>${navLink(file, label, page)}</li>`).join('\n              ')}
+            </ul>
+          </div>
+        </div>
         ${docLink('PLAN.md', 'Research docs ↗', 'nav-cta')}
       </nav>
       <details id="theme-control" class="theme-picker" hidden>
@@ -57,18 +83,37 @@ function header(page) {
 
 function footer() {
   const theme = THEMES.colab;
+  const external = (href, label) => `<a href="${escape(href)}" rel="noopener noreferrer">${escape(label)} ↗</a>`;
   return `<footer class="site-footer">
     <div class="wrap">
-      <div class="footer-top">
-        <div><strong>Models, Megawatts, and Moats</strong>
-          <p>${SITE.version} · Initial author ${SITE.author} · Review draft, not an analytical release</p>
-          <p>Text capture portfolio through ${SITE.captureThrough}; not a validated dataset cutoff.</p>
+      <div class="footer-grid">
+        <div>
+          <p class="footer-brand">Frontier half-life</p>
+          <p class="footer-blurb">Models, Megawatts, and Moats: an evidence-first inquiry into open-model catch-up, AI efficiency, demand and infrastructure. A research project in the Ethical Tech CoLab.</p>
+          <p class="footer-label">${SITE.version} · Initial author ${SITE.author}</p>
+          <div class="footer-social"><a class="social-link" href="${REPOSITORY}" rel="noopener noreferrer" aria-label="Frontier half-life repository on GitHub">${GITHUB_ICON}</a></div>
         </div>
-        <nav class="footer-links" aria-label="Review documents">
-          ${docLink('paper/PAPER-DRAFT.md', 'Manuscript draft')}
-          ${docLink('CLAIM-LEDGER.csv', 'Claim ledger')}
-          ${docLink('PLAN.md#4-paper-coordination-and-pages-link-contract', 'Reader / figure plan')}
+        <nav aria-label="Footer navigation">
+          <p class="footer-label">Navigate</p>
+          <ul class="footer-links">
+            ${NAV.map(([file, label]) => `<li>${siteLink(file, label)}</li>`).join('\n            ')}
+          </ul>
         </nav>
+        <div>
+          <p class="footer-label">Connect</p>
+          <ul class="footer-links" aria-label="Review documents and project links">
+            <li>${docLink('paper/PAPER-DRAFT.md', 'Manuscript draft ↗')}</li>
+            <li>${docLink('CLAIM-LEDGER.csv', 'Claim ledger ↗')}</li>
+            <li>${docLink('PLAN.md#4-paper-coordination-and-pages-link-contract', 'Reader / figure plan ↗')}</li>
+            <li>${external(`${REPOSITORY}/issues`, 'Report an issue')}</li>
+            <li>${external(LAB_SITE, 'Ethical Tech CoLab')}</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-meta"><p>© 2026 Ethical Tech CoLab · Code under the MIT License</p><p>Started 2026-11 · ${SITE.version} review draft</p></div>
+      <div class="footer-legal">
+        <p>Review draft, not an analytical release. Nothing here is investment, financial, legal, procurement or energy-planning advice. Values are located in source documents and labelled with their verification state; scenarios are illustrative and uncalibrated.</p>
+        <p>Companies are named for identification and analysis only. Presentation themes are approximate, non-affiliated presets; no company, provider or lab partner has reviewed or endorsed this work. Text capture portfolio through ${SITE.captureThrough}; not a validated dataset cutoff. Provided as is.</p>
       </div>
       <details class="theme-provenance" id="theme-provenance">
         <summary>Theme provenance &amp; accessibility · <span id="theme-name">CoLab · presentation only</span></summary>
@@ -109,7 +154,7 @@ function overview() {
         <h1 id="hero-title"><span>Models,</span> <span>Megawatts,</span> <span class="accent">and Moats.</span></h1>
         <p class="question">When useful AI gets cheaper, do we use fewer resources—or just more AI?</p>
         <p class="intro">An evidence-first inquiry into open-model catch-up, task efficiency, demand rebound, and the infrastructure that makes it possible.</p>
-        <div class="actions">${siteLink('paper.html#about', 'Read the paper draft →', 'button')}${siteLink('evidence.html#claims', 'Inspect the evidence →', 'button secondary')}</div>
+        <div class="actions">${siteLink('paper.html#about', 'Read the paper draft →', 'button sweep')}${siteLink('evidence.html#claims', 'Inspect the evidence →', 'button secondary')}</div>
         <p class="caption" style="margin-top:1rem">${SITE.version} · Initial author ${SITE.author} · Research draft for review</p>
       </div>
       <aside class="concept-board" aria-label="Conceptual research chain, not a measured chart">
@@ -125,10 +170,10 @@ function overview() {
     ${reviewStrip()}
     <section class="section" id="roadmap" aria-labelledby="roadmap-title">
       <div class="section-heading"><div><p class="eyebrow">One argument. Three connected surfaces.</p><h2 id="roadmap-title">A path from evidence to understanding.</h2></div><p>The paper and dashboard are equal deliverables. This shell makes the path inspectable before results are ready.</p></div>
-      <div class="cards">
-        <article class="card"><span class="step">01 / Evidence room</span><span class="status-label">Company claims verified</span><h3>Know what supports a claim.</h3><p>Follow the filing lineage and inspect every claim with its classification, verification state, locator and the paper sections that cite it.</p>${siteLink('evidence.html#claims', 'Open the claim inspector →')}</article>
-        <article class="card"><span class="step">02 / Paper reader</span><span class="status-label">Review draft · P00–P12</span><h3>Read the argument, then contest it.</h3><p>The full manuscript, rendered from its source. Claim IDs open the evidence; figure panels say whether a view is live or planned.</p>${siteLink('paper.html#about', 'Read the paper →')}</article>
-        <article class="card"><span class="step">03 / Dashboard workspace</span><span class="status-label">${liveFigures()} figures live · none calibrated</span><h3>Challenge the assumptions.</h3><p>Explore the indexed rebound lab (F04/F07), the efficiency denominators (F02), the release-pair clocks (F03), commitment exposure (F05) and stress boundaries (F08). Impact views wait for evidence. Nothing here is a forecast or a calibrated result.</p>${siteLink('rebound.html', 'Open the rebound lab →')} · ${siteLink('efficiency.html', 'Denominators →')} · ${siteLink('equivalency.html', 'Catch-up clocks →')} · ${siteLink('providers.html', 'Commitments →')} · ${siteLink('uncertainty.html', 'Stress →')}</article>
+      <div class="cards tilt-grid">
+        <div class="tilt-scene"><article class="card tilt-card"><span class="step">01 / Evidence room</span><span class="status-label">Company claims verified</span><h3>Know what supports a claim.</h3><p>Follow the filing lineage and inspect every claim with its classification, verification state, locator and the paper sections that cite it.</p><p class="card-actions">${siteLink('evidence.html#claims', 'Open the claim inspector →')}</p></article></div>
+        <div class="tilt-scene"><article class="card tilt-card"><span class="step">02 / Paper reader</span><span class="status-label">Review draft · P00–P12</span><h3>Read the argument, then contest it.</h3><p>The full manuscript, rendered from its source. Claim IDs open the evidence; figure panels say whether a view is live or planned.</p><p class="card-actions">${siteLink('paper.html#about', 'Read the paper →')}</p></article></div>
+        <div class="tilt-scene"><article class="card tilt-card"><span class="step">03 / Dashboard workspace</span><span class="status-label">${liveFigures()} figures live · none calibrated</span><h3>Challenge the assumptions.</h3><p>Explore the indexed rebound lab (F04/F07), the efficiency denominators (F02), the release-pair clocks (F03), commitment exposure (F05) and stress boundaries (F08). Impact views wait for evidence. Nothing here is a forecast or a calibrated result.</p><p class="card-actions">${siteLink('rebound.html', 'Open the rebound lab →')} · ${siteLink('efficiency.html', 'Denominators →')} · ${siteLink('equivalency.html', 'Catch-up clocks →')} · ${siteLink('providers.html', 'Commitments →')} · ${siteLink('uncertainty.html', 'Stress →')}</p></article></div>
       </div>
     </section>
     <section class="section two-column" id="boundaries" aria-labelledby="boundaries-title">
@@ -370,6 +415,7 @@ function page(file, title, description, body, scripts = []) {
   <meta name="description" content="${escape(description)}">
   <title>${escape(title)} · ${SITE.version} · Ethical Tech CoLab</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  ${prePaintScript()}
   <link rel="preload" href="assets/fonts/bebas-neue-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/space-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/fonts/fonts.css">
