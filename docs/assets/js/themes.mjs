@@ -7,6 +7,8 @@ export const ANTHROPIC_SOURCE = 'https://github.com/anthropics/skills/blob/e4bb5
 export const DEFAULT_BRAND = 'colab';
 export const BRAND_ALIASES = Object.freeze({ 'voltage-park': 'voltagepark' });
 const DESIGN_SOURCE = 'https://github.com/Ethical-Tech-CoLab/website/blob/main/docs/DESIGN-SYSTEM.md';
+// The lab's replication guide (open pull request #60), pinned; tokens and recipes follow its §1–§5.
+const DESIGN_GUIDE = 'https://github.com/Ethical-Tech-CoLab/website/blob/ae3d37df1e661c03db4c9e1d04a7547eabcdb9c0/docs/DESIGN-SYSTEM.md';
 const SANS = 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
 const MONO = 'ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace';
 
@@ -15,23 +17,29 @@ const definitions = {
     name: 'Ethical Tech CoLab', short: 'CoLab', sourceId: 'colab', ground: 'dark',
     bg: '#120c1a', fg: '#f3eefb', accent: '#c8f04b', glow: '#7b5cff',
     surface: '#1b1226', card: '#201630', radius: 18,
+    line: 'rgba(139, 92, 246, 0.26)', lineStrong: 'rgba(200, 240, 75, 0.4)', glow2: '#b8d400',
+    chart1: '#89a000', chart2: '#7b5cff', chartTrack: 'rgba(233, 228, 244, 0.1)', chartWash: 'rgba(137, 160, 0, 0.22)',
+    atmosphere: { aura1: 0.2, aura2: 0.07, grain: 0.04 },
     display: '"Bebas Neue", Impact, sans-serif',
     body: `"Space Mono", ${MONO}`, mono: `"Space Mono", ${MONO}`,
     displayCase: 'uppercase', displayTracking: '0.02em', displayWeight: 400, displayLeading: 0.9,
-    confidence: 'high', sources: [DESIGN_SOURCE],
+    confidence: 'high', sources: [DESIGN_SOURCE, DESIGN_GUIDE],
     description: 'Near-black purple, signature lime, and violet accents.',
-    deviation: 'CoLab uses self-hosted Bebas Neue 400 headings and Space Mono 400/700 body/UI text, as in the lab and neocloud-supply-os. Latin subsets have system fallbacks for other glyphs.',
+    deviation: 'Follows the lab design system: self-hosted Bebas Neue 400 headings, Space Mono 400/700 (normal and italic) body and UI, purple hairlines, chart steps, grain, aura, glass navigation, sweep CTA and tilt cards. Muted text is contrast-adjusted from the lab value, and no photographic ground is used. Latin subsets have system fallbacks for other glyphs.',
   },
   'colab-daylight': {
     name: 'CoLab Daylight', short: 'Daylight', sourceId: 'colab-daylight', ground: 'light',
     bg: '#f5f2f9', fg: '#1a1020', accent: '#5f6b00', glow: '#6d28d9',
     surface: '#ffffff', card: '#ffffff', radius: 18,
+    line: 'rgba(59, 24, 120, 0.18)', lineStrong: 'rgba(95, 107, 0, 0.5)', glow2: '#7c9a00',
+    chart1: '#5f6b00', chart2: '#6d28d9', chartTrack: 'rgba(26, 16, 32, 0.1)', chartWash: 'rgba(95, 107, 0, 0.18)',
+    atmosphere: { aura1: 0.07, aura2: 0.05, grain: 0.03 },
     display: '"Bebas Neue", Impact, sans-serif',
     body: `"Space Mono", ${MONO}`, mono: `"Space Mono", ${MONO}`,
     displayCase: 'uppercase', displayTracking: '0.02em', displayWeight: 400, displayLeading: 0.9,
-    confidence: 'high', sources: [DESIGN_SOURCE],
+    confidence: 'high', sources: [DESIGN_SOURCE, DESIGN_GUIDE],
     description: 'Lilac-white ground with olive and violet accents.',
-    deviation: 'The daylight theme retains the same self-hosted Bebas Neue headings and Space Mono body/UI as the flagship CoLab theme.',
+    deviation: 'The lab daylight inversion: the same fonts, recipes and atmosphere as the flagship CoLab theme, with the olive accent and lighter grain. Muted text is contrast-adjusted from the lab value.',
   },
   anthropic: {
     name: 'Anthropic', short: 'Anthropic', sourceId: 'anthropic', ground: 'light',
@@ -154,8 +162,19 @@ export function tokensFor(theme) {
     '--accent-ink': accentInk,
     '--focus': accent,
     '--control': readableColor(mix(theme.fg, theme.bg, 0.5), backgrounds, 3.1),
-    '--line': mix(theme.bg, theme.fg, dark ? 0.18 : 0.16),
+    '--line': theme.line || mix(theme.bg, theme.fg, dark ? 0.18 : 0.16),
+    '--line-strong': theme.lineStrong || accent,
     '--glow': theme.glow,
+    '--glow-2': theme.glow2 || theme.glow,
+    // Decorative chart fills (values are always printed as text); the lab uses a darker lime step.
+    '--chart-1': theme.chart1 || accent,
+    '--chart-2': theme.chart2 || theme.glow,
+    '--chart-track': theme.chartTrack || surface,
+    '--chart-wash': theme.chartWash || mix(theme.bg, accent, 0.2),
+    // Atmosphere (lab §3) for the CoLab presets only: aura pools are pre-mixed with the ground so their
+    // effect on text contrast is testable; other presets keep a plain ground.
+    '--aura-1': theme.atmosphere ? mix(theme.bg, theme.glow, theme.atmosphere.aura1) : 'transparent',
+    '--aura-2': theme.atmosphere ? mix(theme.bg, theme.glow2, theme.atmosphere.aura2) : 'transparent',
     '--font-display': theme.display || SANS,
     '--font-body': theme.body || SANS,
     '--font-mono': theme.mono || MONO,

@@ -1,5 +1,6 @@
 import { THEMES, DEFAULT_BRAND, BRAND_ALIASES } from './themes.mjs';
 import { initializeNavigation } from './navigation.mjs';
+import { initializeTilt } from './tilt.mjs';
 
 export const STORAGE_KEY = 'frontier-half-life.brand';
 
@@ -120,4 +121,6 @@ if (typeof window !== 'undefined' && typeof document !== 'undefined') {
     listen: (event, callback) => window.addEventListener(event, callback),
   });
   initializeNavigation({ document, matchMedia: (query) => window.matchMedia(query) });
+  initializeTilt({ document, matchMedia: (query) => window.matchMedia(query), now: () => performance.now(),
+    requestAnimationFrame: (callback) => window.requestAnimationFrame(callback), cancelAnimationFrame: (id) => window.cancelAnimationFrame(id) });
 }

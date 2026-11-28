@@ -44,9 +44,9 @@
 .claim-card dd { margin: .15rem 0 0; overflow-wrap: anywhere; }
 /* Evidence views: proportional bars are decorative; every value is printed as text. */
 .bar-table .bar-col { width: 34%; min-width: 9rem; }
-.bar-track { position: relative; display: flex; height: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 3px; overflow: visible; }
-.bar-fill { display: block; height: 100%; background: var(--accent); border-radius: 2px 0 0 2px; }
-.bar-range { display: block; height: 100%; background: repeating-linear-gradient(135deg, var(--accent) 0 3px, transparent 3px 7px); border: 1px solid var(--accent); }
+.bar-track { position: relative; display: flex; height: 14px; background: var(--chart-track); border: 1px solid var(--line); border-radius: 3px; overflow: visible; }
+.bar-fill { display: block; height: 100%; background: var(--chart-1); border-radius: 2px 0 0 2px; }
+.bar-range { display: block; height: 100%; background: repeating-linear-gradient(135deg, var(--chart-1) 0 3px, var(--chart-wash) 3px 7px); border: 1px solid var(--chart-1); }
 .threshold-marker { position: absolute; top: -4px; bottom: -4px; left: var(--threshold-pos, 23%); width: 2px; background: var(--fg); }
 .pressure tr[data-stale] td { font-style: italic; }
 .release-pairs th[scope="row"] .caption { display: block; font-weight: 400; }
