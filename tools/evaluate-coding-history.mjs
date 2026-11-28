@@ -115,14 +115,14 @@ export function evaluatePairs(models, cutoff = CUTOFF) {
   });
 }
 
-const round = (value, digits = 4) => (value === null || value === undefined ? '' : Number(value.toFixed(digits)));
-function csv(rows) {
+export const round = (value, digits = 4) => (value === null || value === undefined ? '' : Number(value.toFixed(digits)));
+export function csv(rows) {
   const header = Object.keys(rows[0]);
   const cell = (value) => { const text = String(value ?? ''); return /[",\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text; };
   return `${header.join(',')}\n${rows.map((row) => header.map((key) => cell(row[key])).join(',')).join('\n')}\n`;
 }
 
-function summarize(pairs, key) {
+export function summarize(pairs, key) {
   const observations = pairs.map((p) => (p[key] ? { time: p[key].lag, event: true } : { time: p.censored, event: false }));
   const km = kmMedian(observations);
   const months = (days) => (days === null ? null : round(days / DAYS_PER_MONTH, 2));

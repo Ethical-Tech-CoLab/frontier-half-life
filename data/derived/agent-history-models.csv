@@ -1,0 +1,29 @@
+protocol,model,org,launched_submitter_reported,clock_date,open_weight,licence,weight_note,submission,harness,reasoning_effort,evaluated,pass1,tasks,per_domain_pass1,frontier_reference
+adopted,Claude Sonnet 4.5,Anthropic,2025-09-29,2025-09-29,false,,hosted-only vendor model,claude-sonnet-4-5_sierra_2026-02-26,1.0.1,enabled,2026-02-24,0.7743,278,airline=72;retail=72.37;telecom=84.87,true
+adopted,Gemini 3 Pro,Google,2025-11-18,2025-11-18,false,,hosted-only vendor model,gemini-3-pro_sierra_2026-03-02,1.0.1,high,2026-03-02,0.8292,278,airline=80.5;retail=75.88;telecom=91.01,false
+adopted,Claude Opus 4.5,Anthropic,2025-11-24,2025-11-24,false,,hosted-only vendor model,claude-opus-4-5_sierra_2026-02-26,1.0.1,high,2026-05-05,0.8561,278,airline=84;retail=79.61;telecom=92.32,true
+adopted,GPT-5.2,OpenAI,2025-12-11,2025-12-11,false,,hosted-only vendor model,gpt-5-2_sierra_2026-02-26,1.0.1,high,2026-05-05,0.8516,278,airline=83;retail=81.58;telecom=89.69,false
+adopted,Gemini 3 Flash,Google,2025-12-17,2025-12-17,false,,hosted-only vendor model,gemini-3-flash_sierra_2026-03-02,1.0.1,high,2026-03-02,0.8372,278,airline=82.5;retail=76.75;telecom=91.23,false
+adopted,GLM-5,Zhipu AI,2026-02-11,2026-02-11,true,MIT,zai-org/GLM-5 on Hugging Face,glm-5-think_sierra_2026-03-02,1.0.1,enabled,2026-02-27,0.8066,278,airline=82.5;retail=73.68;telecom=86.84,false
+adopted,Qwen3.5-397B-A17B,Alibaba Cloud,2026-02-16,2026-02-16,true,Apache-2.0,Qwen/Qwen3.5-397B-A17B on Hugging Face; date as submitted,qwen3.5-397b-a17b-think_sierra_2026-03-02,1.0.1,enabled,2026-02-27,0.8939,278,airline=81.5;retail=84.43;telecom=97.81,false
+banking,Gemini 2.5 Pro,Google,2025-06-17,2025-06-17,false,,hosted-only vendor model,gemini-2-5-pro_sierra_2026-05-05,1.0.1,high,2026-05-05,0.1366,97,banking_knowledge=13.66,false
+banking,Grok 4 fast,xAI,2025-09-19,2025-09-19,false,,hosted-only vendor model,grok-4-fast_sierra_2026-05-05,1.0.1,high,2026-05-05,0.1572,97,banking_knowledge=15.72,false
+banking,Grok 4.1 fast,xAI,2025-11-19,2025-11-19,false,,hosted-only vendor model,grok-4-1-fast_sierra_2026-05-05,1.0.1,high,2026-05-05,0.1314,97,banking_knowledge=13.14,false
+banking,Claude Opus 4.5,Anthropic,2025-11-24,2025-11-24,false,,hosted-only vendor model,claude-opus-4-5_sierra_2026-02-26,1.0.1,high,2026-05-05,0.2474,97,banking_knowledge=24.74,true
+banking,GPT-5.2,OpenAI,2025-12-11,2025-12-11,false,,hosted-only vendor model,gpt-5-2_sierra_2026-02-26,1.0.1,high,2026-05-05,0.3222,97,banking_knowledge=32.22,true
+banking,Claude Opus 4.6,Anthropic,2026-02-05,2026-02-05,false,,hosted-only vendor model,claude-opus-4-6_sierra_2026-05-05,1.0.1,max,2026-05-06,0.2732,97,banking_knowledge=27.32,false
+banking,Gemini 3.1 Pro Preview,Google,2026-02-19,2026-02-19,false,,hosted-only vendor model,gemini-3-1-pro-preview_sierra_2026-05-05,1.0.1,high,2026-05-05,0.2603,97,banking_knowledge=26.03,false
+banking,GPT-5.4,OpenAI,2026-03-05,2026-03-05,false,,hosted-only vendor model,gpt-5-4_sierra_2026-03-25,1.0.1,xhigh,2026-05-06,0.3943,97,banking_knowledge=39.43,true
+banking,Grok 4.2,xAI,2026-03-10,2026-03-10,false,,hosted-only vendor model,grok-4-2_sierra_2026-05-05,1.0.1,high,2026-05-05,0.1804,97,banking_knowledge=18.04,false
+banking,Claude Opus 4.7,Anthropic,2026-04-16,2026-04-16,false,,hosted-only vendor model,claude-opus-4-7_sierra_2026-05-05,1.0.1,max,2026-07-23,0.4021,97,banking_knowledge=40.20618556701031,true
+banking,GPT-5.5,OpenAI,2026-04-23,2026-04-23,false,,hosted-only vendor model,gpt-5-5_sierra_2026-05-05,1.0.1,xhigh,2026-07-22,0.4459,97,banking_knowledge=44.58762886597938,true
+banking,Claude Opus 4.8,Anthropic,2026-05-28,2026-05-28,false,,hosted-only vendor model,claude-opus-4-8_sierra_2026-08-04,1.0.1,max,2026-07-23,0.3969,97,banking_knowledge=39.69072164948454,false
+banking,Claude Fable 5,Anthropic,2026-06-09,2026-06-09,false,,hosted-only vendor model,claude-fable-5_sierra_2026-08-04,1.0.1,max,2026-07-23,0.3969,97,banking_knowledge=39.69072164948454,false
+banking,GLM-5.2,Z.ai,2026-06-16,2026-06-16,true,MIT,zai-org/GLM-5.2; API and weights the same day,glm-5-2_sierra_2026-08-04,1.0.1,xhigh,2026-07-24,0.3711,97,banking_knowledge=37.11340206185567,false
+banking,GPT-5.6-sol,OpenAI,2026-07-09,2026-07-09,false,,hosted-only vendor model,gpt-5-6-sol_sierra_2026-08-04,1.0.1,xhigh,2026-07-22,0.4691,97,banking_knowledge=46.90721649484536,true
+banking,Muse Spark 1.1,Meta,2026-07-09,2026-07-09,false,,hosted only; Muse Spark Open (2026-10-15) is a later checkpoint based on Muse Spark 1.3,muse-spark-1-1_sierra_2026-08-04,1.0.1,xhigh,2026-07-23,0.4046,97,banking_knowledge=40.4639175257732,false
+banking,Inkling,Thinking Machines Lab,2026-07-15,2026-07-15,true,Apache-2.0,thinkingmachines/Inkling on Hugging Face,inkling_sierra_2026-08-04,1.0.1,max,2026-07-24,0.25,97,banking_knowledge=25,false
+banking,Grok 4.5,xAI,2026-07-16,2026-07-16,false,,hosted-only vendor model,grok-4-5_sierra_2026-08-04,1.0.1,high,2026-07-24,0.4794,97,banking_knowledge=47.93814432989691,false
+banking,Qwen 3.8 Max,Qwen,2026-07-19,2026-07-19,false,Qwen3.8-Max License (custom),hosted API evaluated; the text-only open checkpoint Qwen3.8-2.4T-A95B (2026-08-12) is described as distinct from it,qwen3-8-max_sierra_2026-08-04,1.0.1,xhigh,2026-08-03,0.5515,97,banking_knowledge=55.154639175257735,false
+banking,Claude Opus 5,Anthropic,2026-07-24,2026-07-24,false,,hosted-only vendor model,claude-opus-5_sierra_2026-08-04,1.0.1,max,2026-08-03,0.4871,97,banking_knowledge=48.71134020618557,true
+banking,Kimi K3,Moonshot AI,2026-07-16,2026-07-27,true,Kimi K3 License (custom; commercial use with conditions),hosted launch 2026-07-16; weights 2026-07-27,kimi-k3_sierra_2026-08-04,1.0.1,max,2026-07-24,0.3711,97,banking_knowledge=37.11340206185567,false

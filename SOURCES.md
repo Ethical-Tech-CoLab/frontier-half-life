@@ -359,7 +359,7 @@ These records support the [rubric selections](research/WORKLOAD-RUBRICS.md#selec
 
 - **URLs:** https://github.com/sierra-research/tau2-bench; secondary summary https://aiwiki.ai/wiki/tau2-bench
 - **Access:** Indexed excerpts only.
-- **Observed:** Airline (50), retail (115) and telecom (114) tasks, scored on final database state and policy constraints, with pass^k reliability. The licence is MIT per the secondary summary. Leaderboard submissions report their user simulator; the submission guide recommends gpt-5.2.
+- **Observed:** Airline (50), retail (115 per the secondary summary; **114** in the repository's `base` split, see [SRC-033](#src-033)) and telecom (114) tasks, scored on final database state and policy constraints, with pass^k reliability. The licence is MIT per the secondary summary. Leaderboard submissions report their user simulator; the submission guide recommends gpt-5.2.
 - **Limit:** The licence and task counts come partly from a secondary page, and the repository's newer multilingual packs use different task frames. Pin a version tag before use.
 - **Feeds:** Rubric selections §0.2 and T5.
 
@@ -381,6 +381,33 @@ These records support the [rubric selections](research/WORKLOAD-RUBRICS.md#selec
 - **Observed limits:** Release dates are submitter-reported. Three per-instance files contradict their published scores and are excluded from paired tests. Llama 4 metadata marks the models closed-weight. Harness versions range from 0.0.0 to 2.4.2.
 - **Use:** Contamination-flagged coding history (rubric T12) in [the Phase 1 coding history note](research/PHASE1-CODING-HISTORY.md).
 - **Feeds:** CL-055.
+
+<a id="src-033"></a>
+## SRC-033 — τ²-bench text leaderboard submissions (pinned copy)
+
+- **Source:** https://github.com/sierra-research/tau2-bench at commit `768f3d8fe8528b4f32a5096f9ed008ae50f48ead`, `web/leaderboard/public/submissions/` (the text and legacy tabs of `manifest.json`).
+- **Local copy:** [data/raw/tau2-leaderboard](data/raw/tau2-leaderboard/SOURCE.md): 46 `submission.json` files and the manifest, with SHA-256 checksums and source URLs in `MANIFEST.csv`.
+- **Access:** Retrieved 2026-11-28 through the GitHub API and raw file host; the repository is MIT. Trajectories sit on the maintainers' S3 bucket, which was unreachable, so per-task pairing is unavailable.
+- **Observed:** Task counts in the `base` split at the same commit are airline 50, retail 114 and telecom 114; `banking_knowledge` has 97 task files. Since May 2026 the maintainers report only `banking_knowledge` for new models. Release dates are submitter-reported, with announcement links. Row notes count infrastructure errors as failures.
+- **Use:** τ²-bench benchmark clock in [the Phase 1 agent note](research/PHASE1-AGENT-HISTORY.md).
+- **Feeds:** CL-056, CL-057.
+
+<a id="src-034"></a>
+## SRC-034 — Open-weight status register for τ²-bench models (indexed excerpts)
+
+- **URLs:**
+  - https://huggingface.co/zai-org/GLM-5 (MIT)
+  - https://huggingface.co/Qwen/Qwen3.5-397B-A17B (Apache-2.0)
+  - https://huggingface.co/zai-org/GLM-5.2 (MIT)
+  - https://huggingface.co/thinkingmachines/Inkling (Apache-2.0)
+  - https://k3-kimi.com/blog/kimi-k3-open-weights/ (Kimi K3 weights 2026-07-27, custom licence)
+  - https://pytorch.org/blog/muse-spark-open/ (Muse Spark Open, 2026-10-15, based on Muse Spark 1.3)
+  - https://llm-stats.com/blog/research/qwen3-8-max-open-weights (Qwen3.8-2.4T-A95B, 2026-08-12, distinct from the hosted API)
+  - secondary summaries at aiwiki.ai for GLM-5 and GLM-5.2 release dates.
+- **Access:** Indexed search excerpts only (Hugging Face and vendor pages are not reachable from the build environment); several are secondary sites.
+- **Use:** The `WEIGHTS` register in `tools/evaluate-agent-history.mjs`: open/closed classification, licence class and weight-availability date.
+- **Limit:** To be confirmed against the model cards before publication; the Qwen 3.8 Max classification is a judgement call shown with a sensitivity.
+- **Feeds:** CL-056, CL-057.
 
 ## Remaining source streams
 

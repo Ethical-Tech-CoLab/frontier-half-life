@@ -38,8 +38,10 @@ Every submission runs one minimal harness (mini-SWE-agent, bash only) on the sam
 | Summary | Matches / references | Kaplan–Meier median | 95% interval | Adopted T14 label |
 | --- | --- | ---: | --- | --- |
 | Confirmed match | 4 / 5 | 6.3 months (193 d) | 3.9 months – not reached | consistent |
-| Nominal match | 5 / 5 | 3.2 months (97 d) | 2.1 – 4.9 months | consistent |
+| Nominal match | 5 / 5 | 3.2 months (97 d) | 2.1 – 6.3 months (corrected) | consistent |
 | Confirmed, same harness major version | v1: 2 / 5 · v2: 2 / 3 | v1: not reached · v2: 3.9 months | lower 2.9 (v1), 3.8 (v2); upper not reached | v1 inconclusive · v2 consistent |
+
+**Correction (2026-11-28):** the nominal interval's upper limit was first published as 4.9 months. The interval code took the start of the last step inside the confidence band instead of the first event time below it. The corrected value is 6.3 months; no other value changed ([agent tranche §4](PHASE1-AGENT-HISTORY.md#ph1a-issues)).
 
 **Reading:** On this contaminated benchmark, the open models that later matched each frontier release took about four to six and a half months to do so statistically, and about two to six months by point estimate. The newest frontier reference in this protocol (Claude Opus 4.5) has no confirmed open match a year later, although MiniMax M2.5 came within one point after 80 days. Results depend heavily on the match rule and on mixing harness versions: within a single major version, fewer references have a confirmed match, and each version subset admits its own oldest closed model as a reference (GPT-4.1 in v1, GPT-5 mini in v2), the same start-of-data artifact described in §1. The frontier models named in the 2026 filings (Opus 5, Fable 5, Mythos 5) and later OpenAI models do not appear in this protocol, consistent with developers abandoning Verified (CL-052).
 

@@ -1,0 +1,143 @@
+{
+  "rubric": "0.4.0",
+  "cutoff": "2026-11-30",
+  "simulator": "gpt-5.2",
+  "source": "data/raw/tau2-leaderboard (pinned)",
+  "status": "Published leaderboard rows; unpaired; one row per model (best configuration). Adopted protocol only decides; banking is a sensitivity.",
+  "adopted": {
+    "label": "τ²-bench airline + retail + telecom, pooled pass^1 (rubric 0.4.0 primary agent set)",
+    "tasks": 278,
+    "delta_points": 4,
+    "models": 7,
+    "open_models": 2,
+    "references": [
+      "Claude Sonnet 4.5",
+      "Claude Opus 4.5"
+    ],
+    "source_follow_up_end": "2026-05-05",
+    "confirmed": {
+      "events": 2,
+      "references": 2,
+      "median_days": 84,
+      "median_months": 2.76,
+      "ci_lower_months": 2.76,
+      "ci_upper_months": 4.43,
+      "within_6_months": 2,
+      "adopted_rule_label": "consistent"
+    },
+    "nominal": {
+      "events": 2,
+      "references": 2,
+      "median_days": 84,
+      "median_months": 2.76,
+      "ci_lower_months": 2.76,
+      "ci_upper_months": 4.43,
+      "within_6_months": 2,
+      "adopted_rule_label": "consistent"
+    },
+    "confirmed_censored_at_source_end": {
+      "events": 2,
+      "references": 2,
+      "median_days": 84,
+      "median_months": 2.76,
+      "ci_lower_months": 2.76,
+      "ci_upper_months": 4.43,
+      "within_6_months": 2,
+      "adopted_rule_label": "consistent"
+    }
+  },
+  "banking": {
+    "label": "τ²-bench banking_knowledge, alltools retrieval (sensitivity only; not adopted)",
+    "tasks": 97,
+    "delta_points": 8,
+    "models": 21,
+    "open_models": 3,
+    "references": [
+      "Claude Opus 4.5",
+      "GPT-5.2",
+      "GPT-5.4",
+      "Claude Opus 4.7",
+      "GPT-5.5",
+      "GPT-5.6-sol",
+      "Claude Opus 5"
+    ],
+    "source_follow_up_end": "2026-08-03",
+    "confirmed": {
+      "events": 2,
+      "references": 7,
+      "median_days": null,
+      "median_months": null,
+      "ci_lower_months": 6.14,
+      "ci_upper_months": "not reached",
+      "within_6_months": 0,
+      "adopted_rule_label": "inconclusive"
+    },
+    "nominal": {
+      "events": 5,
+      "references": 7,
+      "median_days": 187,
+      "median_months": 6.14,
+      "ci_lower_months": 2,
+      "ci_upper_months": 6.7,
+      "within_6_months": 3,
+      "adopted_rule_label": "consistent"
+    },
+    "confirmed_censored_at_source_end": {
+      "events": 2,
+      "references": 7,
+      "median_days": 187,
+      "median_months": 6.14,
+      "ci_lower_months": 6.14,
+      "ci_upper_months": 6.7,
+      "within_6_months": 0,
+      "adopted_rule_label": "refuted"
+    }
+  },
+  "banking__qwen-3.8-max-open": {
+    "label": "τ²-bench banking_knowledge, alltools retrieval (sensitivity only; not adopted)",
+    "tasks": 97,
+    "delta_points": 8,
+    "models": 21,
+    "open_models": 4,
+    "references": [
+      "Claude Opus 4.5",
+      "GPT-5.2",
+      "GPT-5.4",
+      "Claude Opus 4.7",
+      "GPT-5.5",
+      "GPT-5.6-sol",
+      "Claude Opus 5"
+    ],
+    "source_follow_up_end": "2026-08-03",
+    "confirmed": {
+      "events": 7,
+      "references": 7,
+      "median_days": 118,
+      "median_months": 3.88,
+      "ci_lower_months": 1.12,
+      "ci_upper_months": 6.14,
+      "within_6_months": 5,
+      "adopted_rule_label": "consistent"
+    },
+    "nominal": {
+      "events": 7,
+      "references": 7,
+      "median_days": 61,
+      "median_months": 2,
+      "ci_lower_months": 1.12,
+      "ci_upper_months": 6.14,
+      "within_6_months": 5,
+      "adopted_rule_label": "consistent"
+    },
+    "confirmed_censored_at_source_end": {
+      "events": 7,
+      "references": 7,
+      "median_days": 118,
+      "median_months": 3.88,
+      "ci_lower_months": 1.12,
+      "ci_upper_months": 6.14,
+      "within_6_months": 5,
+      "adopted_rule_label": "consistent"
+    }
+  }
+}
