@@ -87,6 +87,11 @@ GPT-5.2 (2025-12-11, 85.2%) is not a reference because it scored below Claude Op
 3. **Minimum references for a T14 label.** The adopted "consistent" label here rests on two references, and one sensitivity yields "refuted" with two models at risk. *Proposed addition to `0.4.1`:* apply T14 labels only when at least five references are in the summary; otherwise report "insufficient references". Under this addition, the adopted agent result becomes "insufficient references", and the coding and banking summaries keep their labels.
 4. **Censoring at the study cutoff versus the source's last observation.** The adopted rule censors at 2026-11-30 even when a source stopped publishing earlier, which overstates follow-up. *Recommendation:* censor at the earlier of the cutoff and the source's last evaluation date, and report both.
 
+<a id="ph1a-coverage"></a>
+## 5. Terminal-Bench (secondary set): no evaluable pairs
+
+The rubric admits only Terminal-Bench 2.0 rows run with the neutral Terminus 2 harness. Those rows are served from the Harbor hub API, which is unreachable from this environment and not mirrored on GitHub. In the data that is committed (2.1 submissions, the website's 2.1 snapshot and the 4.x submissions), every Terminus 2 row is a closed model, and open models appear only under vendor or third-party harnesses ([SRC-031](../SOURCES.md#src-031)). Comparing across harnesses would break the rubric's protocol match, so the secondary agent clock is **not evaluable** from reachable data. This is a coverage gap, not a finding about catch-up. Hub access from another environment would close it.
+
 **Correction made in this tranche.** The interval code took the start of the last step inside the confidence band as the upper limit, instead of the first event time at which the band falls below one half. This understated upper limits. The [coding history](PHASE1-CODING-HISTORY.md#ph1-results) nominal interval changes from 2.1–4.9 to 2.1–6.3 months; no other published value changed. A regression test covers the case.
 
 **Rubric erratum.** Retail has 114 tasks in the `base` split at the pinned commit, not 115 as recorded from a secondary summary. The pooled set is 278 tasks, the margin stays at 4 points, and the Phase 2 agent ceiling becomes $834 per model.

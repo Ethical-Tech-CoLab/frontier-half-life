@@ -352,6 +352,13 @@ These records support the [rubric selections](research/WORKLOAD-RUBRICS.md#selec
   - The leaderboard runs most entries with a 250-turn limit and uncapped cost, and marks older 50-turn cost-capped runs separately.
   - The explainer says asterisked rows use mini-SWE-agent, and that vendor model cards report scores under other harnesses, including one far above the board's top.
 - **Limit:** The dataset licence field was not found. The leaderboard's method page has not been inspected.
+- **Coverage check (2026-11-28):** The MIT repository `scaleapi/SWE-bench_Pro-os` at commit `66f92766bba642462d4bbe5479e83f91f9211862` publishes per-task `traj/*/eval_results.json` for four 250-turn leaderboard runs:
+  - Claude Sonnet 4.5: 730 tasks, 43.7%;
+  - GPT-5: 729 tasks, 36.4%;
+  - Kimi K2 Instruct: 729 tasks, 27.7%;
+  - Claude Sonnet 4: only 562 tasks.
+
+  It also publishes five 50-turn "paper" runs on differing task subsets. The only open model was released before every reference, so these files give no lag observation.
 - **Feeds:** CL-053; rubric selections §0.1 and §0.2.
 
 <a id="src-030"></a>
@@ -370,7 +377,14 @@ These records support the [rubric selections](research/WORKLOAD-RUBRICS.md#selec
 - **Access:** Indexed excerpts only.
 - **Observed:** Apache-2.0 tasks and harness; 89 tasks in release 2.0; run through the Harbor framework; audited leaderboard.
 - **Limit:** Which leaderboard rows use the neutral Terminus 2 harness has not been confirmed.
-- **Feeds:** Rubric selections §0.2.
+- **Coverage check (2026-11-28):**
+  - The 2.0 leaderboard is served from the Harbor hub API (`hub.harborframework.com`), which is unreachable from the build environment, and its rows are not committed to GitHub.
+  - Committed data elsewhere has no open model under Terminus 2:
+    - the 2.1 submissions in `harbor-framework/terminal-bench-2-1` (21 files) have Terminus 2 rows only for closed models;
+    - the website's 2.1 snapshot (`terminal-bench-website/lib/terminal-bench-2-1-leaderboard-snapshot.ts`, 2026-07-14) lists GLM-5.1 only under Claude Code;
+    - the 4.x submissions in `harbor-framework/terminal-bench` use native harnesses.
+  - No Terminal-Bench pair can be evaluated from reachable data.
+- **Feeds:** Rubric selections §0.2; [agent tranche §5](research/PHASE1-AGENT-HISTORY.md#ph1a-coverage).
 
 <a id="src-032"></a>
 ## SRC-032 — SWE-bench Verified Bash Only submissions (pinned copy)
