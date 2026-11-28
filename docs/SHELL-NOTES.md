@@ -52,10 +52,13 @@ uncalibrated scenarios computed in the browser by the shared task-energy model.
   print stylesheet: prose, tables, figure routes and static explanations print;
   controls, filters and navigation do not. Every brand prints with the CoLab
   Daylight tokens so text stays readable on paper.
-- Views whose figures are still planned (equivalency, impacts) are explicitly
-  unavailable.
+- `equivalency.html#release-pairs` (F03) renders the benchmark-clock release pairs
+  from the derived Phase 1 CSVs: confirmed and nominal matches, censored references
+  as hatched bars, the banking sensitivity collapsed, and the workload and
+  commercial clocks stated as not evaluated.
+- Views whose figures are still planned (impacts) are explicitly unavailable.
 - Navigation collapses into the menu at 1240px and below, and the masthead
-  subtitle hides below 1360px, so seven items never overlap or truncate the
+  subtitle hides below 1360px, so eight items never overlap or truncate the
   project name (measured in headless Chrome).
 
 ## Rebound lab model and static fallback
