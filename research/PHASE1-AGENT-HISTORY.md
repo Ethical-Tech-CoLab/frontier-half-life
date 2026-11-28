@@ -3,17 +3,17 @@
 | Field | Value |
 | --- | --- |
 | Initial author / coordinator | yorkerhodes3 |
-| Prepared | 2026-11-28 under rubric [`0.4.0`](WORKLOAD-RUBRICS.md#selections) |
-| Status | **Benchmark clock from published rows, unpaired.** Primary agent set, but only two frontier references are covered, too few to decide the hypothesis. Draft for review |
+| Prepared | 2026-11-28 under rubric `0.4.0`; re-evaluated the same day under [`0.4.1`](WORKLOAD-RUBRICS.md#change-log) |
+| Status | **Benchmark clock from published rows, unpaired.** Primary set: two references, label "insufficient references". Secondary set (`banking_knowledge`): label "refuted" on two matches, a fragile reading. Draft for review |
 | Data | [Pinned submissions](../data/raw/tau2-leaderboard/SOURCE.md): 46 text and legacy leaderboard rows at `sierra-research/tau2-bench@768f3d8`; SHA-256 checksums in `MANIFEST.csv` |
 | Reproduce | `node tools/evaluate-agent-history.mjs --check` (offline); refetch with `node tools/fetch-tau2-leaderboard.mjs` |
 | Outputs | [models](../data/derived/agent-history-models.csv) · [pairs](../data/derived/agent-history-pairs.csv) · [summary](../data/derived/agent-history-summary.json) |
-| Feeds | Paper [P04](../paper/PAPER-DRAFT.md#p04); claim CL-056; BACKLOG T-015 |
+| Feeds | Paper [P04](../paper/PAPER-DRAFT.md#p04); claims CL-056–CL-058; BACKLOG T-015 |
 
 <a id="ph1a-method"></a>
 ## 1. Method and interpretation choices
 
-Rubric 0.4.0 makes τ²-bench the primary agent set and compares published rows only when they share one user simulator. The choices below apply that rule to the leaderboard; a reviewer can contest each one.
+The rubric makes τ²-bench the primary agent set and, since `0.4.1`, its `banking_knowledge` domain the secondary set. It compares published rows only when they share one user simulator. The choices below apply that rule to the leaderboard; a reviewer can contest each one.
 
 1. **Protocol (adopted).** A row qualifies if it meets all of these conditions:
    - it is a text, *standard* submission (default scaffold, tasks, tools and grader);
@@ -30,12 +30,12 @@ Rubric 0.4.0 makes τ²-bench the primary agent set and compares published rows 
 4. **Frontier references (T9):** the same rule as the coding tranche, applied within this protocol: an Anthropic or OpenAI model that beats every earlier one. Claude Sonnet 4.5 is the oldest closed model here and becomes a reference by construction. Whether it was the frontier on this protocol at release cannot be checked, because GPT-5's only rows use another simulator; this is the start-of-data artifact described in the coding note.
 5. **Open-weight register (T10).** The leaderboard has no open-weight field, so the tool uses an explicit register (`WEIGHTS`) built from indexed excerpts of model cards and release posts ([SRC-034](../SOURCES.md#src-034)). Open models are dated by **when weights became downloadable**, not by hosted launch. Kimi K3 was evaluated through its API on 2026-07-24; its weights came on 2026-07-27, eleven days after launch. Hosted-only vendors (Anthropic, OpenAI, Google, xAI) are closed. Two judgement calls:
    - **Muse Spark 1.1** is treated as closed: Meta's open release (2026-10-15) is a different checkpoint built on Muse Spark 1.3.
-   - **Qwen 3.8 Max** is treated as closed in the primary reading. The hosted multimodal API was evaluated; the text-only open checkpoint Qwen3.8-2.4T-A95B (2026-08-12, custom licence) is described as distinct from it. A sensitivity treats it as open from 2026-08-12.
+   - **Qwen 3.8 Max** is treated as closed, as rubric `0.4.1` (T10) requires: the hosted multimodal API was evaluated, and the text-only open checkpoint Qwen3.8-2.4T-A95B (2026-08-12, custom licence) is described as distinct from it. A sensitivity treats it as open from 2026-08-12.
 6. **Release dates** for closed models are as submitted (`model_release.release_date`, each with an announcement URL), not independently verified.
-7. **Cutoff and summary (T13):** censoring at 2026-11-30, Kaplan–Meier median with Brookmeyer–Crowley 95% interval. The leaderboard's last batch was evaluated by 2026-08-03, so no match after that date could be observed here. A sensitivity therefore censors at the source's last evaluation date.
+7. **Follow-up and summary (T13, `0.4.1`):** unmatched references are censored at the earlier of the 2026-11-30 cutoff and the source's last observation: 2026-05-26 for the primary set and 2026-08-03 for the secondary set (the last evaluation dates in those rows). The reading censored at 2026-11-30 is reported beside it. Summaries are Kaplan–Meier medians with Brookmeyer–Crowley 95% intervals, labelled by T14 per set.
 
 <a id="ph1a-results"></a>
-## 2. Results on the adopted set (278 tasks, δ = 4)
+## 2. Results on the primary set (278 tasks, δ = 4)
 
 | Frontier reference (released, pooled pass^1) | First confirmed open match | Difference (95% lower bound) | Lag |
 | --- | --- | --- | ---: |
@@ -44,16 +44,16 @@ Rubric 0.4.0 makes τ²-bench the primary agent set and compares published rows 
 
 GPT-5.2 (2025-12-11, 85.2%) is not a reference because it scored below Claude Opus 4.5. Both matches are also nominal matches; neither open model was a pre-existing match.
 
-| Summary | Matches / references | Kaplan–Meier median | 95% interval | Adopted T14 label |
+| Summary | Matches / references | Kaplan–Meier median | 95% interval | T14 label (`0.4.1`) |
 | --- | --- | ---: | --- | --- |
-| Confirmed match | 2 / 2 | 2.8 months (84 d) | 2.8 – 4.4 months | consistent (two references; see §4) |
+| Confirmed match | 2 / 2 | 2.8 months (84 d) | 2.8 – 4.4 months | insufficient references (under `0.4.0`: consistent) |
 
-**Reading:** on the adopted agent set, open-weight models matched both covered frontier releases in under four and a half months. The coverage is narrow: no Anthropic or OpenAI model released after GPT-5.2 has a row on all three adopted domains, because the leaderboard maintainers have reported only `banking_knowledge` for newer models since May 2026. The adopted agent clock therefore says nothing about 2026 frontier releases.
+**Reading:** on the primary agent set, open-weight models matched both covered frontier releases in under four and a half months. The coverage is narrow: no Anthropic or OpenAI model released after GPT-5.2 has a row on all three adopted domains, because the leaderboard maintainers have reported only `banking_knowledge` for newer models since May 2026. The primary agent clock therefore says nothing about 2026 frontier releases, and two references are too few for a label.
 
 <a id="ph1a-banking"></a>
-## 3. Sensitivity: `banking_knowledge` (97 tasks, δ = 8) — not adopted
+## 3. Secondary set: `banking_knowledge` (97 tasks, δ = 8)
 
-`banking_knowledge` is a retrieval-heavy domain (BM25, dense retrieval and a shell over a document base) that the leaderboard reports for every newer model, all with the same simulator and the 1.0.1 grader. It is **not** in rubric 0.4.0, so the results below inform the author's decision in §4 and decide nothing.
+`banking_knowledge` is a retrieval-heavy domain (BM25, dense retrieval and a shell over a document base) that the leaderboard reports for every newer model, all with the same simulator and the 1.0.1 grader. Rubric `0.4.1` adds it as the secondary agent set: it is labelled on its own and never pooled with the primary set.
 
 | Frontier reference (released, pass^1) | Confirmed open match (lag) | Nominal match (lag) | With Qwen 3.8 Max as open from 2026-08-12 |
 | --- | --- | --- | --- |
@@ -65,27 +65,26 @@ GPT-5.2 (2025-12-11, 85.2%) is not a reference because it scored below Claude Op
 | GPT-5.6-sol (2026-07-09, 46.9%) | not observed | not observed | Qwen 3.8 Max (34 d) |
 | Claude Opus 5 (2026-07-24, 48.7%) | not observed | not observed | Qwen 3.8 Max (19 d) |
 
-| Summary (7 references) | Events | Median | 95% interval | Adopted T14 label |
+| Summary (7 references) | Events | Median | 95% interval | T14 label (`0.4.1`) |
 | --- | ---: | ---: | --- | --- |
-| Confirmed, primary classification | 2 | not reached | 6.1 months – not reached | inconclusive |
-| Confirmed, censored at the source's last evaluation (2026-08-03) | 2 | 6.1 months | 6.1 – 6.7 months | refuted (only two at risk; fragile) |
-| Nominal, primary classification | 5 | 6.1 months | 2.0 – 6.7 months | consistent |
-| Confirmed, Qwen 3.8 Max as open | 7 | 3.9 months | 1.1 – 6.1 months | consistent |
+| **Confirmed, follow-up to 2026-08-03 (rubric reading)** | 2 | 6.1 months | 6.1 – 6.7 months | **refuted** (fragile; see below) |
+| Confirmed, censored at the 2026-11-30 cutoff | 2 | not reached | 6.1 months – not reached | inconclusive |
+| Nominal, follow-up to 2026-08-03 | 5 | 3.4 months | 1.8 – 6.7 months | consistent |
+| Confirmed, Qwen 3.8 Max as open from 2026-08-12 (sensitivity) | 7 | 3.9 months | 1.1 – 6.1 months | consistent |
 
-**Reading:** on this harder domain, the open models evaluated by mid-2026 confirmed matches only for the late-2025 references, after about six to seven months, and came within the margin of three 2026 references on point estimate alone. The answer for the newest references turns almost entirely on one classification: whether a hosted model counts once a distinct open checkpoint of the same family appears. The two open models that matched on the adopted domains (GLM-5, Qwen3.5) were run on this domain only with dense-embedding retrieval, not `alltools`, so they are excluded here, and their result under the shared configuration is unknown.
+**Reading:** on this harder domain, the open models evaluated by mid-2026 confirmed matches only for the late-2025 references, after about six to seven months, and came within the margin of three 2026 references on point estimate alone. The rubric's label is "refuted": the interval lies just above six months. That label is fragile. It rests on two matches, and the five newer references were followed for only 10–151 days because the leaderboard stopped publishing this set on 2026-08-03. Censored at the study cutoff instead, the same data are inconclusive. The answer for the newest references turns almost entirely on one classification: whether a hosted model counts once a distinct open checkpoint of the same family appears. The two open models that matched on the adopted domains (GLM-5, Qwen3.5) were run on this domain only with dense-embedding retrieval, not `alltools`, so they are excluded here, and their result under the shared configuration is unknown.
 
 <a id="ph1a-issues"></a>
-## 4. Issues raised for the author
+## 4. Issues raised for the author — decided 2026-11-28
 
-1. **Coverage gap in the adopted agent set.** The adopted three-domain set ends with references from late 2025. Options:
-   - (a) add `banking_knowledge` as a *secondary* agent set in amendment `0.4.1` (published data to August 2026);
-   - (b) close the gap with own runs in Phase 2 (spend decision);
-   - (c) accept the gap and say so in the paper.
+The author approved all four recommendations as part of rubric `0.4.1` and approved Phase 2 spend ([decisions](../SOURCES.md#author-decisions-2026-11-28b)):
 
-   *Recommendation:* (a) now and (b) if Phase 2 is approved.
-2. **Hosted versus released checkpoints.** *Recommendation:* count a model as open only when the evaluated system is the released checkpoint, as in the primary reading, and always show the Qwen 3.8 Max sensitivity beside it.
-3. **Minimum references for a T14 label.** The adopted "consistent" label here rests on two references, and one sensitivity yields "refuted" with two models at risk. *Proposed addition to `0.4.1`:* apply T14 labels only when at least five references are in the summary; otherwise report "insufficient references". Under this addition, the adopted agent result becomes "insufficient references", and the coding and banking summaries keep their labels.
-4. **Censoring at the study cutoff versus the source's last observation.** The adopted rule censors at 2026-11-30 even when a source stopped publishing earlier, which overstates follow-up. *Recommendation:* censor at the earlier of the cutoff and the source's last evaluation date, and report both.
+1. **Coverage gap in the primary agent set:** `banking_knowledge` is now the secondary set (§3), and own Phase 2 runs are approved to cover 2026 references on the primary domains once model API access is available.
+2. **Hosted versus released checkpoints:** a model counts as open only when the evaluated system is the released checkpoint; the Qwen 3.8 Max sensitivity is always shown beside it.
+3. **Minimum references:** T14 labels need at least five references; the primary set now reads "insufficient references".
+4. **Follow-up end:** censoring at the earlier of the cutoff and the source's last observation, with both readings reported. This change moved the secondary set from "inconclusive" to "refuted". Both readings appear in §3.
+
+**Observation for the next rubric review (no change proposed now):** with follow-up ending at a source's last observation, a label can rest on very few matches, as in §3. A minimum number of matches, or of references followed for at least six months, would make labels sturdier.
 
 <a id="ph1a-coverage"></a>
 ## 5. Terminal-Bench (secondary set): no evaluable pairs

@@ -217,8 +217,9 @@ export function efficiencyBody(reviewStrip) {
 }
 
 // F03 (equivalency.html#release-pairs): benchmark-clock release pairs from the Phase 1
-// tranches. Censored references stay visible; the workload and commercial clocks are
-// stated as not evaluated rather than inferred from benchmark matches.
+// tranches under rubric 0.4.1. Censored references stay visible; each task set carries its own
+// T14 label and sets are never pooled; the workload and commercial clocks are stated as not
+// evaluated rather than inferred from benchmark matches.
 const SCALE_DAYS = 400;
 const MONTH_MARKS = [4, 6].map((months) => ({ months, pos: (100 * months * 30.44) / SCALE_DAYS }));
 const derived = (file) => readFileSync(new URL(`../data/derived/${file}`, import.meta.url), 'utf8');
@@ -236,21 +237,23 @@ function pairRows(rows, scoreKey) {
   return rows.map((row) => {
     const confirmed = row.confirmed_lag_days !== '';
     const lag = confirmed ? `${row.confirmed_lag_days}` : `${row.censored_days}+`;
-    const match = confirmed ? `${escape(row.confirmed_model)} <span class="caption">(${escape(row.confirmed_released)}; ${Number(row.confirmed_diff) >= 0 ? '+' : ''}${(100 * Number(row.confirmed_diff)).toFixed(1)} pts, bound ${(100 * Number(row.confirmed_lower_bound)).toFixed(1)})</span>` : '<span class="status-label">Not observed by cutoff</span>';
+    const match = confirmed ? `${escape(row.confirmed_model)} <span class="caption">(${escape(row.confirmed_released)}; ${Number(row.confirmed_diff) >= 0 ? '+' : ''}${(100 * Number(row.confirmed_diff)).toFixed(1)} pts, bound ${(100 * Number(row.confirmed_lower_bound)).toFixed(1)})</span>` : `<span class="status-label">${escape(row.status.replace(/^not/, 'Not'))}</span>`;
     const nominal = row.nominal_model ? `${escape(row.nominal_model)} <span class="caption">(${row.nominal_lag_days} d)</span>` : '—';
     return `<tr data-status="${confirmed ? 'matched' : 'censored'}"><th scope="row">${escape(row.reference)} <span class="caption">${escape(row.reference_released)} · ${(100 * Number(row[scoreKey])).toFixed(1)}%</span></th><td class="bar-col">${lagBar(row)}</td><td class="num">${lag}</td><td>${match}</td><td>${nominal}</td></tr>`;
   }).join('\n          ');
 }
 
-function pairTable({ id, title, caption, rows, scoreKey, summary, flags }) {
+const interval = (summary) => `median ${months(summary.median_months)} months (95% interval ${months(summary.ci_lower_months)}–${months(summary.ci_upper_months)})`;
+
+function pairTable({ id, title, caption, rows, scoreKey, summary, end, flags }) {
   return `<h3 class="table-title" id="${id}">${escape(title)}</h3>
       <div class="table-wrap" role="region" tabindex="0" aria-labelledby="${id}-caption"><table class="bar-table release-pairs">
-        <caption id="${id}-caption">${escape(caption)} Bars run from the reference's release to its first confirmed open match (solid) or to the cutoff when none was observed (hatched); markers sit at four and six months; scale 0–${SCALE_DAYS} days.</caption>
+        <caption id="${id}-caption">${escape(caption)} Bars run from the reference's release to its first confirmed open match (solid) or, when none was observed, to the end of follow-up on ${escape(end)} (hatched): the earlier of the study cutoff and the source's last evaluation. Markers sit at four and six months; scale 0–${SCALE_DAYS} days.</caption>
         <thead><tr><th scope="col">Frontier reference</th><th scope="col" class="bar-col">Lag</th><th scope="col" class="num">Days</th><th scope="col">First confirmed open match</th><th scope="col">First nominal match</th></tr></thead>
         <tbody>
           ${pairRows(rows, scoreKey)}
         </tbody></table></div>
-      <p class="caption">Kaplan–Meier median ${months(summary.median_months)} months (95% interval ${months(summary.ci_lower_months)}–${months(summary.ci_upper_months)}) · ${summary.events} of ${summary.references} references matched · adopted T14 label “${escape(summary.adopted_rule_label)}”. ${flags}</p>`;
+      <p class="caption"><strong>T14 label (rubric 0.4.1): “${escape(summary.t14_label)}”.</strong> Kaplan–Meier ${interval(summary)} · ${summary.events} of ${summary.references} references matched. ${flags}</p>`;
 }
 
 export function equivalencyBody(reviewStrip) {
@@ -261,45 +264,44 @@ export function equivalencyBody(reviewStrip) {
   const agent = parseCSV(derived('agent-history-pairs.csv')).rows;
   const agentSummary = JSON.parse(derived('agent-history-summary.json'));
   const pick = (protocol, variant) => agent.filter((row) => row.protocol === protocol && row.variant === variant);
-  const banking = pick('banking', 'primary');
-  const qwen = new Map(pick('banking', 'qwen-3.8-max-open').map((row) => [row.reference, row]));
+  const qwen = agentSummary['banking__qwen-3.8-max-open'];
+  const bankingRows = pick('banking', 'released-checkpoints');
+  const followed = bankingRows.filter((row) => row.censored_days !== '').map((row) => Number(row.censored_days)).sort((a, b) => a - b);
   const claim = (id) => siteLink(`evidence.html#${id.toLowerCase()}`, id);
+  const atCutoff = (summary) => `Censored at the study cutoff instead: “${escape(summary.confirmed_at_study_cutoff.t14_label)}”.`;
   return `<main id="main" class="wrap" tabindex="-1" data-research-content>
     ${intro('Equivalency / F03', 'Catch-up runs on', 'three clocks.',
     'An open-weight model can match a frontier release on a benchmark, on a defined workload, or commercially. This view shows the benchmark clock where published evidence allows it, keeps every unmatched release as a censored record, and states that the workload and commercial clocks are not yet evaluated.',
-    `Rubric 0.4.0 · Cutoff ${escape(agentSummary.cutoff)} · Published leaderboard rows, unpaired where per-task results are missing · No own runs`)}
+    `Rubric ${escape(agentSummary.rubric)} · Study cutoff ${escape(agentSummary.cutoff)} · Published leaderboard rows, unpaired where per-task results are missing · No own runs`)}
     ${reviewStrip}
     <section class="section" id="release-pairs" aria-labelledby="pairs-title">
-      <div class="section-heading"><div><p class="eyebrow">F03 / Release-pair clocks</p><h2 id="pairs-title">Each frontier release, and the wait for an open match.</h2></div><p>A match means the open model's success rate is statistically no worse than the reference's within a margin that shrinks with task count (rubric T1–T2). Open models are dated by when their weights became downloadable.</p></div>
+      <div class="section-heading"><div><p class="eyebrow">F03 / Release-pair clocks</p><h2 id="pairs-title">Each frontier release, and the wait for an open match.</h2></div><p>A match means the open model's success rate is statistically no worse than the reference's within a margin that shrinks with task count (rubric T1–T2). Open models are dated by when their weights became downloadable, and count only when the evaluated system is the released checkpoint.</p></div>
       <div class="cards">
-        <article class="card"><span class="step">Benchmark clock</span><span class="status-label">Evaluated on published rows</span><h3>Two protocols, one sensitivity.</h3><p>τ²-bench is the primary agent set. SWE-bench Verified is contamination-flagged history and cannot decide the hypothesis.</p></article>
-        <article class="card"><span class="step">Workload clock</span><span class="status-label">Not evaluated</span><h3>Needs own runs.</h3><p>Matched-quality runs on the adopted coding, extraction and agent workloads are Phase 2 work and await a spend decision.</p></article>
+        <article class="card"><span class="step">Benchmark clock</span><span class="status-label">Evaluated on published rows</span><h3>Three task sets, labelled separately.</h3><p>τ²-bench is the primary agent set and its banking domain the secondary set; SWE-bench Verified is contamination-flagged coding history. Sets are never pooled.</p></article>
+        <article class="card"><span class="step">Workload clock</span><span class="status-label">Not evaluated</span><h3>Needs own runs.</h3><p>Phase 2 spend is approved; matched-quality runs on the adopted coding, extraction and agent workloads wait for model API access.</p></article>
         <article class="card"><span class="step">Commercial clock</span><span class="status-label">Not evaluated</span><h3>Needs a workload match first.</h3><p>Then licence, two hosted providers with public prices, context length and US availability (rubric T8).</p></article>
       </div>
       ${pairTable({ id: 'agent-pairs', title: 'τ²-bench: airline, retail and telecom (primary agent set)', scoreKey: 'reference_pass1',
     caption: `Pooled pass^1 over ${agentSummary.adopted.tasks} tasks, gpt-5.2 user simulator, standard submissions; margin ${agentSummary.adopted.delta_points} points.`,
-    rows: pick('adopted', 'primary'), summary: agentSummary.adopted.confirmed,
-    flags: `Only two references are covered: no Anthropic or OpenAI release after GPT-5.2 has rows on these domains. Claude Sonnet 4.5 is a reference by construction as the oldest closed model in the subset. ${claim('CL-056')}` })}
+    rows: pick('adopted', 'released-checkpoints'), summary: agentSummary.adopted.confirmed, end: agentSummary.adopted.follow_up_end,
+    flags: `Only two references are covered: no Anthropic or OpenAI release after GPT-5.2 has rows on these domains, and Claude Sonnet 4.5 is a reference by construction as the oldest closed model in the subset. ${claim('CL-056')}` })}
+      ${pairTable({ id: 'banking-pairs', title: 'τ²-bench: banking_knowledge, alltools retrieval (secondary agent set)', scoreKey: 'reference_pass1',
+    caption: `Pass^1 over ${agentSummary.banking.tasks} tasks, same simulator and grader; margin ${agentSummary.banking.delta_points} points. Rows were evaluated through ${agentSummary.banking.follow_up_end}.`,
+    rows: bankingRows, summary: agentSummary.banking.confirmed, end: agentSummary.banking.follow_up_end,
+    flags: `Fragile: the label rests on ${agentSummary.banking.confirmed.events} matches, and the ${followed.length} unmatched references were followed for only ${followed[0]}–${followed.at(-1)} days. ${atCutoff(agentSummary.banking)} If Qwen 3.8 Max's later open checkpoint counted for the hosted model, ${qwen.confirmed.events} of ${qwen.confirmed.references} references would match (${interval(qwen.confirmed)}; “${escape(qwen.confirmed.t14_label)}”). ${claim('CL-057')} · ${claim('CL-058')}` })}
       ${pairTable({ id: 'coding-pairs', title: 'SWE-bench Verified, Bash Only (contamination-flagged history)', scoreKey: 'reference_resolved',
-    caption: 'Resolved rate on 500 tasks in one minimal harness (mini-SWE-agent); margin 3 points; paired by task where per-task files are trustworthy.',
-    rows: coding, summary: codingSummary.confirmed,
-    flags: `History only (T12): never the sole basis for dating a catch-up. Harness versions are mixed. ${claim('CL-055')}` })}
-      <details class="sensitivity" id="banking-sensitivity">
-        <summary>Sensitivity, not adopted: τ²-bench <code>banking_knowledge</code> (${agentSummary.banking.tasks} tasks, margin ${agentSummary.banking.delta_points} points)</summary>
-        ${pairTable({ id: 'banking-pairs', title: 'Retrieval-heavy banking domain, alltools configuration', scoreKey: 'reference_pass1',
-    caption: 'Published rows evaluated through 2026-08-03; Qwen 3.8 Max treated as closed (the hosted API was evaluated).',
-    rows: banking, summary: agentSummary.banking.confirmed,
-    flags: `If Qwen 3.8 Max's later open checkpoint is counted, ${[...qwen.values()].filter((row) => row.confirmed_lag_days !== '').length} of ${qwen.size} references match (median ${months(agentSummary['banking__qwen-3.8-max-open'].confirmed.median_months)} months). Informs proposed amendment 0.4.1 only. ${claim('CL-057')}` })}
-      </details>
+    caption: 'Resolved rate on 500 tasks in one minimal harness (mini-SWE-agent), kept as one protocol across harness versions; margin 3 points; paired by task where per-task files are trustworthy.',
+    rows: coding, summary: codingSummary.confirmed, end: codingSummary.follow_up_end,
+    flags: `History only (T12): never the sole basis for dating a catch-up. ${claim('CL-055')}` })}
       <h3 class="table-title" id="coverage">What the benchmark clock cannot see yet</h3>
       <div class="cards">
-        <article class="card"><span class="step">SWE-Bench Pro · primary coding</span><span class="status-label">No lag observation</span><p>Only four public per-task result files are reachable. Their one open model predates every reference. Newer results need leaderboard or bucket access.</p></article>
+        <article class="card"><span class="step">SWE-Bench Pro · primary coding</span><span class="status-label">Data being sourced</span><p>Only four public per-task result files are reachable here, and their one open model predates every reference. The author is sourcing the leaderboard's per-task results from another environment.</p></article>
         <article class="card"><span class="step">Terminal-Bench 2.0 · secondary agents</span><span class="status-label">Not evaluable</span><p>Rows run with the neutral Terminus 2 harness are served only from an unreachable hub; committed data has no open model under it.</p></article>
         <article class="card"><span class="step">ffx-0.4 · extraction</span><span class="status-label">Gold reviewed · frozen</span><p>A 90-instance set built from the attested filings, checked by the financial reviewer. No model has been run on it yet.</p></article>
       </div>
       <div class="two-column compact">
         <div class="gate-note"><h3>What a match here does not mean</h3><p>It is not workload or commercial catch-up. Scores are published single submissions; release dates are submitter-reported; open-weight status comes from indexed model cards. Infrastructure errors count as failures in the τ²-bench rows.</p></div>
-        <div class="gate-note"><h3>Decisions awaiting the author</h3><p>Proposed amendment 0.4.1: an inconclusive label for unbounded intervals, at least five references before any label, a secondary banking set, released checkpoints only, and censoring at a source's last evaluation. ${docLink('research/PHASE1-AGENT-HISTORY.md#ph1a-issues', 'Issues ↗')}</p></div>
+        <div class="gate-note"><h3>Rules applied (rubric 0.4.1)</h3><p>A T14 label needs at least five references; an interval limit that is not reached makes the label inconclusive; follow-up ends at the earlier of the study cutoff and the source's last evaluation, with the study-cutoff reading reported beside it. No primary set can decide the four-to-six-month hypothesis yet. ${docLink('research/WORKLOAD-RUBRICS.md#selections', 'Rubric ↗')}</p></div>
       </div>
       <p class="caption">Static fallback: ${docLink('research/PHASE1-AGENT-HISTORY.md', 'Agent tranche ↗')} · ${docLink('research/PHASE1-CODING-HISTORY.md', 'Coding history ↗')} · <a href="../data/derived/agent-history-pairs.csv">Agent pairs (CSV)</a> · <a href="../data/derived/coding-history-pairs.csv">Coding pairs (CSV)</a> · ${siteLink('paper.html#p04', 'Return to P04 →')}</p>
     </section>

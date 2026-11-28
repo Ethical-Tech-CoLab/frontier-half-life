@@ -1,22 +1,24 @@
-// Phase 1, agent tranche: τ²-bench benchmark clock under rubric 0.4.0, from published
-// leaderboard rows (unpaired; trajectories are not reachable). The adopted protocol pools the
-// airline, retail and telecom domains; banking_knowledge is a disclosed, non-adopted sensitivity.
+// Phase 1, agent tranche: τ²-bench benchmark clock under rubric 0.4.1, from published
+// leaderboard rows (unpaired; trajectories are not reachable). The primary set pools the airline,
+// retail and telecom domains; banking_knowledge (alltools retrieval) is the secondary set.
 // Run: node tools/evaluate-agent-history.mjs [--check]
 import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { margin } from '../docs/assets/js/model/clocks.mjs';
-import { bestByModel, evaluatePairs, frontierReferences, csv, round, summarize, CUTOFF, RUBRIC } from './evaluate-coding-history.mjs';
+import { bestByModel, evaluatePairs, frontierReferences, followUpEnd, csv, round, summarize, CUTOFF, RUBRIC } from './evaluate-coding-history.mjs';
 
 const RAW = new URL('../data/raw/tau2-leaderboard/', import.meta.url);
 // `base` split sizes at the pinned commit (see data/raw/tau2-leaderboard/SOURCE.md).
 export const TASKS = Object.freeze({ airline: 50, retail: 114, telecom: 114, banking_knowledge: 97 });
 export const SIMULATOR = 'gpt-5.2';
 export const PROTOCOLS = Object.freeze({
-  adopted: { domains: ['airline', 'retail', 'telecom'], label: 'τ²-bench airline + retail + telecom, pooled pass^1 (rubric 0.4.0 primary agent set)' },
-  banking: { domains: ['banking_knowledge'], retrieval: 'alltools', label: 'τ²-bench banking_knowledge, alltools retrieval (sensitivity only; not adopted)' },
+  adopted: { role: 'primary', domains: ['airline', 'retail', 'telecom'], label: 'τ²-bench airline + retail + telecom, pooled pass^1 (primary agent set)' },
+  banking: { role: 'secondary', domains: ['banking_knowledge'], retrieval: 'alltools', label: 'τ²-bench banking_knowledge, alltools retrieval (secondary agent set, rubric 0.4.1)' },
 });
 // Weight availability from indexed excerpts of model cards and release notes (SRC-034). Open models are
-// dated by when weights became downloadable, not by hosted launch.
+// dated by when weights became downloadable, not by hosted launch. Rubric 0.4.1 (T10): a model counts
+// as open only when the evaluated system is the released checkpoint; `sensitivityOpenFrom` marks a
+// distinct open checkpoint that is shown only as a sensitivity.
 export const WEIGHTS = Object.freeze({
   'GLM-5': { open: true, weights: '2026-02-11', licence: 'MIT', note: 'zai-org/GLM-5 on Hugging Face' },
   'Qwen3.5-397B-A17B': { open: true, weights: '2026-02-16', licence: 'Apache-2.0', note: 'Qwen/Qwen3.5-397B-A17B on Hugging Face; date as submitted' },
@@ -63,42 +65,43 @@ export function toModel(s, protocol, { openFromSensitivity = false } = {}) {
 }
 
 function evaluate(submissions, protocol, options = {}) {
-  const models = bestByModel(submissions.filter((s) => eligible(s, protocol)).map((s) => toModel(s, protocol, options)));
-  const followUpEnd = models.map((m) => m.evaluated).sort().at(-1);
-  return { models, followUpEnd, pairs: evaluatePairs(models), pairsAtSourceEnd: evaluatePairs(models, followUpEnd < CUTOFF ? followUpEnd : CUTOFF) };
+  const rows = submissions.filter((s) => eligible(s, protocol)).map((s) => toModel(s, protocol, options));
+  const models = bestByModel(rows);
+  const end = followUpEnd(rows.flatMap((m) => [m.evaluated, m.released]));
+  return { models, end, pairs: evaluatePairs(models, end), pairsAtCutoff: evaluatePairs(models, CUTOFF) };
 }
 
-const pairRow = (key, variant, p) => ({ protocol: key, variant, reference: p.f.model, reference_released: p.f.released, reference_pass1: round(p.f.resolved),
+const pairRow = (key, variant, p) => ({ protocol: key, role: PROTOCOLS[key].role, variant, reference: p.f.model, reference_released: p.f.released, reference_pass1: round(p.f.resolved),
   tasks: p.f.n, delta: round(p.delta, 2),
   confirmed_model: p.confirmed?.model ?? '', confirmed_released: p.confirmed?.released ?? '', confirmed_lag_days: p.confirmed?.lag ?? '',
   confirmed_diff: round(p.confirmed?.diff), confirmed_lower_bound: round(p.confirmed?.lower),
   nominal_model: p.nominal?.model ?? '', nominal_released: p.nominal?.released ?? '', nominal_lag_days: p.nominal?.lag ?? '', nominal_diff: round(p.nominal?.diff),
-  status: p.confirmed ? 'confirmed match' : `not observed by cutoff ${CUTOFF}`, censored_days: p.confirmed ? '' : p.censored,
+  status: p.confirmed ? 'confirmed match' : `not observed by ${p.end}`, censored_days: p.confirmed ? '' : p.censored,
   preexisting_matches: p.preexisting.join(';'), method: 'unpaired (published pass^1, four trials per task)' });
 
 export async function build() {
   const submissions = await loadSubmissions();
   const runs = [
-    ['adopted', 'primary', evaluate(submissions, PROTOCOLS.adopted)],
-    ['banking', 'primary', evaluate(submissions, PROTOCOLS.banking)],
+    ['adopted', 'released-checkpoints', evaluate(submissions, PROTOCOLS.adopted)],
+    ['banking', 'released-checkpoints', evaluate(submissions, PROTOCOLS.banking)],
     ['banking', 'qwen-3.8-max-open', evaluate(submissions, PROTOCOLS.banking, { openFromSensitivity: true })],
   ];
-  const modelRows = runs.filter(([, variant]) => variant === 'primary').flatMap(([key, , run]) => {
+  const modelRows = runs.filter(([, variant]) => variant === 'released-checkpoints').flatMap(([key, , run]) => {
     const refs = frontierReferences(run.models);
     return [...run.models].sort((a, b) => a.released.localeCompare(b.released) || a.model.localeCompare(b.model)).map((m) => ({
-      protocol: key, model: m.model, org: m.org, launched_submitter_reported: m.launched, clock_date: m.released, open_weight: m.openWeight,
+      protocol: key, role: PROTOCOLS[key].role, model: m.model, org: m.org, launched_submitter_reported: m.launched, clock_date: m.released, open_weight: m.openWeight,
       licence: m.licence, weight_note: m.openWeightNote, submission: m.submission, harness: m.harness, reasoning_effort: m.effort,
       evaluated: m.evaluated, pass1: round(m.resolved), tasks: m.n, per_domain_pass1: m.perDomain,
       frontier_reference: refs.some((f) => f.model === m.model) }));
   });
   const summary = { rubric: RUBRIC, cutoff: CUTOFF, simulator: SIMULATOR, source: 'data/raw/tau2-leaderboard (pinned)',
-    status: 'Published leaderboard rows; unpaired; one row per model (best configuration). Adopted protocol only decides; banking is a sensitivity.' };
+    status: 'Published leaderboard rows; unpaired; one row per model (best configuration). Primary and secondary sets are labelled separately and never pooled.' };
   for (const [key, variant, run] of runs) {
-    summary[`${key}${variant === 'primary' ? '' : `__${variant}`}`] = { label: PROTOCOLS[key].label, tasks: run.models[0]?.n ?? 0,
+    summary[`${key}${variant === 'released-checkpoints' ? '' : `__${variant}`}`] = { role: variant === 'released-checkpoints' ? PROTOCOLS[key].role : 'sensitivity', label: PROTOCOLS[key].label, tasks: run.models[0]?.n ?? 0,
       delta_points: run.models.length ? Math.round(margin(run.models[0].n) * 100) : null, models: run.models.length,
       open_models: run.models.filter((m) => m.openWeight).length, references: frontierReferences(run.models).map((f) => f.model),
-      source_follow_up_end: run.followUpEnd, confirmed: summarize(run.pairs, 'confirmed'), nominal: summarize(run.pairs, 'nominal'),
-      confirmed_censored_at_source_end: summarize(run.pairsAtSourceEnd, 'confirmed') };
+      follow_up_end: run.end, confirmed: summarize(run.pairs, 'confirmed'), nominal: summarize(run.pairs, 'nominal'),
+      confirmed_at_study_cutoff: summarize(run.pairsAtCutoff, 'confirmed') };
   }
   return { modelRows, runs, summary, files: {
     'data/derived/agent-history-models.csv': csv(modelRows),

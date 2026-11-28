@@ -1,4 +1,4 @@
-// Release-pair clock statistics for rubric 0.4.0 (T1, T2, T11, T13, T14).
+// Release-pair clock statistics for rubric 0.4.1 (T1, T2, T11, T13, T14).
 // Pure functions shared by the Phase 1 tools and tests.
 export const DAYS_PER_MONTH = 30.44;
 export const Z_ONE_SIDED_95 = 1.6448536269514722;
@@ -72,11 +72,14 @@ export function kmMedian(observations) {
   return { median, lower, upper, events: observations.filter((o) => o.event).length, n: observations.length };
 }
 
-// T14 as adopted: consistent if the interval overlaps 4–6 months, refuted if entirely outside,
-// otherwise inconclusive (median not estimable). `upper = null` means unbounded.
-export function hypothesisDecision({ median, lower, upper }) {
-  if (median === null || lower === null) return 'inconclusive';
+// T14 (rubric 0.4.1): no label below MIN_REFERENCES references; "inconclusive" when the median or
+// either interval limit cannot be estimated (an unreached upper limit included); otherwise
+// "consistent" if the 95% interval overlaps 4–6 months and "refuted" if it lies entirely outside.
+export const MIN_REFERENCES = 5;
+export function hypothesisDecision({ median, lower, upper, n }) {
+  if (!(n >= MIN_REFERENCES)) return 'insufficient references';
+  if (median === null || lower === null || upper === null) return 'inconclusive';
   const lo = lower / DAYS_PER_MONTH;
-  const hi = upper === null ? Infinity : upper / DAYS_PER_MONTH;
+  const hi = upper / DAYS_PER_MONTH;
   return hi < 4 || lo > 6 ? 'refuted' : 'consistent';
 }

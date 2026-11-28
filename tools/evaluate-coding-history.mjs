@@ -1,5 +1,5 @@
 // Phase 1, coding history tranche: benchmark clock on SWE-bench Verified "Bash Only"
-// (mini-SWE-agent) under rubric 0.4.0. Contamination-flagged history (T12): never the
+// (mini-SWE-agent) under rubric 0.4.1. Contamination-flagged history (T12): never the
 // sole basis for dating a catch-up or deciding the four-to-six-month hypothesis.
 // Run: node tools/evaluate-coding-history.mjs [--check]
 import { readFile, readdir, writeFile, access } from 'node:fs/promises';
@@ -8,7 +8,7 @@ import { margin, pairedComparison, unpairedComparison, matchStatus, daysBetween,
 
 const RAW = new URL('../data/raw/swebench-verified-bash-only/', import.meta.url);
 export const CUTOFF = '2026-11-30';
-export const RUBRIC = '0.4.0';
+export const RUBRIC = '0.4.1';
 // Same model under different tags (explicit, reviewable).
 export const ALIASES = Object.freeze({
   'claude-4-5-opus': 'claude-opus-4-5-20251101',
@@ -55,7 +55,7 @@ export async function loadSubmissions() {
       }
     }
     out.push({
-      submission: name, model, display: field(yaml, 'name'), org: field(yaml, 'model_org') || field(yaml, 'org'),
+      submission: name, submitted: isoDate(name.slice(0, 8)), model, display: field(yaml, 'name'), org: field(yaml, 'model_org') || field(yaml, 'org'),
       released: isoDate(field(yaml, 'model_release_date')), harness: field(yaml, 'mini-swe-agent_version'),
       effort: field(yaml, 'reasoning_effort') || 'default', resolved, perInstance,
       openWeight: override ? true : field(yaml, 'os_model') === 'true', openWeightNote: override ?? '',
@@ -99,6 +99,14 @@ export function compare(o, f) {
   return unpairedComparison(o.resolved, o.n, f.resolved, f.n);
 }
 
+// T13 (rubric 0.4.1): follow-up ends at the earlier of the study cutoff and the source's last observation
+// (latest evaluation or clock date in the source), so a source that stopped publishing does not
+// lengthen censored follow-up.
+export function followUpEnd(dates, cutoff = CUTOFF) {
+  const last = [...dates].filter(Boolean).sort().at(-1);
+  return last && last < cutoff ? last : cutoff;
+}
+
 export function evaluatePairs(models, cutoff = CUTOFF) {
   const open = models.filter((m) => m.openWeight).sort((a, b) => a.released.localeCompare(b.released) || a.model.localeCompare(b.model));
   return frontierReferences(models).map((f) => {
@@ -111,7 +119,7 @@ export function evaluatePairs(models, cutoff = CUTOFF) {
     const censored = daysBetween(f.released, cutoff);
     const describe = (hit) => (hit ? { model: hit.o.model, released: hit.o.released, lag: daysBetween(f.released, hit.o.released),
       diff: hit.cmp.diff, lower: hit.cmp.lower, method: hit.cmp.method, harness: hit.o.harness, effort: hit.o.effort } : null);
-    return { f, delta, confirmed: describe(confirmed), nominal: describe(nominal), censored, preexisting };
+    return { f, delta, confirmed: describe(confirmed), nominal: describe(nominal), censored, end: cutoff, preexisting };
   });
 }
 
@@ -129,15 +137,17 @@ export function summarize(pairs, key) {
   return { events: km.events, references: km.n, median_days: km.median, median_months: months(km.median),
     ci_lower_months: months(km.lower), ci_upper_months: km.upper === null ? 'not reached' : months(km.upper),
     within_6_months: observations.filter((o) => o.event && o.time <= 6 * DAYS_PER_MONTH).length,
-    adopted_rule_label: hypothesisDecision(km) };
+    t14_label: hypothesisDecision(km) };
 }
 
 export async function build() {
   const submissions = await loadSubmissions();
   const models = bestByModel(submissions);
-  const pairs = evaluatePairs(models);
+  const end = followUpEnd(submissions.flatMap((s) => [s.submitted, s.released]));
+  const pairs = evaluatePairs(models, end);
+  const pairsAtCutoff = evaluatePairs(models, CUTOFF);
   const majors = [...new Set(submissions.map((s) => s.harness.split('.')[0]))].sort();
-  const sameVersion = majors.flatMap((major) => evaluatePairs(bestByModel(submissions, major)).map((p) => ({ major, ...p })));
+  const sameVersion = majors.flatMap((major) => evaluatePairs(bestByModel(submissions, major), end).map((p) => ({ major, ...p })));
   const modelRows = models.sort((a, b) => a.released.localeCompare(b.released) || a.model.localeCompare(b.model)).map((m) => ({
     model: m.model, display: m.display, org: m.org, released_submitter_reported: m.released, open_weight: m.openWeight,
     open_weight_note: m.openWeightNote, best_submission: m.submission, harness: m.harness, reasoning_effort: m.effort,
@@ -148,12 +158,13 @@ export async function build() {
     confirmed_model: p.confirmed?.model ?? '', confirmed_released: p.confirmed?.released ?? '', confirmed_lag_days: p.confirmed?.lag ?? '',
     confirmed_diff: round(p.confirmed?.diff), confirmed_lower_bound: round(p.confirmed?.lower), confirmed_method: p.confirmed?.method ?? '',
     nominal_model: p.nominal?.model ?? '', nominal_released: p.nominal?.released ?? '', nominal_lag_days: p.nominal?.lag ?? '', nominal_diff: round(p.nominal?.diff),
-    status: p.confirmed ? 'confirmed match' : `not observed by cutoff ${CUTOFF}`, censored_days: p.confirmed ? '' : p.censored,
+    status: p.confirmed ? 'confirmed match' : `not observed by ${p.end}`, censored_days: p.confirmed ? '' : p.censored,
     preexisting_matches: p.preexisting.join(';'), flag: 'contamination-flagged history (T12)' });
   const summary = {
-    rubric: RUBRIC, task_set: 'SWE-bench Verified (500), Bash Only view, mini-SWE-agent', cutoff: CUTOFF,
+    rubric: RUBRIC, task_set: 'SWE-bench Verified (500), Bash Only view, mini-SWE-agent', cutoff: CUTOFF, follow_up_end: end,
     status: 'Contamination-flagged history (T12). Not used to decide the four-to-six-month hypothesis.',
     confirmed: summarize(pairs, 'confirmed'), nominal: summarize(pairs, 'nominal'),
+    confirmed_at_study_cutoff: summarize(pairsAtCutoff, 'confirmed'),
     same_harness_major: Object.fromEntries(majors.map((major) => [`v${major}`, summarize(sameVersion.filter((p) => p.major === major), 'confirmed')])),
   };
   return { models: modelRows, pairs, summary, files: {
