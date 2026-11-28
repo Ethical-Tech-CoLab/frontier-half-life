@@ -1,0 +1,53 @@
+model,host,providers,listings,first_listed,context,context_ok,min_input_usd_per_mtok,min_output_usd_per_mtok,us_basis
+GLM-5,AWS,bedrock;bedrock_converse;bedrock_mantle,21,2026-04-04,200000,true,1,3.2,US region named in listing
+GLM-5,Baseten,baseten,1,2026-04-11,,false,0.95,3.15,US-headquartered host
+GLM-5,DeepInfra,deepinfra,1,2026-08-29,202752,true,0.6,2.08,US-headquartered host
+GLM-5,Fireworks AI,azure_ai,1,2026-08-15,200000,true,1.1,3.52,US-headquartered host
+GLM-5,GMI Cloud,gmi,1,2026-11-07,202752,true,0.6,1.92,not established
+GLM-5,Mistral AI,mistral,1,2026-09-19,1048576,true,1.4,4.4,not established
+GLM-5,Novita AI,novita,1,2026-08-29,202800,true,1,3.2,not established
+GLM-5,StreamLake (Kuaishou),streamlake,1,2026-10-31,202752,true,1,3.2,not established
+GLM-5,Together AI,together_ai,1,2026-09-12,202752,true,1,3.2,US-headquartered host
+Qwen3.5-397B-A17B,DeepInfra,deepinfra,1,2026-08-29,262144,true,0.45,3,US-headquartered host
+Qwen3.5-397B-A17B,GMI Cloud,gmi,1,2026-11-07,262144,true,0.6,3.6,not established
+Qwen3.5-397B-A17B,Nebius,nebius,1,2026-09-05,262144,true,0.6,3.6,not established
+Qwen3.5-397B-A17B,Novita AI,novita,1,2026-08-29,262144,true,0.6,3.6,not established
+Qwen3.5-397B-A17B,Scaleway,scaleway,1,2026-06-20,256000,true,0.6,3.6,not established
+Qwen3.5-397B-A17B,StreamLake (Kuaishou),streamlake,1,2026-10-31,258048,true,0.6,3.6,not established
+Qwen3.5-397B-A17B,Together AI,together_ai,1,2026-03-07,262144,true,0.6,3.6,US-headquartered host
+GLM-5.2,Alibaba Cloud,dashscope;qwen_ai_platform;qwencloud,3,2026-08-15,1048576,true,1.4,4.4,not established
+GLM-5.2,Baseten,baseten,2,2026-09-26,1048576,true,1.4,4.4,US-headquartered host
+GLM-5.2,Cloudflare,cloudflare,1,2026-06-27,262144,true,1.4,4.4,US-headquartered host
+GLM-5.2,CoreWeave (W&B Inference),wandb,1,2026-08-29,262000,true,0.62,2.42,US-headquartered host
+GLM-5.2,DeepInfra,deepinfra,1,2026-08-29,1048576,true,0.75,2.4,US-headquartered host
+GLM-5.2,Fireworks AI,azure_ai;fireworks_ai,8,2026-06-20,1048576,true,1.4,4.4,US region named in listing
+GLM-5.2,FriendliAI,friendliai,1,2026-09-19,1048576,true,1.4,4.4,not established
+GLM-5.2,GMI Cloud,gmi,1,2026-11-07,1048576,true,1.4,4.4,not established
+GLM-5.2,Huawei Cloud,huawei_maas,1,2026-11-28,1000000,true,1.4,4.4,not established
+GLM-5.2,Nebius,nebius,1,2026-09-05,1048576,true,1.4,4.4,not established
+GLM-5.2,Novita AI,novita,1,2026-08-29,1048576,true,1.4,4.4,not established
+GLM-5.2,Scaleway,scaleway,1,2026-09-05,256000,true,1.8,5.5,not established
+GLM-5.2,StreamLake (Kuaishou),streamlake,1,2026-10-31,1048566,true,1.4,4.4,not established
+GLM-5.2,Tencent Cloud,tencent,1,2026-10-17,1000000,true,1.4,4.4,not established
+GLM-5.2,Together AI,together_ai,1,2026-08-29,1048575,true,1.4,4.4,US-headquartered host
+Inkling,Baseten,baseten,1,2026-09-26,1048576,true,1,4.05,US-headquartered host
+Inkling,DeepInfra,deepinfra,1,2026-08-29,524288,true,0.95,4.05,US-headquartered host
+Inkling,Fireworks AI,fireworks_ai,1,2026-09-05,1048576,true,1,4.05,US-headquartered host
+Inkling,Together AI,together_ai,2,2026-08-29,524288,true,1,4.05,US-headquartered host
+Kimi K3,AWS,bedrock_converse,6,2026-09-26,1000000,true,3,15,US region named in listing
+Kimi K3,Baseten,baseten,1,2026-09-26,1048576,true,3,15,US-headquartered host
+Kimi K3,Databricks,databricks,1,2026-08-29,1000000,true,3,15,US-headquartered host
+Kimi K3,DeepInfra,deepinfra,1,2026-08-29,1048576,true,2.85,14.25,US-headquartered host
+Kimi K3,Fireworks AI,azure_ai;fireworks_ai,8,2026-08-15,1048576,true,2.1,10.5,US region named in listing
+Kimi K3,GMI Cloud,gmi,1,2026-11-07,1048576,true,3,15,not established
+Kimi K3,Nebius,nebius,1,2026-09-05,1048576,true,3,15,not established
+Kimi K3,Novita AI,novita,1,2026-08-29,1048576,true,3,15,not established
+Kimi K3,Tencent Cloud,tencent,1,2026-10-17,1000000,true,3,15,not established
+Kimi K3,Together AI,together_ai,1,2026-08-29,1048576,true,3,15,US-headquartered host
+Qwen3.8-2.4T-A95B,DeepInfra,deepinfra,1,2026-08-29,262144,true,2,6,US-headquartered host
+Qwen3.8-2.4T-A95B,StreamLake (Kuaishou),streamlake,1,2026-10-31,983616,true,2,6,not established
+Qwen3.8-2.4T-A95B,Together AI,together_ai,1,2026-08-29,1010000,true,2,6,US-headquartered host
+Muse Spark Open,Baseten,baseten,1,2026-10-17,1048576,true,1.25,4.25,US-headquartered host
+Muse Spark Open,Fireworks AI,fireworks_ai,1,2026-10-17,1048576,true,1.25,4.25,US-headquartered host
+Muse Spark Open,Nebius,nebius,1,2026-11-07,1048576,true,1.25,4.25,not established
+Muse Spark Open,Together AI,together_ai,1,2026-10-17,1048576,true,1.25,4.25,US-headquartered host

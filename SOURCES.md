@@ -423,6 +423,20 @@ These records support the [rubric selections](research/WORKLOAD-RUBRICS.md#selec
 - **Use:** τ²-bench benchmark clock in [the Phase 1 agent note](research/PHASE1-AGENT-HISTORY.md).
 - **Feeds:** CL-056, CL-057.
 
+<a id="src-035"></a>
+## SRC-035 — LiteLLM model price registry (weekly extracts)
+
+- **Source:** https://github.com/BerriAI/litellm, `model_prices_and_context_window.json`. 43 weekly commits from 2026-02-07 to 2026-11-28 (the last is `89813239c4dadc032818ea0567bb13795ad5ee5c`). Commits and full-file SHA-256 are listed in [the manifest](data/raw/litellm-prices/MANIFEST.csv).
+- **Local copy:** [data/raw/litellm-prices](data/raw/litellm-prices/SOURCE.md): extracts of the entries for the seven Phase 2 open candidates (provider, mode, per-token list prices, context window), copied unchanged.
+- **Access:** Retrieved 2026-11-28 through the GitHub API and raw file host. The file is MIT-licensed (everything outside `litellm/enterprise/`).
+- **Observed:**
+  - A community-maintained registry of provider model IDs, list prices and context windows.
+  - Its coverage grew about fourfold over 2026 (1.3 MB to 5.2 MB).
+  - Sixteen host listings for earlier models appear in the week of 2026-08-29, consistent with a catalogue sync.
+- **Limit:** A proxy for public availability, not the providers' own pages. A listing date is an upper bound on when a provider began offering a model. Provider independence and US headquarters are coordinator classifications.
+- **Use:** T8 availability conditions in [the commercial-availability note](research/PHASE1-COMMERCIAL-AVAILABILITY.md).
+- **Feeds:** CL-059.
+
 <a id="src-034"></a>
 ## SRC-034 — Open-weight status register for τ²-bench models (indexed excerpts)
 

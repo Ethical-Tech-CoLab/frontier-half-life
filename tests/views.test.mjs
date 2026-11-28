@@ -145,7 +145,8 @@ test('F03 renders every release pair from the derived data and keeps censored re
   assert.equal((html.match(/data-status="censored"/g) ?? []).length, censored);
   assert.equal((html.match(/Not observed by \d{4}-\d{2}-\d{2}/g) ?? []).length, censored);
   for (const row of [...agent, ...coding].filter((r) => r.confirmed_lag_days !== '')) assert.ok(html.includes(`<td class="num">${row.confirmed_lag_days}</td>`), row.reference);
-  assert.equal((html.match(/<span class="status-label">Not evaluated<\/span>/g) ?? []).length, 2, 'workload and commercial clocks');
+  assert.equal((html.match(/<span class="status-label">Not evaluated(?: · [^<]+)?<\/span>/g) ?? []).length, 2, 'workload and commercial clocks');
+  assert.match(html, /Not evaluated · availability met for \d+ of \d+/);
   for (const label of ['insufficient references', 'refuted', 'inconclusive']) assert.match(html, new RegExp(`T14 label \\(rubric 0\\.4\\.1\\): “${label}”`));
   assert.match(html, /href="\.\.\/data\/derived\/agent-history-pairs\.csv"/);
   assert.match(html, /href="evidence\.html#cl-056"/);
