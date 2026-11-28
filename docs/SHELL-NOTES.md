@@ -2,7 +2,8 @@
 
 Initial author: **yorkerhodes3**. This static, no-build-step site publishes the
 **review draft** of the paper and an evidence room. Filing passages are located
-and internally checked (W1), but no claim is verified; model calibration and
+and internally checked (W1); the company claims were verified by the financial
+reviewer on 2026-11-28. Model calibration and
 analytical release remain gated. The author approved the specification and
 plan/backlog on 2026-11-28; these document verdicts do not verify research
 claims. Nothing is fetched at runtime: the reader and evidence room are
@@ -31,8 +32,9 @@ uncalibrated scenarios computed in the browser by the shared task-energy model.
   `#scenario-comparison` (F07, return to P08): the indexed rebound lab. Every
   value is a declared scenario assumption for an abstract **illustrative indexed
   workload**, labeled "Illustrative indexed scenario — not calibrated, not a
-  forecast" in text. No company calibration exists (filing claims are located
-  but unverified) and workload rubrics (T-005) are unreviewed. Field errors
+  forecast" in text. No company calibration exists (filing claims are verified,
+  but the filings disclose no task volumes or energy), and no own runs exist on
+  the adopted workload rubrics (T-005). Field errors
   withhold affected results and label the previous output stale. Run manifests
   (JSON, at most 1 MiB) export and replay all three futures; query parameters such
   as `?scenario=rebound-acceleration&e=1.4` replay one future. The page is
@@ -44,7 +46,7 @@ uncalibrated scenarios computed in the browser by the shared task-energy model.
   summed) plus the seven research candidates with unknown fields. F08 evaluates
   the compute-pressure boundary on reported quarters; `assets/js/stress.mjs`
   makes the illustrative threshold adjustable (progressive enhancement) and the
-  other two boundaries show insufficient evidence. Values are located, unverified.
+  other two boundaries show insufficient evidence. Values are located and verified.
 - `efficiency.html#task-and-financial-measures` (F02, return to P03) keeps six
   measures in their own units; only the financial ratio has located values and
   every other row states why it is unknown.

@@ -9,6 +9,9 @@ import { margin } from '../docs/assets/js/model/clocks.mjs';
 const root = new URL('../', import.meta.url);
 const OUT = 'research/ffx-0.4/';
 export const VERSION = 'ffx-0.4';
+// Frozen after the financial reviewer approved the gold without changes (2026-11-28).
+export const REVIEW = Object.freeze({ reviewer: 'yorkerhodes3', date: '2026-11-28' });
+export const FROZEN_SHA256 = '133711551557c90efa51ef69885320c25b71d79f0a350a2486ade7f8c9509a48';
 // Free-text facts carry paraphrased gold values, which exact-match scoring would penalize unfairly.
 export const EXCLUDED_FACTS = Object.freeze(['CI-DEF', 'CI-DEF-2026', 'CE-DEF', 'ST-COST', 'C-LAMBDA-STATUS', 'C-FLUIDSTACK', 'CHIP-FAMILIES']);
 const TABLE_FACTS = new Set(['REV-ANNUAL', 'CI-ANNUAL', 'REV-Q', 'CI-Q', 'CI-PCT-Q', 'CI-PCT-9M', 'OBL-TABLE']);
@@ -127,7 +130,8 @@ export async function build() {
 | --- | --- |
 | Built by | \`node tools/build-ffx.mjs\` (deterministic, offline; \`--check\` fails if stale) |
 | Initial author / coordinator | yorkerhodes3 |
-| Status | **Gold pending the financial reviewer's check.** Not frozen; no model has been run |
+| Status | **Frozen.** Gold approved by the financial reviewer (${REVIEW.reviewer}, ${REVIEW.date}) without changes; no model has been run |
+| Checksum | SHA-256 of \`instances.jsonl\`: \`${FROZEN_SHA256}\` |
 | Sources | Author-attested filing captures (S-1, Amendments 1–3, final prospectus) and the [W1 extraction](../../data/extracted/w1-filing-facts.csv) |
 | Instances | ${counts.instances} (${counts.fact} fact passages, ${counts.null_distractors} null-gold distractors); ${counts.fields} fields, ${counts.null_gold_fields} with null gold |
 | Equivalence margin | δ = ${delta === null ? 'none (fewer than 80 instances)' : `${Math.round(delta * 100)} points`} for ${counts.instances} instances (T1) |
@@ -143,14 +147,17 @@ export async function build() {
 ## Known limitations
 
 - About ${counts.instances} instances, below the 150 proposed in rubric §0.2, because exhibit records were not added: their only gold source is the filing index, which paraphrases titles. The margin is wider as a result.
-- Gold for fact passages comes from this project's own patterns; distractor nulls rely on a keyword and value-string check. Both need the financial reviewer's check before the set is frozen.
+- Gold for fact passages comes from this project's own patterns; distractor nulls rely on a keyword and value-string check. Both were checked by the financial reviewer before the set was frozen.
 - Single domain (one issuer's 2026 registration sequence).
 
-## Review checklist for the financial reviewer
+## Review record
 
+The financial reviewer was asked to:
 1. Spot-check fact passages: does each gold value match the passage, with the right unit and period?
 2. Check every null-distractor passage: does it truly not state the field?
-3. Approve, or list instance IDs to fix or remove. The set is then frozen as \`${VERSION}\` with a checksum.
+3. Approve, or list instance IDs to fix or remove.
+
+**Outcome (${REVIEW.date}, ${REVIEW.reviewer}):** approved without changes; the set is frozen as \`${VERSION}\` with the checksum above. Any later change needs a new version.
 ${dropped.length ? `\n## Dropped passages\n\n${dropped.map((d) => `- \`${d.key}\`: ${d.reason}`).join('\n')}\n` : ''}`;
   return { instances, counts, dropped, files: {
     [`${OUT}instances.jsonl`]: `${instances.map((i) => JSON.stringify(i)).join('\n')}\n`,

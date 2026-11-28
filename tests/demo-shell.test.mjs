@@ -255,7 +255,7 @@ test('each static page is no-JS readable, has labeled navigation/status/skip foc
     assert.match(html, /id="nav-toggle"[^>]+aria-controls="primary-nav"[^>]+aria-expanded="false" hidden/);
     assert.match(html, /id="theme-control"[^>]+hidden/);
     assert.equal((html.match(/aria-current="page"/g) || []).length, 1);
-    for (const status of ['Passages located · unverified', 'Financial review pending', 'Review draft · no calibrated results']) assert.ok(html.includes(status), `${page}: ${status}`);
+    for (const status of ['Company claims verified · 2026-11-28', 'Financial done · research review open', 'Review draft · no calibrated results']) assert.ok(html.includes(status), `${page}: ${status}`);
     assert.doesNotMatch(html, /Demo shell only|no analytical results/);
     assert.ok(html.includes(SITE.author) && html.includes(SITE.version));
     assert.match(html, /<a href="rebound.html" data-site-link[^>]*>Rebound lab<\/a>/);

@@ -3,7 +3,7 @@ export const SITE = Object.freeze({
   author: 'yorkerhodes3',
   documentBase: 'https://github.com/Ethical-Tech-CoLab/frontier-half-life/blob/main/',
   captureThrough: '2026-11-25',
-  reviewState: 'Passages located · review pending',
+  reviewState: 'Company claims verified · 2026-11-28',
   // Pinned review snapshots: sources at the git tag; PDFs printed from that commit.
   snapshots: Object.freeze([Object.freeze({
     id: 'v0.4-review.1', date: '2026-11-28',

@@ -4,7 +4,7 @@
 | --- | --- |
 | Initial author / coordinator | yorkerhodes3 |
 | Last groomed | 2026-11-28 |
-| Current milestone | M0 published; M1 reconstruction drafted on author-attested filings, awaiting the author's financial review |
+| Current milestone | M0 published; M1 reconstruction reviewed (financial review recorded 2026-11-28); Phase 1 benchmark clocks drafted; Phase 2 approved, awaiting model API access |
 | Status | Specification, plan and backlog approved 2026-11-28; claim/release review still required |
 
 IDs are stable. **S** means less than an hour of active work; **M** means a few hours. These are proposed sizes, not measured effort. Tasks larger than a source batch or one view must be split before work. Dependencies are explicit, not inferred from order. References point to [SPECIFICATION.md](SPECIFICATION.md) requirements and [PLAN §3](PLAN.md#3-evidence-work-packages) work packages. Drafted artifacts are not marked reviewed or merged merely because they exist.
@@ -33,7 +33,7 @@ The requested texts are received; T-010 is complete for this scope. T-011–T-01
 | T-011 | Authenticate filing identities and enumerate changes through cutoff | FR-01, FR-02; W1 | M / done | Identity/chronology and per-version lineage drafted ([W1 §2](research/W1-FILING-RECONSTRUCTION.md#w1-identity)); capture authenticity attested by the author 2026-11-28 ([decisions](SOURCES.md#author-decisions-2026-11-28)); not network-verified |
 | T-012 | Reconstruct revenue and compute/infrastructure definitions for one source batch | FR-02, FR-04; W1 | M / review | Seven quarters, annual and nine-month values located with footings and recomputed ratios; definition and 2026 composition change recorded ([W1 §3](research/W1-FILING-RECONSTRUCTION.md#w1-revenue-compute)); Note 8 cost of revenue not extracted |
 | T-013 | Reconstruct short-term compute, pricing adjustments and commitments | FR-02, FR-08; W1 | M / review | Short-term, pricing, aggregate decomposition, conditionality, exclusions and ten named arrangements with revision lineage drafted ([W1 §4–6](research/W1-FILING-RECONSTRUCTION.md#w1-short-term-pricing)); exhibit-level terms and Notes 13/17 not extracted |
-| T-014 | Reconcile original/amended/final findings and paper impacts | FR-02, FR-15; W1/W8 | M / review | CL-001–CL-004 supported, CL-005 superseded, CL-020–CL-025 added; P02/P03/P05/P06/P09 revised; unknowns listed ([W1 §8–10](research/W1-FILING-RECONSTRUCTION.md#w1-claims)). Awaiting a financial reviewer's actual sign-off; no claim marked verified |
+| T-014 | Reconcile original/amended/final findings and paper impacts | FR-02, FR-15; W1/W8 | M / done | CL-001–CL-004 supported, CL-005 superseded, CL-020–CL-025 added; P02/P03/P05/P06/P09 revised; unknowns listed ([W1 §8–10](research/W1-FILING-RECONSTRUCTION.md#w1-claims)). Financial review recorded by yorkerhodes3 on 2026-11-28; the 15 company claims are `verified` with reviewer and date |
 | T-015 | Inspect Epoch method and create one workload-specific release-pair tranche | FR-03; W3 | M / Phase 1 history tranche done (review) | [Coding history tranche](research/PHASE1-CODING-HISTORY.md): SWE-bench Verified Bash Only, 48 pinned submissions, paired tests, Kaplan–Meier summary; contamination-flagged (T12). Primary SWE-Bench Pro tranche blocked on data access; τ²-bench and Terminal-Bench 2.0 tranches next |
 | T-016 | Acquire one provider/counterparty profile batch | FR-08; W5 | M | Source access; compare archetypes, preserve unknown metrics/relationships; no inference of Anthropic ties without evidence |
 | T-017 | Inspect LBNL/IEA/eGRID/Cambium boundaries and one regional evidence tranche | FR-09, FR-10; W6 | M | Source access; compatible editions, location/period units, coverage and unknowns; no company allocation by revenue |
@@ -63,10 +63,10 @@ The requested texts are received; T-010 is complete for this scope. T-011–T-01
 
 | Blocker | Affects | Owner / unblocker | Since / next action |
 | --- | --- | --- | --- |
-| Financial review of company claims | Promotion of CL-001–CL-005/CL-011/CL-012/CL-020–CL-027 beyond `unknown`; company calibration | yorkerhodes3 (financial reviewer, assigned 2026-11-28) | Authenticity attested 2026-11-28. Next: review the W1 §8 dispositions and the 2026 comparability judgment, then record reviewer and date per claim |
+| Financial review of company claims | CL-001–CL-005/CL-011/CL-012/CL-020–CL-027; `ffx-0.4` gold | yorkerhodes3 | **Resolved 2026-11-28:** review recorded; claims `verified`; `ffx-0.4` frozen ([decisions](SOURCES.md#author-decisions-2026-11-28b)). Company calibration still lacks a task-volume denominator |
 | Public-source full-text retrieval fails DNS | T-003/T-004 and full-method portions of T-015–T-018 | Session environment/access restoration or lawful accessible documents | 2026-11-27; provisional indexed synthesis remains limited, not falsely complete |
 | Author decisions 2026-11-28 | Claim promotion; rubric adoption; literature use | yorkerhodes3 | Decided: filing copies authentic; financial reviewer is yorkerhodes3; literature files usable as attributed input ([decisions](SOURCES.md#author-decisions-2026-11-28)). Rubric selections approved as proposed (T-005, OQ-02). Pending: Phase 2 spend decision |
-| Phase 1 decisions raised 2026-11-28 | Primary coding clock; hypothesis decision rule; agent coverage | yorkerhodes3 | (0) check the [`ffx-0.4` extraction gold](research/ffx-0.4/README.md#review-checklist-for-the-financial-reviewer) as financial reviewer; (1) SWE-Bench Pro per-instance data beyond four models needs leaderboard access from another environment or approval to read Scale's public S3 bucket with an AWS account; (2) approve or reject the proposed T14 amendment `0.4.1`; (3) keep one Bash Only protocol or require one harness major version; (4) [agent tranche issues](research/PHASE1-AGENT-HISTORY.md#ph1a-issues): add τ²-bench `banking_knowledge` as a secondary set, count only released checkpoints as open, require five references for a T14 label, censor at the source's last evaluation |
+| Phase 1 decisions raised 2026-11-28 | Primary coding clock; hypothesis decision rule; agent coverage | yorkerhodes3 | **Decided 2026-11-28** ([decisions](SOURCES.md#author-decisions-2026-11-28b)): `ffx-0.4` gold approved; rubric `0.4.1` approved as proposed; Bash Only kept as one protocol; Phase 2 spend approved. **Open:** SWE-Bench Pro per-task data, which the author will source from another environment |
 | Release reviewers not assigned | T-042 and public analytical release | yorkerhodes3 | 2026-11-27; proposed assignment/access checkpoint 2026-12-01, not an automated reminder |
 
 ## Draft research status
@@ -84,10 +84,11 @@ The requested texts are received; T-010 is complete for this scope. T-011–T-01
 
 | ID | Work | Completed | PR |
 | --- | --- | --- | --- |
+| Financial review | 15 company claims `verified`; `ffx-0.4` frozen; second author decisions recorded | 2026-11-28 | #24 |
 | T-000 | Initial concept, preserved research and MIT license | 2026-11-27 | #1 |
 | M0 | Non-analytical v0.4 overview, paper guide, evidence timeline and 13 themes | 2026-11-28 | #3 |
 | Phase 1 tranche 1 | Coding history (contamination-flagged) benchmark clock; SRC-032, CL-055 | 2026-11-28 | #18 |
-| Phase 1 extraction set | `ffx-0.4` built (90 instances); gold awaiting financial review | 2026-11-28 | #19 |
+| Phase 1 extraction set | `ffx-0.4` built (90 instances); gold reviewed and frozen 2026-11-28 | 2026-11-28 | #19, #24 |
 | Phase 1 tranche 2 | τ²-bench agent benchmark clock (CL-056, CL-057); KM interval correction | 2026-11-28 | #20 |
 | Phase 1 coverage checks | Terminal-Bench (no Terminus 2 open rows reachable) and SWE-Bench Pro GitHub files (no lag observation) | 2026-11-28 | #21 |
 | T-011–T-014 (draft) | W1 filing reconstruction: extractor, 22 checks, CL-020–CL-025, P02/P03/P05/P06/P09 | 2026-11-28 | #5 |
