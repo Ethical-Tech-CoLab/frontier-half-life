@@ -16,7 +16,7 @@
 
 ## 1. Calibration status and workload boundary
 
-- **No company calibration exists.** Filing claims are located but unverified (BACKLOG T-014 awaits financial review), so no Anthropic, OpenAI, provider, or filing-derived value enters any model input, preset, or result. The claim ledger entries CL-001–CL-005 and CL-012 remain unverified leads.
+- **No company calibration exists.** The filing claims were verified by the financial reviewer on 2026-11-28 (BACKLOG T-014), but the filings disclose no task volumes, utilization or energy, so no Anthropic, OpenAI, provider, or filing-derived value enters any model input, preset, or result.
 - **The workload is abstract.** Every preset and every run describes an **illustrative indexed workload** until the coding, extraction and bounded-agent rubrics (BACKLOG T-005) are defined and reviewed. It is not a coding, extraction or agent workload, and its success rates are not evaluation results.
 - **Results are illustrative indexed scenarios — not calibrated, not forecasts.** They show what the declared assumptions imply under the identity in §4. They are not measured elasticities, energy totals, or probabilities.
 - **The model is deterministic.** It has no seed and no random component. Monte Carlo analysis (T-031) is later, separately reviewed work.
@@ -27,7 +27,7 @@ Classification describes where a value comes from; it is independent of verifica
 
 | Classification | Meaning in this model | Used now? |
 | --- | --- | --- |
-| `reported` | A value taken from a located, cited source passage, with units, period and boundary | **No.** No reported value is used until reconciliation and review |
+| `reported` | A value taken from a located, cited source passage, with units, period and boundary | **No.** Reviewed filing values exist (2026-11-28), but none enters a model input until a calibration with a task-volume denominator is defined |
 | `derived` | Calculated from other values by a published formula (for example k or e\*) | Yes — every result; derivation does not make an input verified |
 | `estimated` | A documented estimation from evidence with a stated method and uncertainty | **No** |
 | `assumed` | A value chosen as a modeling assumption with a written rationale | Yes — the shared index base of 100 and the §8 fixture inputs |

@@ -4,7 +4,7 @@
 | --- | --- |
 | Initial author / coordinator | yorkerhodes3 |
 | Prepared | 2026-11-28, text-based pass over the supplied captures |
-| Status | **Draft reconstruction for review.** Passages are located and internally checked; no claim is `verified`. The author attested the captures authentic on 2026-11-28 ([decisions](../SOURCES.md#author-decisions-2026-11-28)). The financial review by yorkerhodes3 is still required. |
+| Status | **Reviewed reconstruction.** Passages are located and internally checked. The author attested the captures authentic on 2026-11-28 ([decisions](../SOURCES.md#author-decisions-2026-11-28)), and the financial reviewer (yorkerhodes3) confirmed the §8 dispositions on 2026-11-28 ([decisions](../SOURCES.md#author-decisions-2026-11-28b)); the claims are `verified` in the ledger. |
 | Reproduce | `node tools/extract-filing-facts.mjs` (writes), `node tools/extract-filing-facts.mjs --check` (fails if stale or if a derived check fails) |
 | Outputs | [extracted facts](../data/extracted/w1-filing-facts.csv) · [derived checks](../data/derived/w1-reconciliation-checks.csv) · [illustrative compute-pressure evaluation](../data/derived/w1-compute-pressure-illustrative.csv) |
 | Feeds | [CLAIM-LEDGER.csv](../CLAIM-LEDGER.csv) CL-001–CL-005, CL-011, CL-012, CL-020–CL-025 · paper [P02](../paper/PAPER-DRAFT.md#p02), [P03](../paper/PAPER-DRAFT.md#p03), [P06](../paper/PAPER-DRAFT.md#p06), [P09](../paper/PAPER-DRAFT.md#p09) |
@@ -145,7 +145,7 @@ The boundary is met within 2025, where the disclosed composition is the same. Du
 | CL-024 (new) | Reported | Expense scope, 2026 composition change and issuer “compute efficiency” definition |
 | CL-025 (new) | Derived | Illustrative trigger met in 2025; not a viability verdict |
 
-“Supported” means the passage was located with consistent values across the applicable versions. It is a reconstruction disposition, not `verified`. Reviewer and review-date fields stay blank until an actual review happens.
+“Supported” means the passage was located with consistent values across the applicable versions. It is a reconstruction disposition. The financial reviewer confirmed these dispositions on 2026-11-28; each claim now carries `verified` with reviewer and date. CL-005 is verified as the Amendment 1 figure only and stays superseded by CL-020.
 
 <a id="w1-paper-impacts"></a>
 ## 9. Paper and dashboard impacts
@@ -155,12 +155,12 @@ The boundary is met within 2025, where the disclosed composition is the same. Du
 - **P05:** The $600M offset co-occurs with usage growth and releases. It is not identification.
 - **P06:** Use CL-020–CL-023 for commitment exposure (F05): fixed versus variable, conditional versus unconditional, and the evidenced Lambda edge with termination risk.
 - **P09:** CL-025 illustrates the trigger's limits. F08 must show the comparability caveat.
-- **Model inputs:** Nothing is calibrated. The indexed rebound model takes no values from this note. A future calibration needs reviewer-verified claims, plus a task-volume denominator that the filings do not disclose.
+- **Model inputs:** Nothing is calibrated. The indexed rebound model takes no values from this note. Reviewer-verified claims now exist (2026-11-28), but a future calibration still needs a task-volume denominator that the filings do not disclose.
 
 <a id="w1-unknowns"></a>
 ## 10. Remaining unknowns and review requests
 
 1. **Authentication — resolved by attestation.** The author attested the captures authentic on 2026-11-28 ([decisions](../SOURCES.md#author-decisions-2026-11-28)). A network check against SEC remains possible later but is no longer a blocker.
-2. **Financial review — reviewer assigned (yorkerhodes3).** The reviewer should confirm the dispositions in §8, especially the comparability judgment across the 2026 composition change and the treatment of A1 table values.
+2. **Financial review — done (yorkerhodes3, 2026-11-28).** The reviewer confirmed the §8 dispositions as a set, including the comparability judgment across the 2026 composition change and the treatment of A1 table values. No item-level corrections were reported.
 3. **Not yet extracted:** the Note 8 functional presentation (cost of revenue), Note 13 and Note 17 commitments, exhibit-level contract terms, Anthropic Direct facility locations and power, cash-flow and capex series, and the reason the contingent amount fell between A1 and A2.
 4. **Undisclosed:** short-term compute premium, unit prices, task or token volumes, utilization, and energy. These rule out any physical-efficiency or per-task calibration from the filings alone.

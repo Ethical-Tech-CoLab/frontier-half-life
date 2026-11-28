@@ -4,7 +4,8 @@
 | --- | --- |
 | Built by | `node tools/build-ffx.mjs` (deterministic, offline; `--check` fails if stale) |
 | Initial author / coordinator | yorkerhodes3 |
-| Status | **Gold pending the financial reviewer's check.** Not frozen; no model has been run |
+| Status | **Frozen.** Gold approved by the financial reviewer (yorkerhodes3, 2026-11-28) without changes; no model has been run |
+| Checksum | SHA-256 of `instances.jsonl`: `133711551557c90efa51ef69885320c25b71d79f0a350a2486ade7f8c9509a48` |
 | Sources | Author-attested filing captures (S-1, Amendments 1–3, final prospectus) and the [W1 extraction](../../data/extracted/w1-filing-facts.csv) |
 | Instances | 90 (59 fact passages, 31 null-gold distractors); 180 fields, 69 with null gold |
 | Equivalence margin | δ = 8 points for 90 instances (T1) |
@@ -20,11 +21,14 @@
 ## Known limitations
 
 - About 90 instances, below the 150 proposed in rubric §0.2, because exhibit records were not added: their only gold source is the filing index, which paraphrases titles. The margin is wider as a result.
-- Gold for fact passages comes from this project's own patterns; distractor nulls rely on a keyword and value-string check. Both need the financial reviewer's check before the set is frozen.
+- Gold for fact passages comes from this project's own patterns; distractor nulls rely on a keyword and value-string check. Both were checked by the financial reviewer before the set was frozen.
 - Single domain (one issuer's 2026 registration sequence).
 
-## Review checklist for the financial reviewer
+## Review record
 
+The financial reviewer was asked to:
 1. Spot-check fact passages: does each gold value match the passage, with the right unit and period?
 2. Check every null-distractor passage: does it truly not state the field?
-3. Approve, or list instance IDs to fix or remove. The set is then frozen as `ffx-0.4` with a checksum.
+3. Approve, or list instance IDs to fix or remove.
+
+**Outcome (2026-11-28, yorkerhodes3):** approved without changes; the set is frozen as `ffx-0.4` with the checksum above. Any later change needs a new version.

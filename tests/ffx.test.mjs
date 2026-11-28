@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { build, findable, EXCLUDED_FACTS } from '../tools/build-ffx.mjs';
+import { createHash } from 'node:crypto';
+import { build, findable, EXCLUDED_FACTS, FROZEN_SHA256 } from '../tools/build-ffx.mjs';
 import { margin } from '../docs/assets/js/model/clocks.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -40,4 +41,10 @@ test('null-gold distractors contain none of their fact gold values', async () =>
     const compact = d.passage.replace(/[\s,]/g, '');
     for (const g of golds) assert.ok(!compact.includes(String(g).replace(/,/g, '')) || String(g).length < 3, `${d.id} contains ${g}`);
   }
+});
+
+test('ffx-0.4 is frozen: the reviewed instances match the recorded checksum', async () => {
+  const { files } = await build();
+  const [path] = Object.keys(files).filter((p) => p.endsWith('instances.jsonl'));
+  assert.equal(createHash('sha256').update(files[path]).digest('hex'), FROZEN_SHA256);
 });

@@ -3,6 +3,19 @@
 **Initial author:** yorkerhodes3. **Research cutoff / access check:** 2026-11-27.
 **Status:** Discovery and access triage, not a completed literature review or authenticated financial dataset.
 
+<a id="author-decisions-2026-11-28b"></a>
+**Author decisions, 2026-11-28, second set (yorkerhodes3):**
+1. **Financial review complete.** The reviewer reported the financial review complete. It covers the W1 §8 dispositions for CL-001–CL-005, CL-011, CL-012 and CL-020–CL-027, and the `ffx-0.4` extraction gold. These claims are recorded `verified` with reviewer and date. CL-005 is verified as the Amendment 1 figure only and stays superseded by CL-020. No item-level corrections were reported, so `ffx-0.4` is frozen unchanged. Confidence stays `medium`, because the captures are attested but not network-verified.
+2. **Rubric amendment `0.4.1` approved as proposed.** The changes:
+   - "inconclusive" when an interval's upper bound is not reached;
+   - T14 labels only with at least five references;
+   - τ²-bench `banking_knowledge` as a secondary agent set;
+   - only released checkpoints count as open;
+   - censoring at the earlier of the cutoff and the source's last evaluation, reporting both.
+3. **SWE-Bench Pro data.** The author will source per-task leaderboard results from another environment.
+4. **Coding-history protocol.** Keep the SWE-bench Verified Bash Only view as one protocol across harness versions; the same-major-version tables remain a sensitivity.
+5. **Phase 2 spend approved** within the rubric's per-model ceilings: coding up to $1,545, extraction up to $60, agents up to $834 plus user-simulator cost. No spend has occurred. Runs need model API access, which the build environment does not have.
+
 <a id="author-decisions-2026-11-28"></a>
 **Author decisions, 2026-11-28 (yorkerhodes3):**
 1. **Filing captures are authentic.** The author attests that the supplied copies of the S-1, the three amendments, the final prospectus, the 8-K and their exhibits (SRC-001, SRC-002, SRC-014–SRC-017) are authentic. This satisfies the document-authentication step of FR-01 by attestation; it is recorded as such and is not a network verification.

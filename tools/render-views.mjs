@@ -84,13 +84,13 @@ export function providersBody(reviewStrip) {
   const nscale = value('C-NSCALE', 'terms into 2033');
   return `<main id="main" class="wrap" tabindex="-1" data-research-content>
     ${intro('Providers and commitments / F05', 'Commitments are not', 'one number.',
-    `The final prospectus states about $${aggregate.value}B of compute and infrastructure commitments. That total mixes fixed tables, leases not yet commenced and post-quarter deals; it excludes variable arrangements; and about a fifth of it can be terminated or depends on conditions. Every value here is located in the filing text and unverified.`,
-    'Filing captures through 2026-11-25 · Located, unverified · No summed exposure across instruments')}
+    `The final prospectus states about $${aggregate.value}B of compute and infrastructure commitments. That total mixes fixed tables, leases not yet commenced and post-quarter deals; it excludes variable arrangements; and about a fifth of it can be terminated or depends on conditions. Every value here is located in the filing text; the claims it supports were verified by the financial reviewer on 2026-11-28.`,
+    'Filing captures through 2026-11-25 · Verified 2026-11-28 · No summed exposure across instruments')}
     ${reviewStrip}
     <section class="section" id="commitment-exposure" aria-labelledby="exposure-title">
       <div class="section-heading"><div><p class="eyebrow">F05 / Commitment exposure</p><h2 id="exposure-title">What the $${escape(aggregate.value)}B is made of.</h2></div><p>The issuer's own decomposition, checked: the five components add to ${escape(decomposition.computed)} against a stated ${escape(aggregate.value)} (${escape(decomposition.check_id)} ${escape(decomposition.result)}).</p></div>
       <div class="table-wrap" role="region" tabindex="0" aria-labelledby="components-caption"><table class="bar-table">
-        <caption id="components-caption">Components of the stated aggregate, USD billions, final prospectus. Bar length is scaled to the largest value in this table. Values located, unverified.</caption>
+        <caption id="components-caption">Components of the stated aggregate, USD billions, final prospectus. Bar length is scaled to the largest value in this table. Values located; claims verified 2026-11-28.</caption>
         <thead><tr><th scope="col">Component</th><th scope="col" class="bar-col">Scale</th><th scope="col" class="num">USD B</th><th scope="col">Source</th></tr></thead>
         <tbody>
         ${components.map((c) => `<tr><th scope="row">${escape(c.label)}</th><td class="bar-col">${bar(c.value, componentMax)}</td><td class="num">${c.value.toFixed(1)}</td><td>${locator(c.row)}</td></tr>`).join('\n        ')}
@@ -131,7 +131,7 @@ export function uncertaintyBody(reviewStrip) {
   return `<main id="main" class="wrap" tabindex="-1" data-research-content>
     ${intro('Uncertainty and stress / F08', 'A boundary is', 'not a verdict.',
     'Three illustrative reverse-stress boundaries, evaluated only where evidence exists. The compute-pressure boundary can be checked against reported quarters; capacity use and regional power cannot yet. No Monte Carlo trials have been run.',
-    'Reported quarters Q1-2025 to Q3-2026 · Derived, unverified · No probabilities')}
+    'Reported quarters Q1-2025 to Q3-2026 · Derived from verified values · No probabilities')}
     ${reviewStrip}
     <section class="section" id="stress-boundaries" aria-labelledby="stress-title">
       <div class="section-heading"><div><p class="eyebrow">F08 / Stress boundaries</p><h2 id="stress-title">Compute-cost pressure, in history.</h2></div><p>Trigger: compute and infrastructure expense strictly above the threshold share of revenue for ${REQUIRED_RUN} consecutive comparable quarters (SPECIFICATION FR-14). The 60% default is illustrative and adjustable.</p></div>
@@ -167,7 +167,7 @@ export function uncertaintyBody(reviewStrip) {
 // with its own unit and evidence state. Only the financial row has located values.
 const MEASURES = [
   { id: 'financial', measure: 'Compute and infrastructure expense ÷ revenue', unit: '% of revenue', denominator: 'Revenue (USD)',
-    claims: ['CL-002', 'CL-024'], state: 'Located · unverified',
+    claims: ['CL-002', 'CL-024'], state: 'Verified',
     note: 'Financial ratio for one shared compute pool (research, development, serving and internal use). Not gross margin, not task or physical efficiency; composition widens in 2026.' },
   { id: 'issuer-definition', measure: 'Issuer “compute efficiency”', unit: 'Intelligence and revenue per compute dollar', denominator: 'Compute dollars invested',
     claims: ['CL-024'], state: 'Definition only',
@@ -202,7 +202,7 @@ export function efficiencyBody(reviewStrip) {
     <section class="section" id="task-and-financial-measures" aria-labelledby="measures-title">
       <div class="section-heading"><div><p class="eyebrow">F02 / Denominator comparison</p><h2 id="measures-title">Six measures, one row each.</h2></div><p>No row is converted into another. A blank is written as unknown with the reason, not filled from a neighbouring row.</p></div>
       <div class="table-wrap" role="region" tabindex="0" aria-labelledby="measures-caption"><table class="measures">
-        <caption id="measures-caption">Distinct efficiency measures with their units, denominators and evidence state (SPECIFICATION FR-04). Located values are unverified.</caption>
+        <caption id="measures-caption">Distinct efficiency measures with their units, denominators and evidence state (SPECIFICATION FR-04). Located values were verified by the financial reviewer on 2026-11-28.</caption>
         <thead><tr><th scope="col">Measure</th><th scope="col">Unit</th><th scope="col">Denominator</th><th scope="col">What the evidence holds</th><th scope="col">State</th><th scope="col">Claims</th></tr></thead>
         <tbody>
         ${MEASURES.map((m) => `<tr id="measure-${m.id}"><th scope="row">${escape(m.measure)}</th><td>${escape(m.unit)}</td><td>${escape(m.denominator)}</td><td>${m.id === 'financial' ? `${financialCell}<br>` : ''}${escape(m.note)}</td><td><span class="status-label">${escape(m.state)}</span></td><td>${claims(m.claims)}</td></tr>`).join('\n        ')}
@@ -295,7 +295,7 @@ export function equivalencyBody(reviewStrip) {
       <div class="cards">
         <article class="card"><span class="step">SWE-Bench Pro · primary coding</span><span class="status-label">No lag observation</span><p>Only four public per-task result files are reachable. Their one open model predates every reference. Newer results need leaderboard or bucket access.</p></article>
         <article class="card"><span class="step">Terminal-Bench 2.0 · secondary agents</span><span class="status-label">Not evaluable</span><p>Rows run with the neutral Terminus 2 harness are served only from an unreachable hub; committed data has no open model under it.</p></article>
-        <article class="card"><span class="step">ffx-0.4 · extraction</span><span class="status-label">Gold awaiting review</span><p>A 90-instance set built from the attested filings. No model has been run on it.</p></article>
+        <article class="card"><span class="step">ffx-0.4 · extraction</span><span class="status-label">Gold reviewed · frozen</span><p>A 90-instance set built from the attested filings, checked by the financial reviewer. No model has been run on it yet.</p></article>
       </div>
       <div class="two-column compact">
         <div class="gate-note"><h3>What a match here does not mean</h3><p>It is not workload or commercial catch-up. Scores are published single submissions; release dates are submitter-reported; open-weight status comes from indexed model cards. Infrastructure errors count as failures in the τ²-bench rows.</p></div>

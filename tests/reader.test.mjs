@@ -54,7 +54,10 @@ test('every cited claim links to an evidence card, and every card links back to 
   }
   assert.match(evidence, /id="cl-005"[\s\S]*?Superseded/);
   assert.match(evidence, /href="paper\.html#p06" data-site-link>Return to P06/);
-  assert.doesNotMatch(evidence, /Verification: verified/);
+  // Verified claims always show their reviewer and date; nothing else is verified.
+  const verified = [...evidence.matchAll(/<article class="claim-card" id="(cl-\d{3})" data-state="verified"[\s\S]*?<\/article>/g)];
+  assert.equal(verified.length, ledger.filter((row) => row.verification_state === 'verified').length);
+  for (const [card, id] of verified) assert.match(card, /yorkerhodes3 · 2026-11-28/, id);
 });
 
 test('figure panels follow the registry: live routes resolve, planned routes are never links', async () => {
