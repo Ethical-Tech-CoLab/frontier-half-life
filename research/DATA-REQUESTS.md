@@ -1,0 +1,56 @@
+# Data requests for the author — v0.4
+
+| Field | Value |
+| --- | --- |
+| Initial author / coordinator | yorkerhodes3 |
+| Prepared | 2026-11-28 |
+| Purpose | Data that the build environment cannot reach. Each request says what to fetch, where it may be, and how to hand it over |
+
+<a id="r1-swebench-pro"></a>
+## R1 — SWE-Bench Pro per-task leaderboard results (primary coding set)
+
+**Status:** the author is sourcing this from another environment (decision of 2026-11-28).
+
+**Why:** the primary coding benchmark clock (rubric §0.2) needs per-task results for leaderboard rows run in one configuration. Here, only four V1 files are reachable, and they contain no lag observation ([SRC-029](../SOURCES.md#src-029)).
+
+**What to fetch, for every row on the public leaderboard:**
+1. **Per-task results:** instance ID → resolved (true/false). This is the format of `traj/<run>/eval_results.json` in `scaleapi/SWE-bench_Pro-os`.
+2. **Row metadata:**
+   - model name and snapshot or API ID, and developer;
+   - dataset version: **V1 (731 tasks) or V2 (642 tasks)**;
+   - agent harness and version, turn limit and cost cap, and reasoning effort;
+   - the published score;
+   - evaluation date, and the source URL.
+
+**Where it may be:**
+- The public results bucket `s3://scaleapi-results/swe-bench-pro/`. Try an anonymous listing first:
+
+  ```bash
+  aws s3 ls --no-sign-request s3://scaleapi-results/swe-bench-pro/
+  aws s3 sync --no-sign-request s3://scaleapi-results/swe-bench-pro/ ./swebench-pro-results/ --exclude "*" --include "*eval_results.json" --include "*.yaml" --include "*.json"
+  ```
+
+  If anonymous access is denied, the same commands with AWS credentials should work. Check that the bucket is not requester-pays before syncing.
+- The leaderboard pages: https://scale.com/leaderboard/swe_bench_pro_public (V1) and any V2 board. Save the page, or its data request, so that scores and dates are kept.
+
+**How to hand it over:** commit the files under `data/raw/swebench-pro/<retrieval date>/` with their original names, plus a short `SOURCE.md`: where, when and how they were retrieved. Alternatively, attach an archive to an issue. The pinning, checksums, source record and evaluator follow on arrival; the evaluator reuses the tested clock statistics.
+
+**Already reachable here (no need to fetch):** the four V1 250-turn result files on GitHub, and the repository's October 2025 results page (seven rows, 730 tasks).
+
+<a id="r2-terminal-bench"></a>
+## R2 — Terminal-Bench 2.0 leaderboard rows (optional, same environment)
+
+The secondary agent set's Terminus 2 rows are served by the Harbor hub, which is unreachable here ([agent tranche §5](PHASE1-AGENT-HISTORY.md#ph1a-coverage)). The public leaderboard website requests them with this call, taken from `harbor-framework/terminal-bench-website`, `lib/leaderboard.ts`:
+
+```bash
+curl -s -X POST https://ofhuhcpkvzjlejydnvyd.supabase.co/functions/v1/leaderboard-read \
+  -H 'content-type: application/json' \
+  -d '{"package":"terminal-bench/terminal-bench-2","name":"2-0"}' -o tb2-leaderboard.json
+```
+
+Hand the file over as in R1, under `data/raw/terminal-bench-2/<retrieval date>/`.
+
+<a id="r3-phase2-access"></a>
+## R3 — Phase 2 execution access
+
+These items are needed before any own run: an execution host, API keys provided as environment variables, the confirmed model registry, and the Stage A cap ([Phase 2 plan §4](PHASE2-RUN-PLAN.md#ph2-needs)).

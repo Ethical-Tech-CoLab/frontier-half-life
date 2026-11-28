@@ -67,6 +67,8 @@ The requested texts are received; T-010 is complete for this scope. T-011–T-01
 | Public-source full-text retrieval fails DNS | T-003/T-004 and full-method portions of T-015–T-018 | Session environment/access restoration or lawful accessible documents | 2026-11-27; provisional indexed synthesis remains limited, not falsely complete |
 | Author decisions 2026-11-28 | Claim promotion; rubric adoption; literature use | yorkerhodes3 | Decided: filing copies authentic; financial reviewer is yorkerhodes3; literature files usable as attributed input ([decisions](SOURCES.md#author-decisions-2026-11-28)). Rubric selections approved as proposed (T-005, OQ-02). Pending: Phase 2 spend decision |
 | Phase 1 decisions raised 2026-11-28 | Primary coding clock; hypothesis decision rule; agent coverage | yorkerhodes3 | **Decided 2026-11-28** ([decisions](SOURCES.md#author-decisions-2026-11-28b)): `ffx-0.4` gold approved; rubric `0.4.1` approved as proposed; Bash Only kept as one protocol; Phase 2 spend approved. **Open:** SWE-Bench Pro per-task data, which the author will source from another environment |
+| Phase 2 execution access | Own runs (workload and commercial clocks) | yorkerhodes3 | Spend approved 2026-11-28. Needed: an execution host, API keys as environment variables, the confirmed [model registry](research/phase2/models.json), and the Stage A cap ([plan §4](research/PHASE2-RUN-PLAN.md#ph2-needs)) |
+| SWE-Bench Pro per-task data | Primary coding benchmark clock | yorkerhodes3 (sourcing from another environment) | Requested 2026-11-28 ([R1](research/DATA-REQUESTS.md#r1-swebench-pro)); specify V1 or V2 per row |
 | Release reviewers not assigned | T-042 and public analytical release | yorkerhodes3 | 2026-11-27; proposed assignment/access checkpoint 2026-12-01, not an automated reminder |
 
 ## Draft research status
@@ -84,6 +86,7 @@ The requested texts are received; T-010 is complete for this scope. T-011–T-01
 
 | ID | Work | Completed | PR |
 | --- | --- | --- | --- |
+| Phase 2 preparation | Extraction runner and scorer (offline-tested), model registry, run plan, data requests | 2026-11-28 | #26 |
 | Rubric 0.4.1 | Amendment applied to both Phase 1 tranches; CL-058 (T14 labels per set) | 2026-11-28 | #25 |
 | Financial review | 15 company claims `verified`; `ffx-0.4` frozen; second author decisions recorded | 2026-11-28 | #24 |
 | T-000 | Initial concept, preserved research and MIT license | 2026-11-27 | #1 |
