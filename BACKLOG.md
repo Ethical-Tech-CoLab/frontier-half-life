@@ -35,7 +35,7 @@ The requested texts are received; T-010 is complete for this scope. T-011–T-01
 | T-013 | Reconstruct short-term compute, pricing adjustments and commitments | FR-02, FR-08; W1 | M / review | Short-term, pricing, aggregate decomposition, conditionality, exclusions and ten named arrangements with revision lineage drafted ([W1 §4–6](research/W1-FILING-RECONSTRUCTION.md#w1-short-term-pricing)); exhibit-level terms and Notes 13/17 not extracted |
 | T-014 | Reconcile original/amended/final findings and paper impacts | FR-02, FR-15; W1/W8 | M / done | CL-001–CL-004 supported, CL-005 superseded, CL-020–CL-025 added; P02/P03/P05/P06/P09 revised; unknowns listed ([W1 §8–10](research/W1-FILING-RECONSTRUCTION.md#w1-claims)). Financial review recorded by yorkerhodes3 on 2026-11-28; the 15 company claims are `verified` with reviewer and date |
 | T-015 | Inspect Epoch method and create one workload-specific release-pair tranche | FR-03; W3 | M / Phase 1 history tranche done (review) | [Coding history tranche](research/PHASE1-CODING-HISTORY.md): SWE-bench Verified Bash Only, 48 pinned submissions, paired tests, Kaplan–Meier summary; contamination-flagged (T12). Primary SWE-Bench Pro tranche blocked on data access; τ²-bench and Terminal-Bench 2.0 tranches next |
-| T-016 | Acquire one provider/counterparty profile batch | FR-08; W5 | M | Source access; compare archetypes, preserve unknown metrics/relationships; no inference of Anthropic ties without evidence |
+| T-016 | Acquire one provider/counterparty profile batch | FR-08; W5 | M / first batch: open-model hosting (review) | [Commercial availability](research/PHASE1-COMMERCIAL-AVAILABILITY.md): which independent hosts list each Phase 2 open candidate with public per-token prices, from a pinned price registry (SRC-035, CL-059). Still to do: neocloud company profiles (capacity, backlog, customer concentration); preserve unknowns; no inference of Anthropic ties without evidence |
 | T-017 | Inspect LBNL/IEA/eGRID/Cambium boundaries and one regional evidence tranche | FR-09, FR-10; W6 | M | Source access; compatible editions, location/period units, coverage and unknowns; no company allocation by revenue |
 | T-018 | Write demand-identification note with competing empirical studies | FR-02, FR-06; W4 | M / draft (review) | [W4 identification note](research/W4-DEMAND-IDENTIFICATION.md): estimand, the filing supply constraint (CL-026) that invalidates naive estimation, confounders, five candidate strategies with data needs, and review questions. No elasticity estimated; P05 updated |
 
@@ -86,6 +86,7 @@ The requested texts are received; T-010 is complete for this scope. T-011–T-01
 
 | ID | Work | Completed | PR |
 | --- | --- | --- | --- |
+| Commercial availability | T8 availability conditions for the Phase 2 open candidates from 43 weekly registry extracts (CL-059) | 2026-11-28 | #30 |
 | Phase 2 preparation | Extraction runner and scorer (offline-tested), model registry, run plan, data requests | 2026-11-28 | #26 |
 | Rubric 0.4.1 | Amendment applied to both Phase 1 tranches; CL-058 (T14 labels per set) | 2026-11-28 | #25 |
 | Financial review | 15 company claims `verified`; `ffx-0.4` frozen; second author decisions recorded | 2026-11-28 | #24 |

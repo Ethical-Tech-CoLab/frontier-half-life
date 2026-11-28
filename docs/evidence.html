@@ -81,7 +81,7 @@
   <main id="main" class="wrap" tabindex="-1" data-research-content>
     <header class="page-intro"><p class="eyebrow">The evidence room / located, then reviewed</p><h1>Located, then<br><span class="accent">reviewed.</span></h1>
       <p class="lead">Each company figure below is found in a supplied filing text, has a line locator, and is checked for internal consistency. The author attested the filing copies authentic, and the financial reviewer recorded the review of 15 company claims on 2026-11-28. Literature, model and benchmark-clock claims are not yet reviewed.</p>
-      <p class="page-meta">v0.4 · Initial author yorkerhodes3 · Filing captures through 2026-11-25<br>46 ledger claims · 22/22 derived W1 checks pass · No source document is loaded into your browser.</p>
+      <p class="page-meta">v0.4 · Initial author yorkerhodes3 · Filing captures through 2026-11-25<br>47 ledger claims · 22/22 derived W1 checks pass · No source document is loaded into your browser.</p>
       <div class="actions"><a href="#claims" data-site-link class="button">Inspect the claims ↓</a><a href="#filing-timeline" data-site-link class="button secondary">Follow the filing lineage ↓</a></div>
     </header>
     <div class="review-strip" aria-label="Research and release status">
@@ -137,8 +137,8 @@
         <label>Search <input name="search" type="search" autocomplete="off" placeholder="e.g. Lambda, revenue, CL-020"></label>
         <button type="reset" class="button secondary">Reset filters</button>
       </form>
-      <p id="claim-count" class="caption" role="status" aria-live="polite">46 claims.</p>
-      <p id="claims-empty" class="planned-note" hidden>No claims match these filters. Reset the filters to see all 46 claims.</p>
+      <p id="claim-count" class="caption" role="status" aria-live="polite">47 claims.</p>
+      <p id="claims-empty" class="planned-note" hidden>No claims match these filters. Reset the filters to see all 47 claims.</p>
       <div class="claim-list">
         <article class="claim-card" id="cl-001" data-state="verified" data-classification="reported" data-search="cl-001 revenue was approximately 4.6 billion in fy2025 and 33.2 billion in the first nine months of 2026. anthropic revenue fy2025; nine months 2026 w1 disposition: supported. exact values fy2025 4585 and nine months 2026 33242 usd million; quarterly and annual footings pass (chk-01 to chk-03). nine-month and full-year periods are not comparable as annual growth. primary issuer filing text located in the supplied capture; values consistent across applicable versions; capture authenticity attested by the author (yorkerhodes3, 2026-11-28; not network-verified); financial review recorded by yorkerhodes3 on 2026-11-28 (w1 §8 dispositions confirmed as a set; no item-level corrections reported).">
           <header><h3>CL-001</h3><p class="claim-labels"><span class="status-label">reported</span><span class="status-label">Verification: verified</span><span class="status-label">Confidence: medium</span></p></header>
@@ -747,6 +747,21 @@
             <div><dt>Review</dt><dd>No human review recorded</dd></div>
           </dl>
           <p class="caption">Cited in: <a href="paper.html#p00" data-site-link>Return to P00</a> · <a href="paper.html#p04" data-site-link>Return to P04</a> · <a href="paper.html#p12" data-site-link>Return to P12</a></p>
+        </article>
+        <article class="claim-card" id="cl-059" data-state="unknown" data-classification="derived" data-search="cl-059 by 2026-11-28, six of the seven phase 2 open candidates (glm-5, qwen3.5-397b-a17b, glm-5.2, inkling, kimi k3, qwen3.8-2.4t-a95b) met the commercial clock&#39;s availability conditions under rubric 0.4.1 t8, as recorded in a public price registry: a licence permitting commercial use, at least two independent hosts with public per-token prices (3 to 15 per model), context of at least 128k tokens, and a us-headquartered or us-region host. upper-bound dates run from 11 to 185 days after the weights became downloadable; muse spark open is not evaluable because its licence terms are not in hand. open-weight models; hosted inference providers commercial-clock availability conditions 2026-02-07 to 2026-11-28 availability conditions only: no workload match exists, so no commercial-clock date is claimed. a community registry is a proxy for provider pages; listing dates are upper bounds and loose for models released before a late-august 2026 catalogue sync. provider independence and us headquarters are coordinator classifications; strict us-region evidence exists for three models. list prices per token are not cost per successful task.">
+          <header><h3>CL-059</h3><p class="claim-labels"><span class="status-label">derived</span><span class="status-label">Verification: unknown</span><span class="status-label">Confidence: low</span></p></header>
+          <p class="claim-text">By 2026-11-28, six of the seven Phase 2 open candidates (GLM-5, Qwen3.5-397B-A17B, GLM-5.2, Inkling, Kimi K3, Qwen3.8-2.4T-A95B) met the commercial clock&#39;s availability conditions under rubric 0.4.1 T8, as recorded in a public price registry: a licence permitting commercial use, at least two independent hosts with public per-token prices (3 to 15 per model), context of at least 128K tokens, and a US-headquartered or US-region host. Upper-bound dates run from 11 to 185 days after the weights became downloadable; Muse Spark Open is not evaluable because its licence terms are not in hand.</p>
+          <dl>
+            <div><dt>Entity · metric</dt><dd>open-weight models; hosted inference providers · commercial-clock availability conditions</dd></div>
+            <div><dt>Period · units</dt><dd>2026-02-07 to 2026-11-28 · date; host count</dd></div>
+            <div><dt>Sources</dt><dd><a href="https://github.com/Ethical-Tech-CoLab/frontier-half-life/blob/main/SOURCES.md#src-034">SRC-034</a> · <a href="https://github.com/Ethical-Tech-CoLab/frontier-half-life/blob/main/SOURCES.md#src-035">SRC-035</a></dd></div>
+            <div><dt>Locator</dt><dd>data/derived/commercial-availability.csv; data/derived/commercial-availability-hosts.csv; research/PHASE1-COMMERCIAL-AVAILABILITY.md#ca-results</dd></div>
+            <div><dt>Formula</dt><dd><code>met = licence permissive or with conditions AND &gt;=2 independent host groups with input and output price &gt; 0 and context &gt;= 128000 AND &gt;=1 such host US-headquartered or US-region; first weekly snapshot where met</code></dd></div>
+            <div><dt>Inputs</dt><dd><a href="#cl-056" data-site-link>CL-056</a> · <a href="#cl-048" data-site-link>CL-048</a></dd></div>
+            <div><dt>Caveats</dt><dd>Availability conditions only: no workload match exists, so no commercial-clock date is claimed. A community registry is a proxy for provider pages; listing dates are upper bounds and loose for models released before a late-August 2026 catalogue sync. Provider independence and US headquarters are coordinator classifications; strict US-region evidence exists for three models. List prices per token are not cost per successful task.</dd></div>
+            <div><dt>Review</dt><dd>No human review recorded</dd></div>
+          </dl>
+          <p class="caption">Cited in: <a href="paper.html#p04" data-site-link>Return to P04</a> · <a href="paper.html#p12" data-site-link>Return to P12</a></p>
         </article>
       </div>
       <p class="caption"><a href="https://github.com/Ethical-Tech-CoLab/frontier-half-life/blob/main/CLAIM-LEDGER.csv">Download the claim ledger (CSV) ↗</a> · <a href="https://github.com/Ethical-Tech-CoLab/frontier-half-life/blob/main/SOURCES.md#access-and-evidence-policy">Source register and evidence policy ↗</a></p>

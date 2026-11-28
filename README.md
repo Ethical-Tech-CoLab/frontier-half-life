@@ -53,6 +53,7 @@ so it remains readable without them.
 | [research/FILING-INTAKE-REVIEW.md](research/FILING-INTAKE-REVIEW.md) | Completed requested text intake, provenance limitations, and claim-reconciliation work |
 | [research/WORKLOAD-RUBRICS.md](research/WORKLOAD-RUBRICS.md) | Adopted rubric `0.4.0`: task sets, thresholds and the four-to-six-month decision rule |
 | [research/PHASE1-CODING-HISTORY.md](research/PHASE1-CODING-HISTORY.md) / [PHASE1-AGENT-HISTORY.md](research/PHASE1-AGENT-HISTORY.md) / [ffx-0.4/](research/ffx-0.4/README.md) | Phase 1: contamination-flagged coding history; τ²-bench agent clock; extraction set (gold reviewed, frozen) |
+| [research/PHASE1-COMMERCIAL-AVAILABILITY.md](research/PHASE1-COMMERCIAL-AVAILABILITY.md) | Commercial-clock availability conditions (T8) for the open candidates, from a pinned price registry |
 | [research/PHASE2-RUN-PLAN.md](research/PHASE2-RUN-PLAN.md) / [DATA-REQUESTS.md](research/DATA-REQUESTS.md) | Phase 2 own-run plan (spend approved, nothing run) and data the build environment cannot reach |
 | [research/W4-DEMAND-IDENTIFICATION.md](research/W4-DEMAND-IDENTIFICATION.md) | What would identify a demand elasticity; why the filing series cannot |
 | [research/W1-FILING-RECONSTRUCTION.md](research/W1-FILING-RECONSTRUCTION.md) | Reproducible filing reconstruction: located passages, revisions, commitments, provider edges and derived checks |

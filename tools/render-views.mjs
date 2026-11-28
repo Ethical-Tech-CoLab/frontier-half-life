@@ -268,6 +268,7 @@ export function equivalencyBody(reviewStrip) {
   const bankingRows = pick('banking', 'released-checkpoints');
   const followed = bankingRows.filter((row) => row.censored_days !== '').map((row) => Number(row.censored_days)).sort((a, b) => a - b);
   const claim = (id) => siteLink(`evidence.html#${id.toLowerCase()}`, id);
+  const availability = JSON.parse(derived('commercial-availability-summary.json'));
   const atCutoff = (summary) => `Censored at the study cutoff instead: “${escape(summary.confirmed_at_study_cutoff.t14_label)}”.`;
   return `<main id="main" class="wrap" tabindex="-1" data-research-content>
     ${intro('Equivalency / F03', 'Catch-up runs on', 'three clocks.',
@@ -279,7 +280,7 @@ export function equivalencyBody(reviewStrip) {
       <div class="cards">
         <article class="card"><span class="step">Benchmark clock</span><span class="status-label">Evaluated on published rows</span><h3>Three task sets, labelled separately.</h3><p>τ²-bench is the primary agent set and its banking domain the secondary set; SWE-bench Verified is contamination-flagged coding history. Sets are never pooled.</p></article>
         <article class="card"><span class="step">Workload clock</span><span class="status-label">Not evaluated</span><h3>Needs own runs.</h3><p>Phase 2 spend is approved; matched-quality runs on the adopted coding, extraction and agent workloads wait for model API access.</p></article>
-        <article class="card"><span class="step">Commercial clock</span><span class="status-label">Not evaluated</span><h3>Needs a workload match first.</h3><p>Then licence, two hosted providers with public prices, context length and US availability (rubric T8).</p></article>
+        <article class="card"><span class="step">Commercial clock</span><span class="status-label">Not evaluated · availability met for ${availability.met_at_cutoff} of ${availability.models}</span><h3>Waits for the workload match.</h3><p>The clock is the later of a workload match and market availability (rubric T8). By ${escape(availability.last_snapshot)}, ${availability.met_at_cutoff} of the ${availability.models} open candidates had a commercial licence, at least two independent hosts with public per-token prices, ${availability.context_min / 1000}K context and a US host (registry proxy; dates are upper bounds). ${claim('CL-059')}</p></article>
       </div>
       ${pairTable({ id: 'agent-pairs', title: 'τ²-bench: airline, retail and telecom (primary agent set)', scoreKey: 'reference_pass1',
     caption: `Pooled pass^1 over ${agentSummary.adopted.tasks} tasks, gpt-5.2 user simulator, standard submissions; margin ${agentSummary.adopted.delta_points} points.`,
