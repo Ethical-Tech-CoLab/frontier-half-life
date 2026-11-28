@@ -89,6 +89,7 @@ The requested texts are received; T-010 is complete for this scope. T-011–T-01
 | Phase 1 tranche 1 | Coding history (contamination-flagged) benchmark clock; SRC-032, CL-055 | 2026-11-28 | #18 |
 | Phase 1 extraction set | `ffx-0.4` built (90 instances); gold awaiting financial review | 2026-11-28 | #19 |
 | Phase 1 tranche 2 | τ²-bench agent benchmark clock (CL-056, CL-057); KM interval correction | 2026-11-28 | #20 |
+| Phase 1 coverage checks | Terminal-Bench (no Terminus 2 open rows reachable) and SWE-Bench Pro GitHub files (no lag observation) | 2026-11-28 | #21 |
 | T-011–T-014 (draft) | W1 filing reconstruction: extractor, 22 checks, CL-020–CL-025, P02/P03/P05/P06/P09 | 2026-11-28 | #5 |
 | T-005 (draft) | Literature tranche 01 (SRC-020–SRC-026, CL-040–CL-051) and proposed rubrics | 2026-11-28 | #6, #8 |
 | T-024, T-006 | Live paper reader generated from the manuscript; claim inspector and F01 lineage | 2026-11-28 | #7 |
