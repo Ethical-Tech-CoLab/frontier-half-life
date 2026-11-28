@@ -45,13 +45,15 @@ test('Kaplan–Meier median keeps censored references and reports an unreached u
   assert.equal(kmMedian([{ time: 84, event: true }, { time: 135, event: false }]).upper, null);
 });
 
-test('T14 as adopted: overlap is consistent, outside is refuted, no median is inconclusive', () => {
+test('T14 (rubric 0.4.1): label only with five references; an unreached limit is inconclusive', () => {
   const m = DAYS_PER_MONTH;
-  assert.equal(hypothesisDecision({ median: 5 * m, lower: 4.5 * m, upper: 5.5 * m }), 'consistent');
-  assert.equal(hypothesisDecision({ median: 2 * m, lower: 1 * m, upper: 3 * m }), 'refuted');
-  assert.equal(hypothesisDecision({ median: null, lower: null, upper: null }), 'inconclusive');
-  // Known weakness, reported for amendment: an unbounded interval reaching into 4–6 months counts as consistent.
-  assert.equal(hypothesisDecision({ median: 6.3 * m, lower: 3.9 * m, upper: null }), 'consistent');
+  assert.equal(hypothesisDecision({ median: 5 * m, lower: 4.5 * m, upper: 5.5 * m, n: 5 }), 'consistent');
+  assert.equal(hypothesisDecision({ median: 2 * m, lower: 1 * m, upper: 3 * m, n: 7 }), 'refuted');
+  assert.equal(hypothesisDecision({ median: 6.2 * m, lower: 6.1 * m, upper: 6.7 * m, n: 7 }), 'refuted');
+  assert.equal(hypothesisDecision({ median: null, lower: null, upper: null, n: 6 }), 'inconclusive');
+  // The 0.4.0 weakness: an unbounded interval reaching into 4–6 months is no longer "consistent".
+  assert.equal(hypothesisDecision({ median: 6.3 * m, lower: 3.9 * m, upper: null, n: 5 }), 'inconclusive');
+  assert.equal(hypothesisDecision({ median: 2.8 * m, lower: 2.8 * m, upper: 4.4 * m, n: 2 }), 'insufficient references');
 });
 
 test('coding history outputs are current, flagged, and never use inconsistent per-instance files', async () => {

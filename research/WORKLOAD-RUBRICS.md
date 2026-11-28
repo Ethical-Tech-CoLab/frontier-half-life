@@ -1,8 +1,8 @@
-# Workload rubrics — adopted `0.4.0` — v0.4
+# Workload rubrics — adopted `0.4.1` — v0.4
 
 | Field | Value |
 | --- | --- |
-| Rubric version | **`0.4.0`**: `0.4-draft` amended by the selections in [§0](#selections) |
+| Rubric version | **`0.4.1`**: `0.4-draft` amended by the selections in [§0](#selections) (`0.4.0`) and the amendment in [§7](#change-log) |
 | Project version | v0.4 |
 | Initial author | yorkerhodes3 |
 | Drafting support | AI assistance; human review required |
@@ -10,7 +10,7 @@
 | Date | 2026-11-28 |
 | Backlog / requirements | [T-005](../BACKLOG.md#now--independent-research-and-document-review); FR-03, FR-05; [SPECIFICATION §8](../SPECIFICATION.md#8-modeling-rules-and-edge-cases) |
 | Builds on | [R02 proposed rubrics](INDEPENDENT-EVIDENCE.md#r02), [R03 clocks](INDEPENDENT-EVIDENCE.md#r03), [literature tranche 01](LITERATURE-TRANCHE-01.md) |
-| Spend | Phase 1 needs no spend. Phase 2 runs need a separate spend decision; [§0.4](#selections-phases) gives cost ceilings |
+| Spend | Phase 1 needs no spend. Phase 2 spend was approved on 2026-11-28 within the [§0.4](#selections-phases) per-model ceilings ([decisions](../SOURCES.md#author-decisions-2026-11-28b)) |
 
 These rubrics define how the release-pair dataset decides success and equivalency for three workloads: coding, structured extraction and bounded agents. Values marked **[ADOPTED]** were proposals until the author approved the [§0](#selections) selections on 2026-11-28; the T-numbers point to the selection that set each value. No rubric has been run, and nothing here is a result. Published third-party results can enter a comparison only if they carry the comparability-critical metadata in [§1.7](#17-required-metadata); otherwise the pair is recorded as **not comparable**.
 
@@ -37,6 +37,7 @@ On 2026-11-28 the author asked for pragmatic thresholds and task sets, with reas
 | Coding | **SWE-bench Verified, "Bash Only" view** (mini-SWE-agent, bash only, 250-step and $3.00 limits) | **Secondary**: history from 2024 | The only public series that runs every model in one minimal harness with a dollar cap (a true matched budget). Per-instance results are public in `swe-bench/experiments`, so paired tests are possible | Contaminated (CL-052). Every Verified match is labelled "contamination-flagged" and can never alone date a catch-up | MIT per the SWE-bench repository; the dataset card has no licence field |
 | Extraction | **Project-built filing-fact set `ffx-0.4`**, about 150 instances from the six author-attested filing captures (see the note below the table) | **Primary**: workload clock only (Phase 2) | No public extraction benchmark with harness-matched open and closed results was found. The filings are public records, dated October–November 2026, after most disclosed training cutoffs. The set tests exactly the extraction this project relies on, and costs nothing to build | Single domain. Gold values partly come from our own patterns, so the reviewer must check them, and null-gold distractors test hallucination. About 150 instances gives a 6-point margin. No benchmark clock, because no public results exist | Public SEC filings; locators and gold values are already published in `data/` |
 | Agents | **τ²-bench**, English text tasks: airline 50, retail 114, telecom 114 (pooled n = 278; erratum, see §7) | **Primary**: benchmark clock (same-simulator rows) and workload clock | Success is a final database-state check plus policy constraints, matching §4's rule that a prohibited action is a failure. Reliability (pass^k) is built in. MIT licence; widely reported | Leaderboard rows are self-submitted with different user simulators, so only rows sharing a simulator and harness version compare. The public benchmark clock may therefore be thin. The LLM user simulator adds variance and cost. Airline alone (50 tasks) is too small | MIT (secondary source); confirm in the repository |
+| Agents | **τ²-bench `banking_knowledge`** (97 tasks), `alltools` retrieval, same simulator and grader as the primary set [ADOPTED, `0.4.1`] | **Secondary**: benchmark clock | The leaderboard reports this domain for every newer model, so it covers 2026 frontier releases that the primary set does not | Retrieval-heavy; 97 tasks give an 8-point margin; one domain | MIT |
 | Agents | **Terminal-Bench 2.0** (89 tasks), rows run with the benchmark's neutral Terminus 2 harness only | **Secondary** | Apache-2.0, audited leaderboard, and many models under one harness (to confirm on the leaderboard) | 89 tasks gives an 8-point margin; overlaps coding | Apache-2.0 |
 | — | Not selected: original SWE-bench (superseded and the most exposed), project sandbox goals (build cost; deferred), public extraction benchmarks (none suitable found) | — | — | — | — |
 
@@ -64,11 +65,11 @@ The financial reviewer checks every gold value before the set is frozen. **Done 
 | T7 | Workload clock | Quality match only, with reliability also non-inferior. The cost ratio is reported but **not required**. (Change from the draft, which required cost ≤ 1.0×.) | Cost depends on serving configuration and price lists (CL-048), which are the commercial question. Requiring it here would make "capability caught up" depend on that day's prices | Keep cost ≤ 1.0× in the workload clock |
 | T8 | Commercial clock | The later of the workload match and availability, where availability means: <br>• a licence permitting commercial use; <br>• **at least 2 independent hosted providers** with public per-token prices; <br>• context at least the largest the frontier model used in own runs (128K tokens as a placeholder until runs exist); <br>• available in the United States. <br>Cost per successful task must be ≤ 1.0× the frontier model's at production endpoints when own runs exist; otherwise "cost not evaluated". Throughput is not required in v0.4; it is not publicly observable and is recorded as unknown | Two providers indicate a market rather than one self-hosted demonstration. The cohort's providers and the filings are US-centred | One provider, or self-hosting only |
 | T9 | Frontier references | Anthropic and OpenAI flagship releases with a qualifying score in the same harness configuration | Project scope (CONCEPT §9) | Add Google: broader, but outside scope |
-| T10 | Open candidates | Open-weight releases dated after the reference, with licence class recorded. Noncommercial licences count for the benchmark and workload clocks, not the commercial clock | FR-03; licence classes differ (CL-051) | — |
+| T10 | Open candidates | Open-weight releases dated after the reference, with licence class recorded. Noncommercial licences count for the benchmark and workload clocks, not the commercial clock. [`0.4.1`] An open model is dated by when its weights became downloadable, and counts only when the evaluated system is the released checkpoint; a distinct later open checkpoint of a hosted model is shown only as a sensitivity | FR-03; licence classes differ (CL-051) | — |
 | T11 | Pre-existing match and not comparable | Excluded from lag distributions, but counted and shown beside them. Sensitivity check: treat "not comparable" as censored | Keeps the main estimate clean while showing how much evidence was unusable | Drop them silently |
 | T12 | Contamination | Verified matches are flagged and never the sole basis. Record model training cutoffs where disclosed. No date filter in v0.4, because cutoffs are mostly undisclosed | CL-052 | Date-filter tasks after both models' cutoffs |
-| T13 | Cutoff and summary | Freeze the pair dataset at T = 2026-11-30. Summarize each clock with a Kaplan–Meier median lag, which handles right-censoring, and the share matched within 6 months | "Not observed by cutoff" is neither zero nor dropped (FR-03) | Mean lag over matched pairs only (biased short) |
-| T14 | Four-to-six-month decision rule | Per clock: **consistent** if the 95% interval of the Kaplan–Meier median overlaps 4–6 months; **refuted** if it lies entirely outside; otherwise **inconclusive**. With few frontier releases, expect "inconclusive" in v0.4 | Fixed before any data, as §1.6 requires | Point median only |
+| T13 | Cutoff and summary | Freeze the pair dataset at T = 2026-11-30. Summarize each clock with a Kaplan–Meier median lag, which handles right-censoring, and the share matched within 6 months. [`0.4.1`] Follow-up for unmatched references ends at the earlier of T and the source's last observation (its latest evaluation or clock date); the reading censored at T is reported beside it | "Not observed by cutoff" is neither zero nor dropped (FR-03) | Mean lag over matched pairs only (biased short) |
+| T14 | Four-to-six-month decision rule | Per clock and task set (sets are never pooled): **insufficient references** with fewer than five frontier references [`0.4.1`]; **inconclusive** if the median or either 95% limit cannot be estimated, including an upper limit that is not reached [`0.4.1`]; otherwise **consistent** if the interval overlaps 4–6 months and **refuted** if it lies entirely outside. With few frontier releases, expect "inconclusive" in v0.4 | Fixed before any data, as §1.6 requires | Point median only |
 
 <a id="selections-phases"></a>
 ### 0.4 Phases and spend
@@ -195,7 +196,7 @@ The pair unit is (frontier release F, workload W, rubric version, mode). Lags ar
 
   Throughput is not required in v0.4 because it is not publicly observable; it is recorded as unknown.
   Mode B metadata is recorded for both models.
-- **Censoring.** If no match occurs by the dataset cutoff T, the record is **"not observed by cutoff T"**, with censored duration T − F release date. It is retained in every summary as right-censored: never zero months, never omitted (FR-03).
+- **Censoring.** If no match occurs by the end of follow-up, the record is **"not observed by"** that date, with censored duration end − F release date. [`0.4.1`, T13] Follow-up ends at the earlier of the dataset cutoff T and the source's last observation; the reading censored at T is reported beside it. It is retained in every summary as right-censored: never zero months, never omitted (FR-03).
 - **Not comparable.** If evidence is insufficient to evaluate a candidate, the pair status is "not comparable (missing: …)". This is reported separately from both matched and censored records; reviewers decide how it enters summaries.
 - The four-to-six-month frame is a hypothesis these records may support or refute, not a prior to be fitted.
 
@@ -308,6 +309,7 @@ Statuses reflect the selections in [§0.2](#selections-task-sets), adopted 2026-
 | Extraction | Project-built filing-fact set [`ffx-0.4`](ffx-0.4/README.md) | [W1](W1-FILING-RECONSTRUCTION.md), [MANIFEST.csv](MANIFEST.csv) | 90 instances built (59 facts, 31 null distractors) | Public SEC filings | **Primary**; gold reviewed 2026-11-28, frozen |
 | Extraction | An existing public extraction benchmark | None with harness-matched open and closed results found | — | — | Not selected for v0.4 |
 | Bounded agents | τ²-bench | [SRC-030](../SOURCES.md#src-030) | Airline 50, retail 114, telecom 114 (`base` split, [SRC-033](../SOURCES.md#src-033)) | MIT | **Primary** |
+| Bounded agents | τ²-bench `banking_knowledge` | [SRC-033](../SOURCES.md#src-033) | 97 tasks, `alltools` retrieval | MIT | **Secondary** (`0.4.1`) |
 | Bounded agents | Terminal-Bench 2.0 | [SRC-021](../SOURCES.md#src-021), [SRC-031](../SOURCES.md#src-031), L02 L105, L317 | 89 tasks | Apache-2.0 | **Secondary** (Terminus 2 rows only) |
 | Bounded agents | Project-defined sandbox goals | — | To be defined | Project-authored | Deferred: build cost |
 
@@ -322,14 +324,18 @@ The author approved the [§0](#selections) selections as proposed. In particular
 5. **pass@k:** never enters a clock (T4).
 6. **Spend:** Phase 1 uses no spend. Phase 2 needs a separate spend decision; [§0.4](#selections-phases) gives ceilings.
 
+<a id="change-log"></a>
 ## 7. Change log
 
 - `0.4-draft` (2026-11-28): first proposed version from R02 and literature tranche 01. Not reviewed or adopted.
 - `0.4-sel.1` (2026-11-28): pragmatic task-set and threshold selections, with reasons, proposed for the author's review ([§0](#selections)).
 - `0.4.0` (2026-11-28): selections approved as proposed by the author; [PROPOSED] items resolved and marked [ADOPTED].
-- **Proposed `0.4.1` (awaiting author decision):** T14 as adopted labels an interval whose upper bound is never reached "consistent" when it starts below six months. First use exposed this ([Phase 1 coding history §3](PHASE1-CODING-HISTORY.md#ph1-issues)). Proposed: label "inconclusive" when the upper bound is not reached or the median is not estimable; otherwise keep the overlap rule. The [agent tranche](PHASE1-AGENT-HISTORY.md#ph1a-issues) adds four proposals:
-  - apply T14 labels only with at least five references ("insufficient references" otherwise);
-  - add τ²-bench `banking_knowledge` (alltools retrieval, 97 tasks) as a secondary agent set;
-  - count a model as open only when the evaluated system is the released checkpoint;
-  - censor at the earlier of the cutoff and the source's last evaluation date, reporting both.
+- `0.4.1` (2026-11-28): **approved by the author as proposed** ([decisions](../SOURCES.md#author-decisions-2026-11-28b)) after first use of `0.4.0` ([coding §3](PHASE1-CODING-HISTORY.md#ph1-issues), [agent §4](PHASE1-AGENT-HISTORY.md#ph1a-issues)). The changes:
+  - T14: "inconclusive" when the median or either interval limit is not estimable, including an upper limit that is never reached (under `0.4.0` such an interval read "consistent" if it started below six months);
+  - T14: labels only with at least five references ("insufficient references" otherwise);
+  - §0.2: τ²-bench `banking_knowledge` (alltools retrieval, 97 tasks) becomes a secondary agent set;
+  - T10: a model counts as open only when the evaluated system is the released checkpoint;
+  - T13: follow-up ends at the earlier of the cutoff and the source's last observation, and both readings are reported.
+
+  Applied in the Phase 1 tools and notes the same day.
 - **Erratum to `0.4.0` (2026-11-28, no rule changed):** τ²-bench retail has 114 tasks in the `base` split at the pinned commit, not 115 as taken from a secondary summary. The pooled agent set is 278 tasks, the margin is unchanged at 4 points, and the Phase 2 agent ceiling is $834 per model.

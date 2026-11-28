@@ -136,17 +136,17 @@ test('published review snapshots match their recorded SHA-256 checksums', async 
 
 test('F03 renders every release pair from the derived data and keeps censored references and unevaluated clocks visible', async () => {
   const html = await read('docs/equivalency.html');
-  const agent = parseCSV(await read('data/derived/agent-history-pairs.csv')).rows.filter((row) => row.variant === 'primary');
+  const agent = parseCSV(await read('data/derived/agent-history-pairs.csv')).rows.filter((row) => row.variant === 'released-checkpoints');
   const coding = parseCSV(await read('data/derived/coding-history-pairs.csv')).rows;
   assert.match(html, /id="release-pairs"/);
   assert.match(html, /<a href="equivalency.html" data-site-link aria-current="page">Equivalency<\/a>/);
   assert.equal((html.match(/<tr data-status="/g) ?? []).length, agent.length + coding.length);
   const censored = [...agent, ...coding].filter((row) => row.confirmed_lag_days === '').length;
   assert.equal((html.match(/data-status="censored"/g) ?? []).length, censored);
-  assert.equal((html.match(/Not observed by cutoff/g) ?? []).length, censored);
+  assert.equal((html.match(/Not observed by \d{4}-\d{2}-\d{2}/g) ?? []).length, censored);
   for (const row of [...agent, ...coding].filter((r) => r.confirmed_lag_days !== '')) assert.ok(html.includes(`<td class="num">${row.confirmed_lag_days}</td>`), row.reference);
   assert.equal((html.match(/<span class="status-label">Not evaluated<\/span>/g) ?? []).length, 2, 'workload and commercial clocks');
-  assert.match(html, /<details class="sensitivity" id="banking-sensitivity">/);
+  for (const label of ['insufficient references', 'refuted', 'inconclusive']) assert.match(html, new RegExp(`T14 label \\(rubric 0\\.4\\.1\\): “${label}”`));
   assert.match(html, /href="\.\.\/data\/derived\/agent-history-pairs\.csv"/);
   assert.match(html, /href="evidence\.html#cl-056"/);
 });

@@ -84,6 +84,7 @@ The requested texts are received; T-010 is complete for this scope. T-011–T-01
 
 | ID | Work | Completed | PR |
 | --- | --- | --- | --- |
+| Rubric 0.4.1 | Amendment applied to both Phase 1 tranches; CL-058 (T14 labels per set) | 2026-11-28 | #25 |
 | Financial review | 15 company claims `verified`; `ffx-0.4` frozen; second author decisions recorded | 2026-11-28 | #24 |
 | T-000 | Initial concept, preserved research and MIT license | 2026-11-27 | #1 |
 | M0 | Non-analytical v0.4 overview, paper guide, evidence timeline and 13 themes | 2026-11-28 | #3 |
