@@ -372,6 +372,10 @@ These records support the [rubric selections](research/WORKLOAD-RUBRICS.md#selec
   - Claude Sonnet 4: only 562 tasks.
 
   It also publishes five 50-turn "paper" runs on differing task subsets. The only open model was released before every reference, so these files give no lag observation.
+- **V2 and results page (checked 2026-11-28, same commit):**
+  - The README announces **SWE-Bench Pro V2** (2026-09-22): 642 validated tasks, a subset of the 731 V1 tasks, shipped as Harbor tasks with a locked evaluation protocol (offline agent phase, fresh-sandbox re-grading).
+  - The repository's results page (`index.html`, last changed 2025-10-28) lists seven uncapped 250-turn V1 rows over 730 tasks. Its open models (GLM-4.5 35.5%, Kimi K2 Instruct 27.7%, gpt-oss-120b 16.2%) trail the Claude references (Claude 4 Sonnet 42.7%, Claude 4.5 Sonnet 43.7%) by more than the margin, so it adds no lag observation.
+  - Per-task data for newer rows is requested in [R1](research/DATA-REQUESTS.md#r1-swebench-pro).
 - **Feeds:** CL-053; rubric selections §0.1 and §0.2.
 
 <a id="src-030"></a>
