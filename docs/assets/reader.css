@@ -49,6 +49,11 @@
 .bar-range { display: block; height: 100%; background: repeating-linear-gradient(135deg, var(--accent) 0 3px, transparent 3px 7px); border: 1px solid var(--accent); }
 .threshold-marker { position: absolute; top: -4px; bottom: -4px; left: var(--threshold-pos, 23%); width: 2px; background: var(--fg); }
 .pressure tr[data-stale] td { font-style: italic; }
+.release-pairs th[scope="row"] .caption { display: block; font-weight: 400; }
+.release-pairs .threshold-marker { width: 1px; background: var(--muted); }
+.sensitivity { margin-top: 2.5rem; border: 1px solid var(--line); border-radius: 10px; padding: .9rem 1.1rem; background: var(--surface); }
+.sensitivity > summary { cursor: pointer; font: 700 .85rem/1.5 var(--font-mono); }
+.sensitivity > .table-title { margin-top: 1.2rem; }
 .total-row > * { border-top: 2px solid var(--line); font-weight: 650; }
 .field-error { flex-basis: 100%; margin: 0; color: var(--fg); font-size: .85rem; border-left: 3px solid var(--accent); padding-left: .7rem; }
 .filters input[aria-invalid="true"] { border-color: var(--fg); border-width: 2px; }
