@@ -10,10 +10,14 @@ on:
       urls:
         description: 'Space-separated URLs'
         required: true
+  push:
+    branches: ['data/**']
+    paths: ['.github/workflows/capture-web.yml']
 permissions:
   contents: read
 jobs:
   capture:
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
