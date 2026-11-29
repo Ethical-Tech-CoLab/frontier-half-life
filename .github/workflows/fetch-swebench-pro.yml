@@ -1,24 +1,39 @@
 # Fetch SWE-Bench Pro per-task results from the public bucket named in scaleapi/SWE-bench_Pro-os
-# traj/README.md (anonymous reads; no AWS account). Produces an artifact only; it never writes to the repo.
+# traj/README.md (anonymous reads; no AWS account), plus the history of the Hugging Face dataset's
+# test lists. Produces an artifact only; it never writes to the repository.
 # The coordinator then scores the artifact locally: node tools/score-swebench-pro.mjs --fetch <dir>.
 name: fetch-swebench-pro
 on:
   workflow_dispatch:
+    inputs:
+      parts:
+        description: 'bucket, dataset, or bucket,dataset'
+        default: 'bucket,dataset'
   push:
     branches: ['data/swebench-pro-**']
-    paths: ['tools/fetch-swebench-pro.mjs', '.github/workflows/fetch-swebench-pro.yml']
+    paths: ['tools/fetch-swebench-pro.mjs', 'tools/fetch-swebench-pro-dataset.py', '.github/workflows/fetch-swebench-pro.yml']
 permissions:
   contents: read
 jobs:
   fetch:
     runs-on: ubuntu-latest
     timeout-minutes: 90
+    env:
+      PARTS: ${{ inputs.parts || 'bucket,dataset' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node tools/fetch-swebench-pro.mjs --out swebench-pro-fetch --concurrency 32
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - if: contains(env.PARTS, 'bucket')
+        run: node tools/fetch-swebench-pro.mjs --out swebench-pro-fetch --concurrency 32
+      - if: contains(env.PARTS, 'dataset')
+        run: |
+          pip install --quiet pyarrow==17.0.0
+          python tools/fetch-swebench-pro-dataset.py --out swebench-pro-fetch/hf
       - uses: actions/upload-artifact@v4
         with:
           name: swebench-pro-fetch
