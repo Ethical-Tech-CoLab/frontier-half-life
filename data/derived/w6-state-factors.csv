@@ -1,0 +1,7 @@
+state,role,co2_lb_per_mwh,co2_kg_per_mwh,ratio_to_us
+IN,evidenced (Amazon),1457.19,661,1.9
+NY,evidenced (Fluidstack),465.136,211,0.61
+TX,evidenced (Fluidstack),768.317,348.5,1
+VT,lowest state,42.981,19.5,0.06
+WV,highest state,1954.383,886.5,2.55
+U.S.,national average,767.209,348,1

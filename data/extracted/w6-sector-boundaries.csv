@@ -1,0 +1,13 @@
+metric,value,unit,year,printed_page,pdf_page,quote
+us_dc_electricity_2023,176,TWh,2023,7,8,"reaching 176 TWh by 2023, representing 4.4% of total U.S. electricity consumption"
+us_dc_share_2023,4.4,% of US electricity,2023,7,8,representing 4.4% of total U.S. electricity consumption
+us_dc_electricity_2028_range,325–580,TWh,2028,7,8,with the low and high end of roughly 325 and 580 TWh in 2028
+us_dc_share_2028_range,6.7–12.0,% of US electricity,2028,7,8,6.7% to 12.0% of total U.S. electricity consumption forecasted for
+us_dc_power_2028_range,74–132,GW at 50% average utilization,2028,7,8,translate to a total power demand for data centers between 74 and 132 GW
+us_dc_direct_water_2023,66,billion litres,2023,56,57,"By 2023, hyperscale and colocation account for 84% of the 66-billion-liter total"
+hyperscale_direct_water_2028,60–124,billion litres,2028,56,57,Hyperscale data centers in 2028 are expected to consume between 60 and 124 billion liters.
+us_dc_electricity_2023_alt,178,TWh,2023,57,58,U.S. data centers consumed approximately 178 TWh in 2023
+us_dc_indirect_water_2023,nearly 800,billion litres,2023,57,58,The total indirect water footprint of U.S. data centers is nearly 800 billion liters
+us_dc_ghg_2023,74,billion kg CO2e,2023,57,58,total GHG emissions for that same electricity grid mix would be 74 billion kilograms of CO2-equivalent
+method_bottom_up,bottom-up installed base,method,,7,8,The estimates in this report are based on a “bottom-up” energy use model that calculates total electricity use from an installed base of data center equipment.
+method_grid_intensity,balancing-authority average,method,,56,57,to estimate the environmental impact associated with a unit of supplied electricity for each balancing authority

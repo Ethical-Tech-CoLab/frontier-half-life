@@ -136,11 +136,18 @@ The ledger also contains explicitly `derived` algebra/synthetic fixtures with lo
 - **Institution/title:** Lawrence Berkeley National Laboratory, *2024 United States Data Center Energy Usage Report*, report `LBNL-2001637`.
 - **Official record:** https://datacenters.lbl.gov/publications/2024-lbnl-data-center-energy-usage-report
 - **Report:** https://eta-publications.lbl.gov/sites/default/files/2024-12/us_data_center_energy_usage_report_lbnl-2001637.pdf
-- **Observed:** Indexed official record describes historical estimates using studies/shipment data and future demand scenarios through 2028. The indexed executive summary gives 176 TWh for 2023 and a 325–580 TWh range for 2028; full tables and boundaries have not been retrieved.
+- **Observed:** Indexed official record describes historical estimates using studies/shipment data and future demand scenarios through 2028. The indexed executive summary gives 176 TWh for 2023 and a 325–580 TWh range for 2028. The full report has since been retrieved (below).
 - **Use:** Sector-level context and boundary checks, not a company/facility energy allocation.
 - **Limit:** Historical estimates and future scenario ranges are neither direct meter readings for all facilities nor marginal regional emissions factors.
 - **Next:** Inspect report assumptions, accelerator/load accounting, PUE, water, and uncertainty; do not transfer its sector totals into the company model.
-- **Feeds:** CL-009; paper P07; W6.
+- **Retrieved in full, 2026-11-29:** captured by the `capture-web` workflow (82 pages; [captures](data/raw/location-evidence/captures.csv)). Twelve values and method statements are located by printed page in [`w6-sector-boundaries.csv`](data/extracted/w6-sector-boundaries.csv) ([W6 §4](research/W6-LOCATION-COVERAGE.md#w6-sector)):
+  - 176 TWh in 2023 (4.4%), p. 7;
+  - 325–580 TWh in 2028 (6.7–12.0%; 74–132 GW at 50% utilization), p. 7;
+  - direct water of 66 billion litres in 2023, p. 56;
+  - indirect water of nearly 800 billion litres and 74 billion kg CO₂e for about 178 TWh, p. 57.
+
+  The report gives 176 TWh in its summary and about 178 TWh in its water section; both are recorded. Its intensities are balancing-authority averages.
+- **Feeds:** CL-009, CL-072; paper P07; W6.
 
 <a id="src-008"></a>
 ## SRC-008 — Global data-center energy scenarios
@@ -151,6 +158,7 @@ The ledger also contains explicitly `derived` algebra/synthetic fixtures with lo
 - **Use:** Global context and alternative scenario comparison.
 - **Limit:** Data-center demand includes non-AI services; sector projections do not demonstrate a particular company's demand, marginal generator, or community impact.
 - **Next:** Inspect scenario assumptions, geographic scope, definitions and edition, and compare with regional utility/grid evidence.
+- **Retrieval, 2026-11-29:** `iea.org` returned 403 to the capture workflow for the report and its executive summary. The source stays indexed-only.
 - **Feeds:** CL-010; paper P07; W6.
 
 <a id="src-009"></a>
@@ -163,6 +171,7 @@ The ledger also contains explicitly `derived` algebra/synthetic fixtures with lo
 - **Use:** A historical counterpoint to treating explosive energy growth as an inevitable consequence of service growth.
 - **Limit:** Sector-level estimates in that historical period are not modern frontier inference measurements, constant-elasticity calibration, or proof that future AI energy demand stays flat.
 - **Next:** Inspect estimation methods, definitions, uncertainty, and supplemental data before quoting numerical estimates.
+- **Retrieval, 2026-11-29:** science.org returned 403 to the capture workflow, and an OSTI search found no confirmed open copy. The source stays indexed-only.
 - **Feeds:** CL-015; paper P01/P07/P11; W4/W6.
 
 <a id="src-010"></a>
@@ -632,6 +641,36 @@ These records support the [rubric selections](research/WORKLOAD-RUBRICS.md#selec
 - **Observed:** No capacity, financial, utilization or Anthropic-relationship disclosure in the captured pages. Wikipedia has no articles on these companies.
 - **Use:** Records the search behind the `not-disclosed` fields. Hosting comes from SRC-035.
 - **Feeds:** CL-067, CL-069.
+
+<a id="src-046"></a>
+## SRC-046 — Anthropic and AWS announcements that locate Anthropic capacity (captured)
+
+- **Pages:**
+  - Anthropic, "Anthropic invests $50 billion in American AI infrastructure", published 2025-11-12;
+  - Anthropic, "Anthropic expands partnership with Google and Broadcom for multiple gigawatts of next-generation compute", published 2026-04-06;
+  - AWS, "AWS activates Project Rainier", published 2025-10-29.
+
+  Publication dates come from each page's metadata.
+- **Access:** `capture-web`, 2026-11-29. Hashes are in [captures.csv](data/raw/location-evidence/captures.csv).
+- **Observed:**
+  - Data centers built "with Fluidstack in Texas and New York, with more sites to come", coming online "throughout 2026".
+  - Multiple gigawatts of TPU capacity from 2027, of which "the vast majority" will be in the United States.
+  - Project Rainier serves Anthropic, and St. Joseph County, Indiana is "one of the Project Rainier sites".
+  - No source gives capacity per site or Anthropic's share of load at any site.
+- **Limit:** Company announcements. The Google and Broadcom agreement is not mapped to a specific filing arrangement.
+- **Feeds:** CL-070; [W6 note](research/W6-LOCATION-COVERAGE.md).
+
+<a id="src-047"></a>
+## SRC-047 — EPA eGRID2023 revision 2 summary tables (committed)
+
+- **Publisher:** US EPA. The eGRID2023 rev2 summary tables were released 2025-06-12; EPA's summary page listed this edition as current at capture, 2026-11-29.
+- **Local copy:** [data/raw/egrid-2023](data/raw/egrid-2023/SOURCE.md). The workbook is US government work and is committed with its SHA-256. Subregion and state rates are extracted to CSV.
+- **Observed (annual-average CO₂ output rates, lb/MWh):**
+  - US 767.2, Indiana 1,457.2, Texas 768.3, New York 465.1;
+  - lowest state Vermont, 43.0; highest West Virginia, 1,954.4;
+  - New York's subregions from 242.1 (Upstate) to 1,180.7 (Long Island).
+- **Limit:** Annual generation-based averages. They are not hourly, marginal or long-run rates (SRC-012, SRC-013), and they are not Anthropic's emissions.
+- **Feeds:** CL-071.
 
 ## Remaining source streams
 
