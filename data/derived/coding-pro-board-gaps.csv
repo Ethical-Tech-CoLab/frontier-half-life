@@ -30,19 +30,19 @@ v1/public/swe-agent,Claude Opus 4.5,2025-11-24,45.89,GLM-4.6,2025-09-30,before r
 v1/public/swe-agent,Claude Opus 4.5,2025-11-24,45.89,Llama 4 Maverick,2025-04-05,before reference,5.24,-40.65,-43.85,no match,-43.97,not confirmed
 v1/public/swe-agent,Claude Opus 4.5,2025-11-24,45.89,Codestral 22B (2405),,unknown,1.51,,,not comparable (missing: day-level weights date not sourced),,
 v2/full/mini-swe-agent,Claude Sonnet 5.5,2026-09-28,95.79,Kimi K3,2026-07-27,before reference,97.7,1.91,0.58,confirmed match,0.28,confirmed match
-v2/full/mini-swe-agent,Claude Sonnet 5.5,2026-09-28,95.79,Inkling 2 Small,2026-11-12,after reference,97.66,1.87,0.23,confirmed match,0.24,confirmed match
+v2/full/mini-swe-agent,Claude Sonnet 5.5,2026-09-28,95.79,Inkling 2 Small,2026-11-12,after follow-up end,97.66,1.87,0.23,confirmed match,0.24,confirmed match
 v2/full/mini-swe-agent,Claude Sonnet 5.5,2026-09-28,95.79,MiniMax M3.1 Flash,2026-10-23,after reference,96.57,0.78,-0.68,confirmed match,-0.98,confirmed match
 v2/full/mini-swe-agent,Claude Sonnet 5.5,2026-09-28,95.79,GLM-5.3,2026-08-28,before reference,95.6,-0.19,-1.73,confirmed match,-2.05,confirmed match
 v2/full/mini-swe-agent,Claude Sonnet 5.5,2026-09-28,95.79,Muse Spark Open,2026-10-15,after reference,95.02,-0.77,-2.39,confirmed match,-2.69,confirmed match
 v2/full/mini-swe-agent,Claude Sonnet 5.5,2026-09-28,95.79,Inkling,2026-07-15,before reference,89.88,-5.91,-7.98,no match,-8.26,not confirmed
 v2/full/mini-swe-agent,GPT-6.1 Sol,2026-09-29,96.11,Kimi K3,2026-07-27,before reference,97.7,1.59,0.3,confirmed match,0,confirmed match
-v2/full/mini-swe-agent,GPT-6.1 Sol,2026-09-29,96.11,Inkling 2 Small,2026-11-12,after reference,97.66,1.55,-0.06,confirmed match,-0.04,confirmed match
+v2/full/mini-swe-agent,GPT-6.1 Sol,2026-09-29,96.11,Inkling 2 Small,2026-11-12,after follow-up end,97.66,1.55,-0.06,confirmed match,-0.04,confirmed match
 v2/full/mini-swe-agent,GPT-6.1 Sol,2026-09-29,96.11,MiniMax M3.1 Flash,2026-10-23,after reference,96.57,0.46,-0.97,confirmed match,-1.26,confirmed match
 v2/full/mini-swe-agent,GPT-6.1 Sol,2026-09-29,96.11,GLM-5.3,2026-08-28,before reference,95.6,-0.51,-2.02,confirmed match,-2.34,confirmed match
 v2/full/mini-swe-agent,GPT-6.1 Sol,2026-09-29,96.11,Muse Spark Open,2026-10-15,after reference,95.02,-1.09,-2.68,confirmed match,-2.98,confirmed match
 v2/full/mini-swe-agent,GPT-6.1 Sol,2026-09-29,96.11,Inkling,2026-07-15,before reference,89.88,-6.23,-8.28,no match,-8.56,not confirmed
 v2/hard/mini-swe-agent,Claude Sonnet 5.5,2026-09-28,70.59,Kimi K3,2026-07-27,before reference,88.2,,,report only (fewer than 80 tasks),,
-v2/hard/mini-swe-agent,Claude Sonnet 5.5,2026-09-28,70.59,Inkling 2 Small,2026-11-12,after reference,86.27,,,report only (fewer than 80 tasks),,
+v2/hard/mini-swe-agent,Claude Sonnet 5.5,2026-09-28,70.59,Inkling 2 Small,2026-11-12,after follow-up end,86.27,,,report only (fewer than 80 tasks),,
 v2/hard/mini-swe-agent,Claude Sonnet 5.5,2026-09-28,70.59,MiniMax M3.1 Flash,2026-10-23,after reference,84.31,,,report only (fewer than 80 tasks),,
 v2/hard/mini-swe-agent,Claude Sonnet 5.5,2026-09-28,70.59,GLM-5.3,2026-08-28,before reference,84.3,,,report only (fewer than 80 tasks),,
 v2/hard/mini-swe-agent,Claude Sonnet 5.5,2026-09-28,70.59,Muse Spark Open,2026-10-15,after reference,82.35,,,report only (fewer than 80 tasks),,

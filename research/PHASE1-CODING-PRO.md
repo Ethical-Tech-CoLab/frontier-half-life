@@ -132,7 +132,7 @@ The V1 Private tab (276 tasks, 14 rows) has no open-weight model. The V2 private
 | Claude Sonnet 4.5 (2025-09-29, 43.6%) | MiniMax-M2.1 (2025-12-23, 36.8%) | −6.8 pts (−11.0) | not observed: 120 days |
 | Claude Opus 4.5 (2025-11-24, 45.9%) | MiniMax-M2.1 (2025-12-23, 36.8%) | −9.1 pts (−13.3) | not observed: 64 days |
 
-This agrees with the per-task reading (§3). It extends follow-up by three months and adds open models released after the references, among them Qwen3-Coder-480B-A35B, MiniMax-M2.1 and DeepSeek-V3.2. Three references are fewer than five: "insufficient references" (CL-061). Scale added no SWE-agent rows in 2026. Its 2026 V1 rows used mini-swe-agent and include no open-weight model.
+This agrees with the per-task reading (§3). It extends follow-up by three months and adds open models released after the references, among them Qwen3-Coder-480B-A35B, MiniMax-M2.1 and DeepSeek-V3.2. Three references are fewer than five: "insufficient references" (CL-061). Scale added no SWE-agent rows after January 2026. Its later 2026 V1 rows, posted in April and July, used mini-swe-agent and include no open-weight model.
 
 <a id="ph1p-board-v2"></a>
 ### 6.3 V2 Full, mini-swe-agent: matches on a saturated set
@@ -142,15 +142,15 @@ This agrees with the per-task reading (§3). It extends follow-up by three month
 | Claude Sonnet 5.5 (2026-09-28, 95.79%) | Muse Spark Open (weights 2026-10-15, 95.02%) | −0.8 pts (−2.4) | 17 d | Kimi K3 (97.7%), GLM-5.3 (95.6%) |
 | GPT-6.1 Sol (2026-09-29, 96.11%) | Muse Spark Open (95.02%) | −1.1 pts (−2.7) | 16 d | Kimi K3, GLM-5.3 |
 
-MiniMax M3.1 Flash (2026-10-23, 96.6%) and Inkling 2 Small (2026-11-12, 97.7%) also match both references. Inkling (89.9%) does not. Claude Haiku 5.5 (87.2%) is not a reference, because it scored below the earlier Sonnet 5.5.
+MiniMax M3.1 Flash (2026-10-23, 96.6%) also matches both references. Inkling 2 Small (97.7%) would too, but its weights came on 2026-11-12, after the group's last posting (2026-11-06), so it falls outside follow-up. Inkling (89.9%) does not. Claude Haiku 5.5 (87.2%) is not a reference, because it scored below the earlier Sonnet 5.5.
 
 By the rubric's letter, both references have a confirmed match within about two and a half weeks, and two open models already matched them before release (pre-existing matches, T11). With two references the label is "insufficient references" (CL-062). Three facts limit what this reading means:
-1. **Saturation.** Every score in this group lies between 87% and 99%. With little headroom left, a three-point margin no longer separates models. The rubric has no ceiling rule; one is proposed below.
+1. **Saturation.** Every score in this group lies between 87.2% and 99.2%. With little headroom left, a three-point margin no longer separates models. The rubric has no ceiling rule; one is proposed below.
 2. **Exposure.** Scale's own V2 blog reports a large public-versus-private gap: Claude Opus 5 resolves 638/642 public tasks but 222/272 private ones. It names training-time exposure to the public repositories as the more plausible cause. Like the Verified history, V2 public scores may partly measure exposure.
 3. **The references are not the flagships.** Anthropic's and OpenAI's flagships ran only in their own harnesses: Claude Opus 5 at 99.4% and Claude Fable 5.1 in Claude Code; GPT-6 Astra in Codex. Claude Opus 5.5 (2026-09-22) is not on the board. The same-harness references here are Claude Sonnet 5.5 and GPT-6.1 Sol. T9 says "flagship"; the tranches have used "best Anthropic or OpenAI model so far in the harness", and here the two differ.
 
 **HARD-51 (report only).** On the 51 tasks Scale selected to separate frontier models, the mini-swe-agent scores are:
-- open models: Kimi K3 88.2%, Inkling 2 Small 86.3%, MiniMax M3.1 Flash 84.3%, GLM-5.3 84.3% and Muse Spark Open 82.35%;
+- open models: Kimi K3 88.2%, Inkling 2 Small 86.3%, MiniMax M3.1 Flash 84.3%, GLM-5.3 84.3%, Muse Spark Open 82.35% and Inkling 56.9%;
 - Anthropic: Claude Sonnet 5.5 70.6% and Claude Haiku 5.5 52.9%.
 
 With fewer than 80 tasks, no match can be declared.

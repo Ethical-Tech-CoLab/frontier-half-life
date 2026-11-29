@@ -493,9 +493,9 @@ These records support the [rubric selections](research/WORKLOAD-RUBRICS.md#selec
 - **Local copy:** [data/raw/swebench-pro-leaderboard](data/raw/swebench-pro-leaderboard/SOURCE.md). It holds 61 rows of factual fields: label, harness, effort, score, 95% half-width and posting date. It also holds the blog's resolved counts, and the SHA-256 of each capture.
 - **Access:** Captured 2026-11-29 by GitHub Actions (`capture-web`, runs 46221791359 and 46221903680), because the build sandbox cannot resolve scale.com. robots.txt allows `/leaderboard`. Scale's Website Terms license use "for your own internal purposes", so no page copies are committed, and publication is raised for the author.
 - **Observed:**
-  - The V1 board has been revised since the maintainers' per-task files (GPT-5 high: 41.78% on the board against 36.30% on GitHub). The V1 SWE-agent rows end on 2026-01-27; 2026 V1 rows used mini-swe-agent and include no open-weight model.
+  - The V1 board has been revised since the maintainers' per-task files (GPT-5 high: 41.78% on the board against 36.30% on GitHub). The last V1 SWE-agent rows were posted on 2026-01-27; the later 2026 V1 rows (April and July) used mini-swe-agent and include no open-weight model.
   - On V2, the flagship models ran only in their vendors' harnesses: Claude Code for Claude Opus 5 and Fable 5.1, Codex for GPT-6 Astra and GPT-5.6. Open models ran in mini-swe-agent.
-  - Scores on the V2 public set lie between 87% and 99%. The blog reports a large public-versus-private gap and names training-time exposure as the more plausible cause.
+  - Scores on the V2 public set lie between 87.2% and 99.4%. The blog reports a large public-versus-private gap and names training-time exposure as the more plausible cause.
 - **Limit:** Aggregates only, unpaired. Posting dates are not evaluation dates. Published V2 intervals are narrower than binomial ones.
 - **Use:** Published-aggregate SWE-Bench Pro clock ([note §6](research/PHASE1-CODING-PRO.md#ph1p-board)).
 - **Feeds:** CL-058, CL-061, CL-062.

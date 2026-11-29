@@ -60,4 +60,9 @@ test('open models are dated by weights; undated ones are not comparable; capped 
   const v2 = evaluateGroup(groups(await loadRows()).find((g) => g.key === 'v2/full/mini-swe-agent'));
   assert.deepEqual(v2.pairs.map((p) => [p.f.key, p.confirmed.model, p.confirmed.lag]), [['Claude Sonnet 5.5', 'Muse Spark Open', 17], ['GPT 6.1 Sol', 'Muse Spark Open', 16]]);
   assert.deepEqual(v2.pairs[0].preexisting.sort(), ['GLM-5.3', 'Kimi K3']);
+  // Follow-up: weights after the group's last posting cannot end it; the study-cutoff reading runs to T.
+  assert.ok(v2.pairs.every((p) => p.rows.some((r) => r.o.key === 'Inkling 2 Small' && r.confirmed) && p.end === '2026-11-06'));
+  const v1AtCutoff = evaluateGroup(groups(await loadRows()).find((g) => g.key === 'v1/public/swe-agent'), { atStudyCutoff: true });
+  assert.deepEqual(v1AtCutoff.pairs.map((p) => p.censored), [557, 427, 371]);
+  assert.throws(() => evaluateGroup({ key: 'x', set: 'v2/full', rows: [{ model_label: 'Unknown Model', company: 'openai', posted: '2026-10-01' }] }), /unregistered/);
 });

@@ -32,6 +32,23 @@ export const REGISTER = Object.freeze({
   'Claude Sonnet 5.5': { display: 'Claude Sonnet 5.5', org: 'Anthropic', released: '2026-09-28', source: 'SRC-038' },
   'GPT 6.1 Sol': { display: 'GPT-6.1 Sol', org: 'OpenAI', released: '2026-09-29', source: 'SRC-038' },
   'Claude Haiku 5.5': { display: 'Claude Haiku 5.5', org: 'Anthropic', released: '2026-10-07', source: 'SRC-038' },
+  'Claude Opus 5': { display: 'Claude Opus 5', org: 'Anthropic', released: '2026-07-24', source: 'SRC-033' },
+  'GPT 5.6 Sol': { display: 'GPT-5.6 Sol', org: 'OpenAI', released: '2026-07-09', source: 'SRC-033' },
+  'Claude Haiku 4.5': { display: 'Claude Haiku 4.5', org: 'Anthropic', released: '2025-10-15', source: 'SRC-032' },
+  // Anthropic/OpenAI models seen only in harnesses with no open-weight row; no date is needed or sourced.
+  'Claude Fable 5.1': { display: 'Claude Fable 5.1', org: 'Anthropic', released: null },
+  'Claude Sonnet 5': { display: 'Claude Sonnet 5', org: 'Anthropic', released: null },
+  'GPT 6 Astra': { display: 'GPT-6 Astra', org: 'OpenAI', released: null },
+  'GPT 5.6 Terra': { display: 'GPT-5.6 Terra', org: 'OpenAI', released: null },
+  // Closed models from other vendors: never references (T9), never open candidates.
+  'gemini-3-pro-preview': { display: 'Gemini 3 Pro (preview)', org: 'Google' },
+  'gemini-3-flash': { display: 'Gemini 3 Flash', org: 'Google' },
+  'gemini-3.1-pro': { display: 'Gemini 3.1 Pro', org: 'Google' },
+  'Muse Spark': { display: 'Muse Spark', org: 'Meta', note: 'hosted; distinct from Muse Spark Open' },
+  'Muse Spark 1.1': { display: 'Muse Spark 1.1', org: 'Meta', note: 'hosted; distinct from Muse Spark Open' },
+  'Gemini 4 Argon': { display: 'Gemini 4 Argon', org: 'Google' },
+  'Gemini 3.8 Flash': { display: 'Gemini 3.8 Flash', org: 'Google' },
+  'Muse Wonder 1.0': { display: 'Muse Wonder 1.0', org: 'Meta' },
   'kimi-k2-instruct': { display: 'Kimi K2 Instruct', org: 'Moonshot AI', open: true, released: '2025-07-11', source: 'SRC-032' },
   'qwen3-coder-480b-a35b': { display: 'Qwen3-Coder-480B-A35B', org: 'Alibaba', open: true, released: '2025-07-22', source: 'SRC-032' },
   'glm-4.6': { display: 'GLM-4.6', org: 'Z.ai', open: true, released: '2025-09-30', source: 'SRC-032' },
@@ -82,20 +99,27 @@ export function groups(rows) {
   return [...out.values()];
 }
 
-export function evaluateGroup(group, cutoff = CUTOFF) {
+// T13: follow-up ends at the group's last posting date; { atStudyCutoff: true } gives the reading censored at T.
+export function evaluateGroup(group, { atStudyCutoff = false } = {}) {
   const n = TASKS[group.set];
   const delta = margin(n);
-  const models = group.rows.map((row) => ({ ...row, ...REGISTER[row.model_label], key: row.model_label }));
-  const closed = models.filter((m) => !m.open && REFERENCE_VENDORS.has(m.org));
-  for (const m of closed) if (!m.released) throw new Error(`no release date for reference candidate ${m.key}`);
+  const models = group.rows.map((row) => {
+    if (!(row.model_label in REGISTER)) throw new Error(`unregistered board model ${row.model_label} (${group.key})`);
+    return { ...row, ...REGISTER[row.model_label], key: row.model_label };
+  });
   const open = models.filter((m) => m.open && !m.excluded);
+  // Reference candidates come from the board's company field, so a row cannot drop out through the register.
+  const closed = models.filter((m) => !m.open && REFERENCE_VENDORS.has({ anthropic: 'Anthropic', openai: 'OpenAI' }[m.company]));
   const references = [];
-  let best = -1;
-  for (const m of [...closed].sort((a, b) => a.released.localeCompare(b.released) || b.score - a.score)) {
-    if (m.score > best && !references.some((r) => r.released === m.released)) references.push(m);
-    best = Math.max(best, m.score);
+  if (open.length) {
+    for (const m of closed) if (!m.released) throw new Error(`no release date for reference candidate ${m.key} (${group.key})`);
+    let best = -1;
+    for (const m of [...closed].sort((a, b) => a.released.localeCompare(b.released) || b.score - a.score)) {
+      if (m.score > best && !references.some((r) => r.released === m.released)) references.push(m);
+      best = Math.max(best, m.score);
+    }
   }
-  const end = followUpEnd(group.rows.map((row) => row.posted), cutoff);
+  const end = atStudyCutoff ? CUTOFF : followUpEnd(group.rows.map((row) => row.posted), CUTOFF);
   const pairs = references.map((f) => {
     const rows = open.map((o) => {
       if (!o.released) return { o, status: `not comparable (missing: ${o.missing})` };
@@ -106,7 +130,8 @@ export function evaluateGroup(group, cutoff = CUTOFF) {
       const binomial = unpairedComparison(o.score, n, f.score, n);
       return { o, cmp, binomial, binomialConfirmed: binomial.lower >= -delta, ...s, status: s.confirmed ? 'confirmed match' : s.nominal ? 'nominal match only' : 'no match' };
     });
-    const after = rows.filter(({ o }) => o.released && o.released > f.released).sort((a, b) => a.o.released.localeCompare(b.o.released));
+    // Only models whose weights came within follow-up can end it.
+    const after = rows.filter(({ o }) => o.released && o.released > f.released && o.released <= end).sort((a, b) => a.o.released.localeCompare(b.o.released));
     const describe = (hit) => (hit ? { model: hit.o.display, released: hit.o.released, lag: daysBetween(f.released, hit.o.released), diff: hit.cmp.diff, lower: hit.cmp.lower } : null);
     return { f, rows, delta, end, censored: daysBetween(f.released, end),
       confirmed: describe(after.find((r) => r.confirmed)), nominal: describe(after.find((r) => r.nominal)),
@@ -119,9 +144,9 @@ export function evaluateGroup(group, cutoff = CUTOFF) {
 export async function build() {
   const rows = await loadRows();
   const results = groups(rows).map((g) => evaluateGroup(g));
-  const atCutoff = Object.fromEntries(groups(rows).map((g) => [g.key, evaluateGroup(g, CUTOFF)]));
+  const atCutoff = Object.fromEntries(groups(rows).map((g) => [g.key, evaluateGroup(g, { atStudyCutoff: true })]));
   const groupRows = results.map((g) => ({ group: g.key, tasks: g.n, delta: round(g.delta, 2), rows: g.rows.length,
-    anthropic_openai_rows: g.rows.filter((r) => ['anthropic', 'openai'].includes(r.company) && !REGISTER[r.model_label]?.open).length,
+    anthropic_openai_rows: g.rows.filter((r) => ['anthropic', 'openai'].includes(r.company) && !REGISTER[r.model_label].open).length,
     open_weight_rows: g.open.length, references: g.references.length, follow_up_end: g.end,
     evaluable: g.delta !== null && g.references.length > 0 && g.open.length > 0 ? 'yes' : g.delta === null ? 'no: fewer than 80 tasks' : g.open.length === 0 ? 'no: no open-weight model run with this harness' : 'no: no Anthropic or OpenAI model run with this harness' }));
   const evaluable = results.filter((g) => g.delta !== null && g.references.length && g.open.length);
@@ -134,7 +159,7 @@ export async function build() {
     saturation_flag: p.saturated ? `reference at or above ${SATURATION_FLAG}% (proposed 0.4.2 rule; not applied)` : '' })));
   const gapRows = results.filter((g) => g.references.length && g.open.length).flatMap((g) => g.pairs.flatMap((p) => p.rows.map(({ o, cmp, binomial, binomialConfirmed, status }) => ({
     group: g.key, reference: p.f.display, reference_released: p.f.released, reference_score_pct: round(p.f.score * 100, 2),
-    open_model: o.display, open_released: o.released ?? '', timing: !o.released ? 'unknown' : o.released > p.f.released ? 'after reference' : 'before reference',
+    open_model: o.display, open_released: o.released ?? '', timing: !o.released ? 'unknown' : o.released > p.end ? 'after follow-up end' : o.released > p.f.released ? 'after reference' : 'before reference',
     open_score_pct: round(o.score * 100, 2), diff_points: cmp ? round(cmp.diff * 100, 2) : '', lower_bound_points: cmp ? round(cmp.lower * 100, 2) : '', status,
     binomial_lower_bound_points: binomial ? round(binomial.lower * 100, 2) : '', binomial_status: binomial ? (binomialConfirmed ? 'confirmed match' : 'not confirmed') : '' }))));
   const summary = { rubric: RUBRIC, source: 'SRC-037', cutoff: CUTOFF,
