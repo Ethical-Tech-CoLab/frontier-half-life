@@ -49,8 +49,9 @@
   "community": {
     "rows": 13,
     "by_link": {
-      "direct": 8,
+      "direct": 5,
       "partial": 1,
+      "prospectus": 3,
       "not-linked": 4
     },
     "by_kind": {

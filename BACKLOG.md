@@ -87,7 +87,7 @@ Items marked **decide** need an author answer before the related work continues.
 | Rubric questions | Should a label also need a minimum number of matches, or of references followed for six months? Phase 2 plan §6 (SWE-Bench Pro V2 for own runs) is moot while own runs are paused | [P11 questions](paper/PAPER-DRAFT.md#p11), [Phase 2 plan §6](research/PHASE2-RUN-PLAN.md) | review |
 | Provider edges and leads | Should a provider's own announcement of an Anthropic agreement (CoreWeave) count as a sourced edge when the filings are silent? Should secondary statements be kept as unverified leads? | [W5 note §5](research/W5-PROVIDER-PROFILES.md#w5-issues), F05 | decide |
 | Provider filings | CoreWeave 10-K and 10-Q, Nebius 20-F: EDGAR blocks the capture workflow | [DATA-REQUESTS R4](research/DATA-REQUESTS.md#r4-provider-filings) | data request |
-| Location evidence | Factor sensitivity without load shares; which site evidence to pursue next | [W6 note §5](research/W6-LOCATION-COVERAGE.md#w6-issues), F06 | review |
+| Location evidence | Factor sensitivity without load shares; which site evidence to pursue next | [W6 note §6](research/W6-LOCATION-COVERAGE.md#w6-issues), F06 | review |
 | Literature tranche 02 | 23 statements from the author's brief checked against sources (19 verified, 2 overtaken, 2 blocked); external lag estimates as context; UKERC summary report | [Tranche 02](research/LITERATURE-TRANCHE-02.md), CL-073 to CL-076 | review |
 | Community evidence | Statements about communities, not by them; whether to pursue public-comment dockets or reviewer outreach next | [W6 note §5–6](research/W6-LOCATION-COVERAGE.md#w6-community), F09 | review |
 | Demand identification | Estimand and candidate strategies | [W4 note](research/W4-DEMAND-IDENTIFICATION.md#w4-review) (T-018) | review |
@@ -111,7 +111,7 @@ M2 and M3 now exist in first-pass form. Each is published for review and none is
 | **M2 — W5 providers** | Seven profiles × ten fields, each value or gap explained (CL-067 to CL-069) | CoreWeave and Nebius filing text (R4). Utilization, for all seven |
 | **M2 — W6 impacts** | Location register (CL-070), eGRID factor sensitivity (CL-071), LBNL boundaries (CL-072), community register (CL-077, CL-078) | Load shares at any location. IEA, Cambium edition choice, and site-level utility or interconnection evidence |
 | **M2 — methods prose** | P01 and P03 to P07 and P10 state methods, evidence and limits, each linked to its notes and claims | Reviewer sign-off |
-| **M3 — views** | All nine figure routes are live (F01 to F09), rendered from the same derived files the claims cite. Tests check rendered rows and values against those files | A full cross-document number audit has not been run. No view is calibrated |
+| **M3 — views** | All nine figure routes are live (F01 to F09). F01, F03, F05, F06, F08 and F09 render from data files, and tests check their rendered rows against those files (for F09, rows per group, statements and standings). F02 is a located-values table; F04 and F07 are model outputs | A full cross-document number audit has not been run. No view is calibrated |
 | **M3 — futures and P08** | Three illustrative indexed futures with replayable manifests (F07) and synthetic checks (P08) | Calibrated futures: blocked by the missing task-volume denominator. The model dictionary (T-023) awaits approval |
 
 ## Draft research status

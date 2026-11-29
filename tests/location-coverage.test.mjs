@@ -65,10 +65,19 @@ test('F09 lists every community statement with its standing, groups Anthropic ap
   const html = await read('docs/impacts.html');
   const rows = parseCSV(await read('data/extracted/w6-community-evidence.csv')).rows;
   const section = html.slice(html.indexOf('id="community-evidence"'), html.indexOf('id="sector-boundaries"'));
-  for (const link of ['direct', 'partial', 'not-linked']) {
-    assert.equal((section.match(new RegExp(`<tr data-link="${link}">`, 'g')) || []).length, rows.filter((row) => row.link_to_anthropic === link).length, link);
+  const links = ['direct', 'partial', 'prospectus', 'not-linked'];
+  const html2text = (value) => value.replace(/'/g, '&#39;').replace(/"/g, '&quot;');
+  for (const [index, link] of links.entries()) {
+    const start = section.indexOf(`id="community-${link}"`);
+    const next = links.slice(index + 1).map((other) => section.indexOf(`id="community-${other}"`)).find((at) => at > -1) ?? section.indexOf('<p class="caption">', start);
+    const table = section.slice(start, next);
+    const own = rows.filter((row) => row.link_to_anthropic === link);
+    assert.equal((table.match(/<tr data-link="/g) || []).length, own.length, `${link} table holds its own rows`);
+    for (const row of own) {
+      assert.ok(table.includes(html2text(row.statement)), `${row.id} statement in the ${link} table`);
+      assert.ok(table.includes(html2text(row.standing)), `${row.id} standing in the ${link} table`);
+    }
   }
-  for (const row of rows) assert.ok(section.includes(row.standing.replace(/'/g, '&#39;')), `${row.id} standing shown`);
   assert.doesNotMatch(section, /score\s*[:=]|\d+\s*\/\s*10|rating:/i);
   assert.match(section, /coincidence of record, not evidence of a link/);
 });

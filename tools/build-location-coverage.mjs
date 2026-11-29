@@ -43,7 +43,7 @@ export function validate(rows, { captures, claims, states, filing }) {
   return problems;
 }
 
-export const LINKS = Object.freeze(['direct', 'partial', 'not-linked']);
+export const LINKS = Object.freeze(['direct', 'partial', 'prospectus', 'not-linked']);
 export const KINDS = Object.freeze(['commitment', 'benefit', 'contest', 'regulation', 'scope limit']);
 
 // F09 community evidence: every row quotes a successful capture or a located filing range; no scores.
