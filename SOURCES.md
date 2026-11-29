@@ -372,6 +372,8 @@ These records support the [rubric selections](research/WORKLOAD-RUBRICS.md#selec
   - Claude Sonnet 4: only 562 tasks.
 
   It also publishes five 50-turn "paper" runs on differing task subsets. The only open model was released before every reference, so these files give no lag observation.
+
+  **Superseded for per-task data (2026-11-29):** the maintainers' public bucket adds two standard-configuration runs (GLM-4.5 and Claude Haiku 4.5) to those on GitHub, with every per-task test report and trajectory summary ([SRC-036](#src-036)). The "paper" runs turned out to use three different limit sets (50 or 100 calls; $1, $2 or $4), not one.
 - **V2 and results page (checked 2026-11-28, same commit):**
   - The README announces **SWE-Bench Pro V2** (2026-09-22): 642 validated tasks, a subset of the 731 V1 tasks, shipped as Harbor tasks with a locked evaluation protocol (offline agent phase, fresh-sandbox re-grading).
   - The repository's results page (`index.html`, last changed 2025-10-28) lists seven uncapped 250-turn V1 rows over 730 tasks. Its open models (GLM-4.5 35.5%, Kimi K2 Instruct 27.7%, gpt-oss-120b 16.2%) trail the Claude references (Claude 4 Sonnet 42.7%, Claude 4.5 Sonnet 43.7%) by more than the margin, so it adds no lag observation.
@@ -453,6 +455,29 @@ These records support the [rubric selections](research/WORKLOAD-RUBRICS.md#selec
 - **Use:** The `WEIGHTS` register in `tools/evaluate-agent-history.mjs`: open/closed classification, licence class and weight-availability date.
 - **Limit:** To be confirmed against the model cards before publication; the Qwen 3.8 Max classification is a judgement call shown with a sensitivity.
 - **Feeds:** CL-056, CL-057.
+
+<a id="src-036"></a>
+## SRC-036 — SWE-Bench Pro per-task results from the maintainers' public bucket (pinned extract)
+
+- **Source:** `s3://scaleapi-results/swe-bench-pro/`, named in `scaleapi/SWE-bench_Pro-os` `traj/README.md` at commit `66f92766bba642462d4bbe5479e83f91f9211862`. Read anonymously; the README's AWS-account step was not needed. The Hugging Face dataset `ScaleAI/SWE-bench_Pro` commit history supplied the test lists in force on the run dates.
+- **Local copy:** [data/raw/swebench-pro](data/raw/swebench-pro/SOURCE.md):
+  - task metadata;
+  - run metadata recorded in the trajectories;
+  - one row per (run, attempted task) with the rescored result, the maintainers' result, tokens and logged cost;
+  - the maintainers' nine GitHub per-task files, unchanged.
+
+  SHA-256 checksums are in `MANIFEST.csv`.
+- **Access:** Retrieved 2026-11-29 through GitHub Actions workflow runs 46218842697 (bucket) and 46219286892 (dataset history); the build sandbox cannot resolve S3 or Hugging Face.
+- **Observed:**
+  - 15 run folders, all from 2025-10-13 to 2025-11-17. There are no 2026 runs.
+  - Five runs on the maintainers' results page used the standard configuration (250 calls, uncapped cost), as did three unlisted "debug" folders (two copies of one Gemini 2.5 Pro run, and GPT-5 Codex). The page's sixth standard row, Kimi K2 Instruct, has a GitHub per-task file but no bucket folder. In the Claude Sonnet 4.5 run, 109 trajectories record an 85-call limit.
+  - The "paper" runs use three different limit sets.
+  - Two Claude paper folders hold the other model's trajectories.
+  - The results page's gpt-oss-120b row is a capped paper run.
+  - Rescoring with the official rule agrees with the maintainers' files on 98.2–98.9% of tasks, but credits 8–13 more tasks per standard run.
+- **Limit:** Results stop in October 2025. Kimi K2 Instruct's standard run has a per-task file but no trajectories. Logged costs are not comparable across vendors.
+- **Use:** Primary coding benchmark clock ([note](research/PHASE1-CODING-PRO.md)).
+- **Feeds:** CL-058, CL-060.
 
 ## Remaining source streams
 

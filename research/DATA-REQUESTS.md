@@ -9,7 +9,7 @@
 <a id="r1-swebench-pro"></a>
 ## R1 — SWE-Bench Pro per-task leaderboard results (primary coding set)
 
-**Status:** the author is sourcing this from another environment (decision of 2026-11-28).
+**Status:** **obtained 2026-11-29.** The maintainers' instructions name the bucket below, and it turned out to allow anonymous reads. A GitHub Actions workflow in this repository fetched every per-task test report and a summary of every trajectory. The data are pinned as [SRC-036](../SOURCES.md#src-036) and evaluated in the [primary coding tranche](PHASE1-CODING-PRO.md). The bucket holds only V1 runs from October and November 2025, in 15 folders. Five are leaderboard rows in the standard configuration; the sixth such row, Kimi K2 Instruct, has a GitHub per-task file only. The other ten folders are "paper" and "debug" runs. No 2026 or V2 per-task results exist there. The 2026 gap is raised in the [note's issues](PHASE1-CODING-PRO.md#ph1p-issues). The text below is the original request, kept for the record.
 
 **Why:** the primary coding benchmark clock (rubric §0.2) needs per-task results for leaderboard rows run in one configuration. Here, only four V1 files are reachable, and they contain no lag observation ([SRC-029](../SOURCES.md#src-029)).
 

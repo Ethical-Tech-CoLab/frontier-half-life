@@ -1,0 +1,13 @@
+variant,reference,reference_released,open_model,open_released,timing,scorer,common_tasks,delta,diff,lower_bound,status
+primary,claude-sonnet-4-20250514,2025-05-22,kimi-k2-instruct,2025-07-11,after reference,official,561,0.03,-0.1497,-0.1844,no match
+primary,claude-sonnet-4-20250514,2025-05-22,glm-4.5,2025-07-28,after reference,rescored,563,0.03,-0.0693,-0.1005,no match
+primary,claude-sonnet-4-5-20250929,2025-09-29,kimi-k2-instruct,2025-07-11,before reference,official,729,0.03,-0.1605,-0.1906,no match
+primary,claude-sonnet-4-5-20250929,2025-09-29,glm-4.5,2025-07-28,before reference,rescored,730,0.03,-0.0863,-0.1129,no match
+official_files_first,claude-sonnet-4-20250514,2025-05-22,kimi-k2-instruct,2025-07-11,after reference,official,561,0.03,-0.1497,-0.1844,no match
+official_files_first,claude-sonnet-4-20250514,2025-05-22,glm-4.5,2025-07-28,after reference,rescored,563,0.03,-0.0693,-0.1005,no match
+official_files_first,claude-sonnet-4-5-20250929,2025-09-29,kimi-k2-instruct,2025-07-11,before reference,official,729,0.03,-0.1605,-0.1906,no match
+official_files_first,claude-sonnet-4-5-20250929,2025-09-29,glm-4.5,2025-07-28,before reference,rescored,730,0.03,-0.0863,-0.1129,no match
+v2_tasks_only,claude-sonnet-4-20250514,2025-05-22,kimi-k2-instruct,2025-07-11,after reference,official,489,0.03,-0.1616,-0.1988,no match
+v2_tasks_only,claude-sonnet-4-20250514,2025-05-22,glm-4.5,2025-07-28,after reference,rescored,491,0.03,-0.0754,-0.1089,no match
+v2_tasks_only,claude-sonnet-4-5-20250929,2025-09-29,kimi-k2-instruct,2025-07-11,before reference,official,640,0.03,-0.1609,-0.1929,no match
+v2_tasks_only,claude-sonnet-4-5-20250929,2025-09-29,glm-4.5,2025-07-28,before reference,rescored,641,0.03,-0.0811,-0.1095,no match

@@ -1,0 +1,7 @@
+run,model,display,org,released_submitter_reported,open_weight,scorer,attempted,resolved,resolved_rate,official_rate,published_percent,call_limit,frontier_reference,input_tokens_per_attempt,logged_cost_per_resolved_usd,note
+claude-4sonnet-10132025,claude-sonnet-4-20250514,Claude Sonnet 4,Anthropic,2025-05-22,false,rescored,563,248,0.4405,0.427,42.7,250,true,2158824,20.16,563 of 731 tasks attempted; the published 42.70% is over 562 tasks
+kimi-k2-instruct-10132025,kimi-k2-instruct,Kimi K2 Instruct,Moonshot AI,2025-07-11,true,official,729,202,0.2771,0.2771,27.67,not recorded,false,,,"Maintainers’ per-task file only: no bucket trajectories, so the configuration is unverified and the run is not rescored"
+glm-4p5-10222025,glm-4.5,GLM-4.5,Z.ai,2025-07-28,true,rescored,730,267,0.3658,,35.52,250,false,1860274,,Served through Fireworks; no maintainers’ per-task file
+gpt-5-250-turns-10132025,gpt-5-2025-08-07,GPT-5 (high),OpenAI,2025-08-07,false,rescored,730,278,0.3808,0.3635,36.3,250,false,2846647,4.75,Reasoning effort high
+claude-45sonnet-10132025,claude-sonnet-4-5-20250929,Claude Sonnet 4.5,Anthropic,2025-09-29,false,rescored,730,330,0.4521,0.437,43.72,85 (109); 250 (621),true,2807179,25.16,"109 of 730 trajectories record an 85-call limit, not 250"
+claude-45haiku-10222025,claude-haiku-4-5-20251001,Claude Haiku 4.5,Anthropic,2025-10-15,false,rescored,729,298,0.4088,,39.45,250,false,2741218,9.09,No maintainers’ per-task file

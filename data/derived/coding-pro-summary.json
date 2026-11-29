@@ -1,0 +1,67 @@
+{
+  "rubric": "0.4.1",
+  "task_set": "SWE-Bench Pro public set V1 (731 tasks), standard configuration (250-call limit, uncapped cost), SWE-agent",
+  "source": "SRC-036",
+  "cutoff": "2026-11-30",
+  "follow_up_end": "2025-10-22",
+  "status": "Primary coding benchmark clock. Per-task data end in October 2025 (no 2026 runs in the bucket), so it cannot date 2026 catch-up.",
+  "references": [
+    "claude-sonnet-4-20250514",
+    "claude-sonnet-4-5-20250929"
+  ],
+  "confirmed": {
+    "events": 0,
+    "references": 2,
+    "median_days": null,
+    "median_months": null,
+    "ci_lower_months": null,
+    "ci_upper_months": "not reached",
+    "within_6_months": 0,
+    "t14_label": "insufficient references"
+  },
+  "nominal": {
+    "events": 0,
+    "references": 2,
+    "median_days": null,
+    "median_months": null,
+    "ci_lower_months": null,
+    "ci_upper_months": "not reached",
+    "within_6_months": 0,
+    "t14_label": "insufficient references"
+  },
+  "confirmed_at_study_cutoff": {
+    "events": 0,
+    "references": 2,
+    "median_days": null,
+    "median_months": null,
+    "ci_lower_months": null,
+    "ci_upper_months": "not reached",
+    "within_6_months": 0,
+    "t14_label": "insufficient references"
+  },
+  "sensitivities": {
+    "official_files_first": {
+      "events": 0,
+      "references": 2,
+      "median_days": null,
+      "median_months": null,
+      "ci_lower_months": null,
+      "ci_upper_months": "not reached",
+      "within_6_months": 0,
+      "t14_label": "insufficient references"
+    },
+    "v2_tasks_only": {
+      "events": 0,
+      "references": 2,
+      "median_days": null,
+      "median_months": null,
+      "ci_lower_months": null,
+      "ci_upper_months": "not reached",
+      "within_6_months": 0,
+      "t14_label": "insufficient references"
+    }
+  },
+  "excluded_published_rows": {
+    "gpt-oss-120b": "Published 16.20% equals the 50-call, $1-capped gptoss-paper run (118/728), not the standard configuration"
+  }
+}

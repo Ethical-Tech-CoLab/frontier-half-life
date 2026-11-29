@@ -243,7 +243,7 @@ function pairRows(rows, scoreKey) {
   }).join('\n          ');
 }
 
-const interval = (summary) => `median ${months(summary.median_months)} months (95% interval ${months(summary.ci_lower_months)}–${months(summary.ci_upper_months)})`;
+const interval = (summary) => (summary.median_months === null ? 'median not reached' : `median ${months(summary.median_months)} months (95% interval ${months(summary.ci_lower_months)}–${months(summary.ci_upper_months)})`);
 
 function pairTable({ id, title, caption, rows, scoreKey, summary, end, flags }) {
   return `<h3 class="table-title" id="${id}">${escape(title)}</h3>
@@ -269,6 +269,12 @@ export function equivalencyBody(reviewStrip) {
   const followed = bankingRows.filter((row) => row.censored_days !== '').map((row) => Number(row.censored_days)).sort((a, b) => a - b);
   const claim = (id) => siteLink(`evidence.html#${id.toLowerCase()}`, id);
   const availability = JSON.parse(derived('commercial-availability-summary.json'));
+  const proNames = new Map(parseCSV(derived('coding-pro-models.csv')).rows.map((row) => [row.model, row.display || row.model]));
+  const proName = (value) => proNames.get(value) ?? value;
+  const pro = parseCSV(derived('coding-pro-pairs.csv')).rows.map((row) => ({ ...row, reference: proName(row.reference), confirmed_model: proName(row.confirmed_model), nominal_model: proName(row.nominal_model) }));
+  const proSummary = JSON.parse(derived('coding-pro-summary.json'));
+  const proClosest = parseCSV(derived('coding-pro-gaps.csv')).rows.filter((row) => row.variant === 'primary' && row.timing === 'after reference')
+    .sort((a, b) => Number(b.diff) - Number(a.diff))[0];
   const atCutoff = (summary) => `Censored at the study cutoff instead: “${escape(summary.confirmed_at_study_cutoff.t14_label)}”.`;
   return `<main id="main" class="wrap" tabindex="-1" data-research-content>
     ${intro('Equivalency / F03', 'Catch-up runs on', 'three clocks.',
@@ -278,10 +284,14 @@ export function equivalencyBody(reviewStrip) {
     <section class="section" id="release-pairs" aria-labelledby="pairs-title">
       <div class="section-heading"><div><p class="eyebrow">F03 / Release-pair clocks</p><h2 id="pairs-title">Each frontier release, and the wait for an open match.</h2></div><p>A match means the open model's success rate is statistically no worse than the reference's within a margin that shrinks with task count (rubric T1–T2). Open models are dated by when their weights became downloadable, and count only when the evaluated system is the released checkpoint.</p></div>
       <div class="cards">
-        <article class="card"><span class="step">Benchmark clock</span><span class="status-label">Evaluated on published rows</span><h3>Three task sets, labelled separately.</h3><p>τ²-bench is the primary agent set and its banking domain the secondary set; SWE-bench Verified is contamination-flagged coding history. Sets are never pooled.</p></article>
+        <article class="card"><span class="step">Benchmark clock</span><span class="status-label">Evaluated on published rows</span><h3>Four task sets, labelled separately.</h3><p>SWE-Bench Pro is the primary coding set and SWE-bench Verified contamination-flagged coding history; τ²-bench is the primary agent set and its banking domain the secondary set. Sets are never pooled.</p></article>
         <article class="card"><span class="step">Workload clock</span><span class="status-label">Not evaluated</span><h3>Needs own runs.</h3><p>Phase 2 spend is approved; matched-quality runs on the adopted coding, extraction and agent workloads wait for model API access.</p></article>
         <article class="card"><span class="step">Commercial clock</span><span class="status-label">Not evaluated · availability met for ${availability.met_at_cutoff} of ${availability.models}</span><h3>Waits for the workload match.</h3><p>The clock is the later of a workload match and market availability (rubric T8). By ${escape(availability.last_snapshot)}, ${availability.met_at_cutoff} of the ${availability.models} open candidates had a commercial licence, at least two independent hosts with public per-token prices, ${availability.context_min / 1000}K context and a US host (registry proxy; dates are upper bounds). ${claim('CL-059')}</p></article>
       </div>
+      ${pairTable({ id: 'pro-pairs', title: 'SWE-Bench Pro, public set (primary coding set)', scoreKey: 'reference_resolved',
+    caption: "Resolved rate on the 731-task V1 public set in the maintainers' standard configuration (SWE-agent, 250 calls, uncapped cost), rescored per task with the official rule; paired over the tasks both runs attempted; margin 3 points.",
+    rows: pro, summary: proSummary.confirmed, end: proSummary.follow_up_end,
+    flags: `The closest open model, ${escape(proName(proClosest.open_model))}, trails ${escape(proName(proClosest.reference))} by ${Math.abs(100 * Number(proClosest.diff)).toFixed(1)} points on ${proClosest.common_tasks} common tasks. Per-task data end on ${escape(proSummary.follow_up_end)}: the maintainers' public bucket has no 2026 runs. ${atCutoff(proSummary)} ${claim('CL-060')}` })}
       ${pairTable({ id: 'agent-pairs', title: 'τ²-bench: airline, retail and telecom (primary agent set)', scoreKey: 'reference_pass1',
     caption: `Pooled pass^1 over ${agentSummary.adopted.tasks} tasks, gpt-5.2 user simulator, standard submissions; margin ${agentSummary.adopted.delta_points} points.`,
     rows: pick('adopted', 'released-checkpoints'), summary: agentSummary.adopted.confirmed, end: agentSummary.adopted.follow_up_end,
@@ -296,7 +306,7 @@ export function equivalencyBody(reviewStrip) {
     flags: `History only (T12): never the sole basis for dating a catch-up. ${claim('CL-055')}` })}
       <h3 class="table-title" id="coverage">What the benchmark clock cannot see yet</h3>
       <div class="cards">
-        <article class="card"><span class="step">SWE-Bench Pro · primary coding</span><span class="status-label">Data being sourced</span><p>Only four public per-task result files are reachable here, and their one open model predates every reference. The author is sourcing the leaderboard's per-task results from another environment.</p></article>
+        <article class="card"><span class="step">SWE-Bench Pro · 2026</span><span class="status-label">No per-task data</span><p>The maintainers' public bucket stops at October 2025. 2026 rows exist only as aggregates on Scale's website, mostly on the revised V2 set under a locked protocol, so 2026 frontier releases are not on the primary coding clock.</p></article>
         <article class="card"><span class="step">Terminal-Bench 2.0 · secondary agents</span><span class="status-label">Not evaluable</span><p>Rows run with the neutral Terminus 2 harness are served only from an unreachable hub; committed data has no open model under it.</p></article>
         <article class="card"><span class="step">ffx-0.4 · extraction</span><span class="status-label">Gold reviewed · frozen</span><p>A 90-instance set built from the attested filings, checked by the financial reviewer. No model has been run on it yet.</p></article>
       </div>
@@ -304,7 +314,7 @@ export function equivalencyBody(reviewStrip) {
         <div class="gate-note"><h3>What a match here does not mean</h3><p>It is not workload or commercial catch-up. Scores are published single submissions; release dates are submitter-reported; open-weight status comes from indexed model cards. Infrastructure errors count as failures in the τ²-bench rows.</p></div>
         <div class="gate-note"><h3>Rules applied (rubric 0.4.1)</h3><p>A T14 label needs at least five references; an interval limit that is not reached makes the label inconclusive; follow-up ends at the earlier of the study cutoff and the source's last evaluation, with the study-cutoff reading reported beside it. No primary set can decide the four-to-six-month hypothesis yet. ${docLink('research/WORKLOAD-RUBRICS.md#selections', 'Rubric ↗')}</p></div>
       </div>
-      <p class="caption">Static fallback: ${docLink('research/PHASE1-AGENT-HISTORY.md', 'Agent tranche ↗')} · ${docLink('research/PHASE1-CODING-HISTORY.md', 'Coding history ↗')} · <a href="../data/derived/agent-history-pairs.csv">Agent pairs (CSV)</a> · <a href="../data/derived/coding-history-pairs.csv">Coding pairs (CSV)</a> · ${siteLink('paper.html#p04', 'Return to P04 →')}</p>
+      <p class="caption">Static fallback: ${docLink('research/PHASE1-CODING-PRO.md', 'Primary coding tranche ↗')} · ${docLink('research/PHASE1-AGENT-HISTORY.md', 'Agent tranche ↗')} · ${docLink('research/PHASE1-CODING-HISTORY.md', 'Coding history ↗')} · <a href="../data/derived/agent-history-pairs.csv">Agent pairs (CSV)</a> · <a href="../data/derived/coding-history-pairs.csv">Coding pairs (CSV)</a> · <a href="../data/derived/coding-pro-pairs.csv">SWE-Bench Pro pairs (CSV)</a> · ${siteLink('paper.html#p04', 'Return to P04 →')}</p>
     </section>
   </main>`;
 }
