@@ -15,7 +15,7 @@ IDs are stable. **S** means less than an hour of active work; **M** means a few 
 | --- | --- | --- | --- | --- |
 | T-001 | Review revised v0.4 specification, including live-reader and evidence boundaries | FR-15, FR-16 | M / done | Author approved 2026-11-28; source access does not waive claim or release review |
 | T-002 | Review coordinated plan, backlog, milestones and paper-section dependencies | FR-16; W8 | M / done | Author separately approved 2026-11-28 after specification approval; not inferred from drafting request |
-| T-003 | Inspect full UKERC review and Masanet methods once public access works | FR-01, FR-02; W4 | M / blocked by independent-source access | Capture sections/limitations and supporting or contrary findings; revise R01/P01 without borrowing AI elasticities |
+| T-003 | Inspect full UKERC review and Masanet methods once public access works | FR-01, FR-02; W4 | M / UKERC done 2026-11-29 (review); Masanet blocked (403) | UKERC summary report read in full (its five technical reports were not): executive-summary findings located by page ([tranche 02 §6](research/LITERATURE-TRANCHE-02.md#lit02-ukerc), CL-076); P01/P05 revised without borrowing an AI elasticity. Masanet et al. (Science) returned 403 and no open copy was confirmed; CL-015 stays indexed |
 | T-004 | Inspect inference-energy and SWE-bench method/version/annotation records | FR-03, FR-04; W2 | M / blocked by independent-source access | Record task/hardware/harness/license boundaries; revise R02/P03/P04; no invented current frontier-energy inputs |
 | T-005 | Define proposed coding, extraction and bounded-agent rubrics for reviewer selection | FR-03, FR-05; W2 | M / done | Rubric [`0.4.0`](research/WORKLOAD-RUBRICS.md#selections) adopted by the author 2026-11-28 (OQ-02 resolved): SWE-Bench Pro primary coding set, Verified Bash Only as flagged history, project-built `ffx-0.4` extraction set, τ²-bench primary agent set, Terminal-Bench 2.0 secondary, size-dependent δ, confirmed-match rule, cost in the commercial clock. Task-set licences still to confirm against origin before use |
 | T-006 | Review reader prose and citation/figure links as a coordinated artifact | FR-15; W8 | M / review — now readable on Pages (`paper.html`) | P00–P12 are readable without interactions; F01–F09 and every empirical claim have support or explicit gaps; do not promote provisional summaries to findings |
@@ -88,6 +88,7 @@ Items marked **decide** need an author answer before the related work continues.
 | Provider edges and leads | Should a provider's own announcement of an Anthropic agreement (CoreWeave) count as a sourced edge when the filings are silent? Should secondary statements be kept as unverified leads? | [W5 note §5](research/W5-PROVIDER-PROFILES.md#w5-issues), F05 | decide |
 | Provider filings | CoreWeave 10-K and 10-Q, Nebius 20-F: EDGAR blocks the capture workflow | [DATA-REQUESTS R4](research/DATA-REQUESTS.md#r4-provider-filings) | data request |
 | Location evidence | Factor sensitivity without load shares; which site evidence to pursue next | [W6 note §5](research/W6-LOCATION-COVERAGE.md#w6-issues), F06 | review |
+| Literature tranche 02 | 23 statements from the author's brief checked against sources (19 verified, 2 overtaken, 2 blocked); external lag estimates as context; UKERC summary report | [Tranche 02](research/LITERATURE-TRANCHE-02.md), CL-073 to CL-076 | review |
 | Demand identification | Estimand and candidate strategies | [W4 note](research/W4-DEMAND-IDENTIFICATION.md#w4-review) (T-018) | review |
 | Model and lab | Data dictionary, task-energy engine and the indexed rebound lab | [DATA-DICTIONARY.md](DATA-DICTIONARY.md), `rebound.html` (T-023, T-025) | review (methods reviewer) |
 | Views | F02, F03, F05 and F08 against their sources | `equivalency.html`, `providers.html`, `uncertainty.html` (T-028, T-032) | review |
@@ -111,6 +112,7 @@ Items marked **decide** need an author answer before the related work continues.
 
 | ID | Work | Completed | PR |
 | --- | --- | --- | --- |
+| T-003 (UKERC), lit. tranche 02 | Author's brief checked against primary sources; published lag estimates, benchmark-design and cost evidence; UKERC summary report (SRC-004, SRC-048 to SRC-052; CL-073 to CL-076) | 2026-11-29 | #40 |
 | T-017 (first pass) | W6 location coverage: eleven-arrangement location register, eGRID2023 factor sensitivity, LBNL boundaries; F06 live (CL-070 to CL-072) | 2026-11-29 | #39 |
 | T-016 (first pass) | W5 provider profiles: seven candidates × ten fields with status, date and source (SRC-041 to SRC-045; CL-067 to CL-069); F05 profiles | 2026-11-29 | #38 |
 | OpenHands Index | SWE-bench Verified per-instance results in the OpenHands agent (SRC-040): flagged history with five references (CL-065), cost per resolved instance (CL-066) | 2026-11-29 | #36 |
