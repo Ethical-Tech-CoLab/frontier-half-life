@@ -558,6 +558,81 @@ These records support the [rubric selections](research/WORKLOAD-RUBRICS.md#selec
 - **Use:** Contamination-flagged coding history in a second harness, and cost per resolved instance ([note](research/PHASE1-CODING-OPENHANDS.md)).
 - **Feeds:** CL-058, CL-065, CL-066.
 
+<a id="src-041"></a>
+## SRC-041 — CoreWeave official pages (captured)
+
+- **Pages:**
+  - [Anthropic agreement release](https://www.coreweave.com/news/coreweave-announces-multi-year-agreement-with-anthropic), dated 2026-04-10;
+  - [AI data centers page](https://www.coreweave.com/ai-data-centers), undated and captured 2026-11-29;
+  - the newsroom listing.
+- **Access:** `capture-web`, 2026-11-29. Hashes are in [captures.csv](data/raw/provider-disclosures/captures.csv). EDGAR and the investor site returned 403.
+- **Observed:**
+  - A multi-year agreement with Anthropic to run workloads "at production scale". Compute comes online "starting later this year", phased, and no amount is stated.
+  - 52 data centers, 1.7+ GW of active power and 4.6+ GW of contracted power.
+  - A 240 MW deployment planned in Navi Mumbai.
+- **Limit:** Company announcements, not audited filings. The page's capacity figures carry no as-of date.
+- **Feeds:** CL-067, CL-068; [W5 note](research/W5-PROVIDER-PROFILES.md).
+
+<a id="src-042"></a>
+## SRC-042 — Nebius Q3 2026 results, shareholder letter and Citi facility (captured)
+
+- **Documents:**
+  - Q3 2026 results release, PDF, dated 2026-11-12;
+  - Q3 2026 letter to shareholders, PDF;
+  - Citi facility release, dated 2026-10-22.
+
+  All are linked from [nebius.com/newsroom](https://nebius.com/newsroom).
+- **Access:** `capture-web`, 2026-11-29. Hashes are in [captures.csv](data/raw/provider-disclosures/captures.csv).
+- **Observed:**
+  - Q3 2026 revenue of $980.8M, up 571% and unaudited.
+  - Q3 purchases of property, equipment and intangibles of $7,300.4M.
+  - 2026 revenue expected at the low end of $3.0–3.4B; 2027 capex of $40–45B anticipated.
+  - More than 4 GW contracted, with 5 GW expected by year-end.
+  - Annual contract value per MW above $25M in Q3.
+  - New owned sites in Missouri, Finland and Alabama, with 100 MW planned in Alberta.
+  - Microsoft tranches in New Jersey rescheduled to 2Q27.
+  - A $3.5B, 364-day senior secured facility from Citi.
+  - Anthropic is not named.
+- **Limit:** Unaudited, consolidated results, including Avride and TripleTen. The 20-F has not been retrieved.
+- **Feeds:** CL-067, CL-068.
+
+<a id="src-043"></a>
+## SRC-043 — Lambda releases (captured)
+
+- **Pages:** lambda.com blog releases dated 2026-09-27 (Mayes County, Oklahoma), 2026-10-01 ($1B financing) and 2026-11-04 (Lowndes County, Alabama).
+- **Access:** `capture-web`, 2026-11-29.
+- **Observed:**
+  - A $1.008B investment-grade delayed-draw term loan, backed by contracted cash flows from two hyperscale customers. It is Lambda's second institutional facility, after a loan closed 2026-08-27.
+  - A Lowndes County campus of about $33.1B, with construction from Q1 2027 for up to five years and power from Alabama Power pending approval.
+  - A Mayes County site.
+  - Closed-loop cooling and ratepayer commitments at both sites.
+  - Neither capacity nor utilization is given, and Anthropic is not named.
+- **Limit:** Company announcements. The "two hyperscale customers" are not named.
+- **Feeds:** CL-068; W6/P10 community evidence.
+
+<a id="src-044"></a>
+## SRC-044 — Crusoe releases (captured)
+
+- **Pages:** crusoe.ai newsroom releases dated 2026-09-17 (Series F), 2026-09-28 (Armstrong County, Texas) and 2026-11-06 (Wyoming).
+- **Access:** `capture-web`, 2026-11-29.
+- **Observed:**
+  - A $3.9B Series F initial closing at a $30.9B post-money valuation.
+  - Over $140B of total contracted value.
+  - 6 GW+ of gross contracted capacity, and 1 GW+ of gross capacity delivered and operational.
+  - Developer of Google's Armstrong County campus, connected to adjacent wind farms.
+  - A Wyoming site acquired by Google.
+- **Limit:** Company announcements. "Gross" and "total contracted value" are not defined.
+- **Feeds:** CL-068.
+
+<a id="src-045"></a>
+## SRC-045 — Together AI, Fireworks AI and Baseten sites (captured; no disclosures found)
+
+- **Pages:** each company's blog listing and about page; Baseten's about page redirects to careers.
+- **Access:** `capture-web`, 2026-11-29.
+- **Observed:** No capacity, financial, utilization or Anthropic-relationship disclosure in the captured pages. Wikipedia has no articles on these companies.
+- **Use:** Records the search behind the `not-disclosed` fields. Hosting comes from SRC-035.
+- **Feeds:** CL-069.
+
 ## Remaining source streams
 
 Provider/counterparty filings and contracts; official model/system cards, release notes and price histories; task-evaluation results; inference-runtime/hardware measurements; regional grid/utility planning, interconnection, emissions, water, permitting, and community submissions remain acquisition tasks, **not completed research**. The first pass above is an evidence-discovery seed.
