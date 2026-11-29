@@ -1,6 +1,6 @@
-# Literature tranche 02 — captured primary sources (SRC-006, SRC-048 to SRC-052)
+# Literature tranche 02 — captured primary sources (SRC-004, SRC-006, SRC-048 to SRC-052)
 
-- **Why:** to check the author's brief [`research-model-gap.md`](../../../research/research-model-gap.md) against its primary sources, and to read the full UKERC rebound report.
+- **Why:** to check the author's brief [`research-model-gap.md`](../../../research/research-model-gap.md) against its primary sources, and to read the UKERC rebound summary report.
 - **Retrieved:** 2026-11-29 by the `capture-web` workflow. Runs:
   - [46227714351](https://github.com/Ethical-Tech-CoLab/frontier-half-life/actions/runs/46227714351);
   - [46229178042](https://github.com/Ethical-Tech-CoLab/frontier-half-life/actions/runs/46229178042);

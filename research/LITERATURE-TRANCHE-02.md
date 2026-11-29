@@ -5,7 +5,7 @@
 | Initial author | yorkerhodes3 |
 | Drafting support | AI assistance; human review required |
 | Status | draft for review, 2026-11-29 |
-| Inputs | The author's brief [`research-model-gap.md`](research-model-gap.md), dated 2026-11-28 (SRC-048); its primary sources, captured 2026-11-29 ([captures](../data/raw/literature-02/captures.csv)); the full UKERC report (SRC-006) |
+| Inputs | The author's brief [`research-model-gap.md`](research-model-gap.md), dated 2026-11-28 (SRC-048); its primary sources, captured 2026-11-29 ([captures](../data/raw/literature-02/captures.csv)); the UKERC summary report (SRC-006) |
 | Records | [Brief checks](../data/extracted/lit02-brief-checks.csv) (23 items); SRC-004 (updated), SRC-048 to SRC-052; CL-073 to CL-076 |
 | Feeds | P01, P04, P05, P11; W3, W4 |
 
