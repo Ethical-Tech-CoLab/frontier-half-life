@@ -115,7 +115,7 @@ This note is a bounded independent research tranche. It does not complete W2–W
 <a id="r07"></a>
 ## R07 — Supplied literature tranche 01 (pointer)
 
-The seven supplied `05-lit` texts are analyzed in [LITERATURE-TRANCHE-01.md](LITERATURE-TRANCHE-01.md), which is a draft and has not been reviewed. Proposed coding, extraction and bounded-agent rubrics are in [WORKLOAD-RUBRICS.md](WORKLOAD-RUBRICS.md) (T-005, `0.4-draft`, not adopted). The texts are four arXiv preprints, two Stanford AI Index captures and one Anthropic research post, all hash-matched to the manifest and none authenticated at origin.
+The seven supplied `05-lit` texts are analyzed in [LITERATURE-TRANCHE-01.md](LITERATURE-TRANCHE-01.md), which the author reviewed on 2026-11-29. Proposed coding, extraction and bounded-agent rubrics are in [WORKLOAD-RUBRICS.md](WORKLOAD-RUBRICS.md) (T-005, `0.4-draft`, not adopted). The texts are four arXiv preprints, two Stanford AI Index captures and one Anthropic research post, all hash-matched to the manifest and none authenticated at origin.
 
 Main consequences, each with locators in the tranche note:
 

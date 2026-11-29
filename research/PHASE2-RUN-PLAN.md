@@ -4,7 +4,7 @@
 | --- | --- |
 | Initial author / coordinator | yorkerhodes3 |
 | Prepared | 2026-11-28 under rubric [`0.4.1`](WORKLOAD-RUBRICS.md#change-log) |
-| Status | **Spend approved** on 2026-11-28 within the per-model ceilings ([decisions](../SOURCES.md#author-decisions-2026-11-28b)). **Nothing has run and nothing has been spent.** Runs need model API access and an execution host (§4) |
+| Status | **Paused 2026-11-29** by author direction: third-party published results are researched first ([decisions](../SOURCES.md#author-decisions-2026-11-29), [survey](THIRD-PARTY-RESULTS.md)). The spend approval of 2026-11-28 ([decisions](../SOURCES.md#author-decisions-2026-11-28b)) stands but is not drawn on. **Nothing has run and nothing has been spent.** This plan returns only as a scoped proposal for gaps no published source fills |
 | Ready now | Stage A extraction runner and scorer: `node tools/run-ffx.mjs --dry-run`, tested offline (`tests/ffx-runner.test.mjs`) |
 | Registry | [`phase2/models.json`](phase2/models.json): models, API IDs, hosts, dated prices and status. Every entry is "to confirm", so the runner refuses to call any model |
 

@@ -3,6 +3,12 @@
 **Initial author:** yorkerhodes3. **Research cutoff / access check:** 2026-11-27.
 **Status:** Discovery and access triage, not a completed literature review or authenticated financial dataset.
 
+<a id="author-decisions-2026-11-29"></a>
+**Author decisions, 2026-11-29 (yorkerhodes3):**
+1. **Literature tranche 01 reviewed.** The author reported reviewing [LITERATURE-TRANCHE-01.md](research/LITERATURE-TRANCHE-01.md). CL-040–CL-051 are recorded `verified` with reviewer and date, as the financial review was. Here `verified` means the claim accurately reports what the supplied text says; it does not mean the finding is independently established. Confidence, classification and the other caveats are unchanged, and relayed figures remain relays. The coordinator inferred this scope from the review report; the author may narrow it.
+2. **Third-party results first; own runs paused.** The author directed that other projects' published results be researched and reused rather than running models ourselves, with own runs treated as a research task only where complex results are needed. Own runs are paused. The Phase 2 spend approval of 2026-11-28 stands but is not drawn on. A survey and proposed order of work are in [research/THIRD-PARTY-RESULTS.md](research/THIRD-PARTY-RESULTS.md) (T-043). Own runs return only as a scoped proposal for a gap no published source fills.
+3. **SWE-Bench Pro per-task data.** The author asked the coordinator to follow the maintainers' repository instructions. The public bucket allowed anonymous reads, so the data were fetched through GitHub Actions without an AWS account ([SRC-036](#src-036)). This supersedes item 3 of the [second 2026-11-28 set](#author-decisions-2026-11-28b).
+
 <a id="author-decisions-2026-11-28b"></a>
 **Author decisions, 2026-11-28, second set (yorkerhodes3):**
 1. **Financial review complete.** The reviewer reported the financial review complete. It covers the W1 §8 dispositions for CL-001–CL-005, CL-011, CL-012 and CL-020–CL-027, and the `ffx-0.4` extraction gold. These claims are recorded `verified` with reviewer and date. CL-005 is verified as the Amendment 1 figure only and stays superseded by CL-020. No item-level corrections were reported, so `ffx-0.4` is frozen unchanged. Confidence stays `medium`, because the captures are attested but not network-verified.
@@ -26,7 +32,7 @@
 
 **2026-11-28 intake update:** All requested text captures for the selected filing sequence are received: original S-1, three amendments, final prospectus, November 25 8-K and the requested exhibits/indices. All 80 present manifest-listed files match their recorded hashes and sizes. See [the intake review](research/FILING-INTAKE-REVIEW.md). Original PDFs are not required; the author directed use of the extracted text. Claim-level reconciliation and review remain pending.
 
-**2026-11-28 literature update:** The seven supplied `05-lit` texts are registered as SRC-020–SRC-026 under [supplied literature tranche 01](#supplied-literature-tranche-01). Their analysis is a draft and has not been reviewed.
+**2026-11-28 literature update:** The seven supplied `05-lit` texts are registered as SRC-020–SRC-026 under [supplied literature tranche 01](#supplied-literature-tranche-01). The author reviewed their analysis on 2026-11-29 ([decisions](#author-decisions-2026-11-29)).
 
 ## Access and evidence policy
 
@@ -233,7 +239,7 @@ The ledger also contains explicitly `derived` algebra/synthetic fixtures with lo
 <a id="supplied-literature-tranche-01"></a>
 ## Supplied literature tranche 01 (2026-11-28)
 
-Seven supplied `05-lit` text captures were analyzed in [research/LITERATURE-TRANCHE-01.md](research/LITERATURE-TRANCHE-01.md). That analysis is a draft and has not been reviewed. On 2026-11-28 each file's SHA-256 and size matched [research/MANIFEST.csv](research/MANIFEST.csv). Origins were not network-authenticated, so receipt and hash matching establish intake integrity only. Line locators refer to the hashed local files. Three files remain marked "held back - license check": cite them with short quotations and locators only, and do not republish them. SRC-018–SRC-019 are reserved for concurrent filing-reconstruction records.
+Seven supplied `05-lit` text captures were analyzed in [research/LITERATURE-TRANCHE-01.md](research/LITERATURE-TRANCHE-01.md). The author reviewed that analysis on 2026-11-29; CL-040–CL-051 are `verified` in the sense of accurately reported ([decisions](#author-decisions-2026-11-29)). On 2026-11-28 each file's SHA-256 and size matched [research/MANIFEST.csv](research/MANIFEST.csv). Origins were not network-authenticated, so receipt and hash matching establish intake integrity only. Line locators refer to the hashed local files. Three files remain marked "held back - license check": cite them with short quotations and locators only, and do not republish them. SRC-018–SRC-019 are reserved for concurrent filing-reconstruction records.
 
 <a id="src-020"></a>
 ## SRC-020 — Open-weight commoditization thesis (argumentative preprint)

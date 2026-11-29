@@ -57,7 +57,10 @@ test('every cited claim links to an evidence card, and every card links back to 
   // Verified claims always show their reviewer and date; nothing else is verified.
   const verified = [...evidence.matchAll(/<article class="claim-card" id="(cl-\d{3})" data-state="verified"[\s\S]*?<\/article>/g)];
   assert.equal(verified.length, ledger.filter((row) => row.verification_state === 'verified').length);
-  for (const [card, id] of verified) assert.match(card, /yorkerhodes3 · 2026-11-28/, id);
+  for (const [card, id] of verified) {
+    const row = ledger.find((claim) => claim.claim_id.toLowerCase() === id);
+    assert.ok(card.includes(`${row.reviewer} · ${row.review_date}`), id);
+  }
 });
 
 test('figure panels follow the registry: live routes resolve, planned routes are never links', async () => {
