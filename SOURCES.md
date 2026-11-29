@@ -104,7 +104,8 @@ The ledger also contains explicitly `derived` algebra/synthetic fixtures with lo
 - **Supports as a lead:** Aggregate benchmark catch-up is worth investigating.
 - **Does not establish:** Workload-specific or commercial parity, a universal six-month law, or an Anthropic margin effect.
 - **Next:** Capture methodology, release coverage, index versions, censoring and benchmark caveats; build independent release-pair records.
-- **Feeds:** CL-006; paper P04; W3.
+- **Captured 2026-11-29** ([captures](data/raw/literature-02/captures.csv)). The page is dated 2026-05-29. The average lag is about four months, and "would grow to six months" if the open model's point estimate had to be strictly higher. The average ECI gap is 8 points (90% interval 7 to 11). Two factors may make it understate the gap: open models do worse on private benchmarks, and closed labs do not release every model ([tranche 02 §3](research/LITERATURE-TRANCHE-02.md#lit02-lag)).
+- **Feeds:** CL-006, CL-073; paper P04; W3.
 
 <a id="src-005"></a>
 ## SRC-005 — Task-dependent deployment energy research
@@ -128,7 +129,7 @@ The ledger also contains explicitly `derived` algebra/synthetic fixtures with lo
 - **Limit:** It is not an estimate of AI workload demand elasticity.
 - **Next:** Read the report's definitions, empirical evidence, and limits; add peer-reviewed AI/service-demand evidence and competing findings.
 - **Additional discovery:** The indexed [UKERC project description](https://ukerc.ac.uk/project/the-rebound-effect-report/) uses cheaper driving as an example of direct rebound. Its [microeconomic working-paper record](https://ukerc.ac.uk/publications/the-rebound-effect-microeconomic-defintions-extensions-and-limitations/) explicitly limits its scope to direct rebound for one service. This helps separate the proposed task-demand identity from an economy-wide claim; full reports still need inspection.
-- **Read in full, 2026-11-29:** Steve Sorrell, UKERC Technology and Policy Assessment, October 2007 (123 pages), captured by the `capture-web` workflow. Executive-summary findings are located by page in [literature tranche 02 §6](research/LITERATURE-TRANCHE-02.md#lit02-ukerc):
+- **Summary report read in full, 2026-11-29:** Steve Sorrell, UKERC Technology and Policy Assessment, October 2007 (123 pages), captured by the `capture-web` workflow. The five technical reports behind it were not read. Executive-summary findings are located by page in [literature tranche 02 §6](research/LITERATURE-TRANCHE-02.md#lit02-ukerc):
   - economy-wide rebound "at least 10% and often higher";
   - direct rebound for household heating, cooling and transport "likely to be less than 30%";
   - economy-wide rebound "may frequently exceed 50%", with little confidence in the estimates;
@@ -681,20 +682,20 @@ These records support the [rubric selections](research/WORKLOAD-RUBRICS.md#selec
 ## SRC-048 — Author-supplied brief: *Have Open Models Matched the Frontier?* (2026-11-28)
 
 - **File:** [research/research-model-gap.md](research/research-model-gap.md), added by the author in PR #37. It is prepared research from October and November 2026, with earlier context.
-- **Use:** a map of recent evidence on the open-closed gap. Each statement was checked against its primary source ([tranche 02](research/LITERATURE-TRANCHE-02.md#lit02-checks)): 17 of 21 verified, 2 discrepancies, 2 not captured.
+- **Use:** a map of recent evidence on the open-closed gap. 23 selected statements were checked against their primary sources ([tranche 02](research/LITERATURE-TRANCHE-02.md#lit02-checks)): 19 verified, 2 discrepancies (both probably overtaken by later page updates), 2 not captured.
 - **Limit:** a secondary synthesis. Its figures are used only through the primary sources they cite.
-- **Feeds:** CL-073, CL-074, CL-075.
+- **Feeds:** CL-073, CL-075.
 
 <a id="src-049"></a>
 ## SRC-049 — Published open-closed lag estimates (captured)
 
 - **Pages:**
-  - Epoch AI, "Open models lag state-of-the-art closed models by 4 months" (2026-05-29);
   - UK AI Security Institute, "How far behind the frontier are leading open weight models on cyber?" (2026-07-17);
   - Mozilla, *State of Open Source AI* v1.1 (PDF, 2026-09).
+
+  Epoch AI's estimate is SRC-004, now captured.
 - **Access:** `capture-web`, 2026-11-29 ([captures](data/raw/literature-02/captures.csv)).
 - **Observed:**
-  - Epoch: an average lag of about four months since January 2026, and an ECI gap of 8 points (90% interval 7 to 11). Epoch notes the estimate may understate the gap.
   - AISI: GLM-5.2 and DeepSeek V4-Pro perform like closed models released 4 to 7 months earlier, down from 6 to 10 months in most of 2025.
   - Mozilla: about 4.4 months on METR time-horizon data.
 - **Limit:** frontier-to-frontier comparisons on indices or task suites. They are not the project's paired, margin-tested clocks.
@@ -705,8 +706,8 @@ These records support the [rubric selections](research/WORKLOAD-RUBRICS.md#selec
 
 - **Pages:** the v5 announcement (2026-10-27) and the models leaderboard, captured 2026-11-29.
 - **Observed:**
-  - 60% of the index now rests on private or held-out test sets.
-  - The open-weights gap widened from 3 points to 12, and to 26 for released weights.
+  - 60% of the index now rests on private or held-out test sets, and benchmarks were added, upgraded and removed.
+  - With v5 the open-weights gap widened from 3 points to 12. The best released-weight models scored 32, 26 points behind the leader.
   - On Terminal-Bench-Science, the best released-weight model scored 13% against GPT-6 Astra's 63%.
   - On the leaderboard at capture: Claude Fable 5.2 (max) 64.8, Kimi K3.1 Pro 46.6.
 - **Limit:** a commercial index with its own weighting. v4 and v5 scores are on different scales.
@@ -735,7 +736,7 @@ These records support the [rubric selections](research/WORKLOAD-RUBRICS.md#selec
 
 - **Observed:** "As of March 2026, the top closed model leads the top open model by 3.3%, up from 0.5% in August 2024" on the Arena leaderboard.
 - **Limit:** a preference leaderboard, not a task-success measure.
-- **Feeds:** CL-074.
+- **Feeds:** CL-073.
 
 ## Remaining source streams
 
