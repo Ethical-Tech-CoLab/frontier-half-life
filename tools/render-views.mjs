@@ -147,6 +147,7 @@ const SECTOR_LABEL = {
   method_bottom_up: 'Energy method',
   method_grid_intensity: 'Grid intensity method',
 };
+const LINK_LABEL = { direct: 'From Anthropic and its partners', partial: 'Scope of Anthropic’s commitments', prospectus: 'Risks Anthropic names in its prospectus', 'not-linked': 'Provider cohort: sites not linked to Anthropic' };
 const LBNL_PDF = 'https://eta-publications.lbl.gov/sites/default/files/2024-12/us_data_center_energy_usage_report_lbnl-2001637.pdf';
 
 const WORDS = ['none', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
@@ -155,7 +156,8 @@ const word = (n, capital = false) => { const w = WORDS[n] ?? String(n); return c
 function locationSource(row) {
   if (row.source.startsWith('research/')) {
     const [file, line] = row.source.split('#L');
-    return `Final prospectus <a class="line-ref" href="${escape(sourceLine(file, line))}">L${line}</a>`;
+    const first = line.split('-L')[0];
+    return `Final prospectus <a class="line-ref" href="${escape(sourceLine(file, first))}">L${escape(line.replace('-L', '–'))}</a>`;
   }
   if (!row.source) return '<span class="cell-state">No source</span>';
   return `<a href="${escape(row.source)}" rel="noopener">source ↗</a> · ${row.as_of}`;
@@ -167,11 +169,12 @@ export function impactsBody(reviewStrip) {
   const factors = parseCSV(file('data/derived/w6-state-factors.csv')).rows;
   const coverage = JSON.parse(file('data/derived/w6-location-coverage.json'));
   const sector = parseCSV(file('data/extracted/w6-sector-boundaries.csv')).rows;
+  const community = parseCSV(file('data/extracted/w6-community-evidence.csv')).rows;
   const maxKg = Math.max(...factors.map((row) => Number(row.co2_kg_per_mwh)));
   const levels = coverage.by_level;
   return `<main id="main" class="wrap" tabindex="-1" data-research-content>
     ${intro('Impacts / F06', 'Location decides', 'the footprint.',
-    'Where Anthropic’s capacity sits, as far as the evidence says, what a megawatt-hour would emit in those places, and the sector boundaries that frame them. Nothing here allocates energy or emissions to Anthropic.',
+    'Where Anthropic’s capacity sits, as far as the evidence says, what a megawatt-hour would emit in those places, who has committed what to the communities around it, and the sector boundaries that frame them. Nothing here allocates energy or emissions to Anthropic.',
     `Arrangements ${coverage.arrangements} · eGRID2023 rev2 · LBNL 2024 report · No load shares known`)}
     ${reviewStrip}
     <section class="section" id="location-coverage" aria-labelledby="coverage-title">
@@ -196,6 +199,19 @@ export function impactsBody(reviewStrip) {
         ${coverage.new_york_subregions.map((row) => `<tr><th scope="row">${escape(row.subregion)} · ${escape(row.name)}</th><td class="num">${row.co2_kg_per_mwh.toFixed(1)}</td><td class="num">${row.nonbaseload_co2_kg_per_mwh.toFixed(1)}</td></tr>`).join('\n        ')}
         </tbody></table></div>
       <p class="caption">${escape(coverage.egrid_edition)}. Bar length is scaled to the largest value in the table. State rates divide in-state generation emissions by in-state generation, so imports and exports are not reflected. A state-level location cannot pick a factor: within New York the annual average runs from ${Math.min(...coverage.new_york_subregions.map((r) => r.co2_kg_per_mwh)).toFixed(1)} to ${Math.max(...coverage.new_york_subregions.map((r) => r.co2_kg_per_mwh)).toFixed(1)} kg. Non-baseload rates are EPA’s proxy, not a marginal or long-run response to new load (SRC-012, SRC-013). Static fallback: <a href="../data/derived/w6-state-factors.csv">State factors (CSV)</a> · <a href="../data/raw/egrid-2023/SOURCE.md">eGRID extract</a> · Claim ${siteLink('evidence.html#cl-071', 'CL-071')}</p>
+    </section>
+    <section class="section" id="community-evidence" aria-labelledby="community-title">
+      <div class="section-heading"><div><p class="eyebrow">F09 / Community evidence</p><h2 id="community-title">Who gains, who bears it, who can object.</h2></div><p>Documented commitments, benefits, contests and rules near the capacity, each with its standing: a voluntary pledge, a projection, or a rule as reported in a filing or a company statement. Nothing is scored, and no community was consulted for this draft.</p></div>
+      ${['direct', 'partial', 'prospectus', 'not-linked'].map((link) => {
+    const rows = community.filter((row) => row.link_to_anthropic === link);
+    return rows.length ? `<h3 class="table-title" id="community-${link}">${escape(LINK_LABEL[link])}</h3>
+      <div class="table-wrap" role="region" tabindex="0" aria-labelledby="community-${link}"><table class="profile-table">
+        <thead><tr><th scope="col">Who · where</th><th scope="col">Kind</th><th scope="col">What is stated</th><th scope="col">Standing</th><th scope="col">Source</th></tr></thead>
+        <tbody>
+        ${rows.map((row) => `<tr data-link="${row.link_to_anthropic}"><th scope="row">${escape(row.party)}<span class="caption">${escape(row.place)}</span></th><td><span class="status-label">${escape(row.kind)}</span></td><td>${escape(row.statement)}</td><td>${escape(row.standing)}</td><td>${locationSource(row)}</td></tr>`).join('\n        ')}
+        </tbody></table></div>` : '';
+  }).join('\n      ')}
+      <p class="caption">The two states where Anthropic’s Fluidstack sites are announced, New York and Texas, are the two the prospectus cites for new data-center rules; that is a coincidence of record, not evidence of a link. Anthropic’s ratepayer commitments apply where it develops data centers with partners; the share of its capacity there is not disclosed, and most of its named arrangements are cloud purchases (F06), which the commitments do not address. Static fallback: <a href="../data/extracted/w6-community-evidence.csv">Community evidence (CSV)</a> · ${docLink('research/W6-LOCATION-COVERAGE.md#w6-community', 'W6 note §5 ↗')} · Claims ${siteLink('evidence.html#cl-077', 'CL-077')} · ${siteLink('evidence.html#cl-078', 'CL-078')} · ${siteLink('paper.html#p10', 'Return to P10 →')}</p>
     </section>
     <section class="section" id="sector-boundaries" aria-labelledby="sector-title">
       <div class="section-heading"><div><p class="eyebrow">Context / LBNL 2024</p><h2 id="sector-title">The sector, not the company.</h2></div><p>US data-center totals from the Lawrence Berkeley National Laboratory report to Congress, with page locators. They frame scale and method; they are never divided down to a company.</p></div>

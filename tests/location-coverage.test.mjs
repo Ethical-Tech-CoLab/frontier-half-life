@@ -4,7 +4,7 @@ import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { build as buildEgrid } from '../tools/extract-egrid-summary.mjs';
-import { build, validate } from '../tools/build-location-coverage.mjs';
+import { build, validate, validateCommunity } from '../tools/build-location-coverage.mjs';
 import { parseCSV } from '../tools/csv.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -60,3 +60,41 @@ test('F06 shows every arrangement and factor row and never presents a factor as 
   assert.doesNotMatch(html, /Anthropic(?:’s|'s)? (?:emissions|footprint) (?:is|are|was|were) \d/);
   assert.match(html, /<a href="impacts\.html" data-site-link aria-current="page">Impacts<\/a>/);
 });
+
+test('F09 lists every community statement with its standing, groups Anthropic apart from the provider cohort, and scores nothing', async () => {
+  const html = await read('docs/impacts.html');
+  const rows = parseCSV(await read('data/extracted/w6-community-evidence.csv')).rows;
+  const section = html.slice(html.indexOf('id="community-evidence"'), html.indexOf('id="sector-boundaries"'));
+  const links = ['direct', 'partial', 'prospectus', 'not-linked'];
+  const html2text = (value) => value.replace(/'/g, '&#39;').replace(/"/g, '&quot;');
+  for (const [index, link] of links.entries()) {
+    const start = section.indexOf(`id="community-${link}"`);
+    const next = links.slice(index + 1).map((other) => section.indexOf(`id="community-${other}"`)).find((at) => at > -1) ?? section.indexOf('<p class="caption">', start);
+    const table = section.slice(start, next);
+    const own = rows.filter((row) => row.link_to_anthropic === link);
+    assert.equal((table.match(/<tr data-link="/g) || []).length, own.length, `${link} table holds its own rows`);
+    for (const row of own) {
+      assert.ok(table.includes(html2text(row.statement)), `${row.id} statement in the ${link} table`);
+      assert.ok(table.includes(html2text(row.standing)), `${row.id} standing in the ${link} table`);
+    }
+  }
+  assert.doesNotMatch(section, /score\s*[:=]|\d+\s*\/\s*10|rating:/i);
+  assert.match(section, /coincidence of record, not evidence of a link/);
+});
+
+test('the community validator rejects unquoted, unlocated or uncaptured statements', async () => {
+  const rows = parseCSV(await read('data/extracted/w6-community-evidence.csv')).rows;
+  const filingFile = rows.find((row) => row.source.startsWith('research/')).source.split('#L')[0];
+  const context = {
+    captures: [...parseCSV(await read('data/raw/location-evidence/captures.csv')).rows, ...parseCSV(await read('data/raw/provider-disclosures/captures.csv')).rows],
+    filing: { file: filingFile, lines: (await read(filingFile)).split('\n') },
+  };
+  assert.deepEqual(validateCommunity(rows, context), []);
+  const edit = (id, change) => rows.map((row) => (row.id === id ? { ...row, ...change } : row));
+  assert.match(validateCommunity(edit('E01', { link_to_anthropic: 'maybe' }), context).join(), /unknown link/);
+  assert.match(validateCommunity(edit('E01', { kind: 'score (local)' }), context).join(), /unknown kind/);
+  assert.match(validateCommunity(edit('E02', { standing: '' }), context).join(), /standing and date are required/);
+  assert.match(validateCommunity(edit('E07', { source: `${filingFile}#L1-L2` }), context).join(), /filing locator does not hold the quote/);
+  assert.match(validateCommunity(edit('E10', { source: 'https://example.com/not-captured' }), context).join(), /not a successful capture/);
+});
+

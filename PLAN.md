@@ -71,7 +71,7 @@ The section IDs below are permanent even if titles change. The initial [paper dr
 | P11 — Discussion and limitations | All | `paper.html#p11` | What follows from evidence, what remains unknown, next tests |
 | P12 — References and reproducibility | All | `paper.html#p12` | Source locators, dictionary, model card, manifest and review history |
 
-**Status, 2026-11-28:** F04 and F07 now exist in `docs/rebound.html` as illustrative indexed, uncalibrated views awaiting review (T-023/T-025); T-014's financial review was recorded on 2026-11-28, but company calibration still lacks a task-volume denominator. Apart from the F01 chronology shell, the other planned routes remain unbuilt.
+**Status, 2026-11-29:** All nine planned routes now have a live view. F01 and F05 rest on located, verified filing claims. F02, F03, F06, F08 and F09 are evidence views for review. F04 and F07 are illustrative indexed, uncalibrated views. No view is calibrated to company volumes, because a task-volume denominator is still missing. The milestone status is kept in [BACKLOG](BACKLOG.md#milestone-status).
 
 Each F01–F09 record must declare: paper section, purpose, caption, claim IDs, source/method locators, dataset/model/paper versions, evidence cutoff, deployed/planned status, accessible static table or explanation, and manifest ID for a simulated figure. Empirical figures without a run still pin their data and transformation version.
 

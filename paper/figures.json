@@ -36,8 +36,9 @@
     { "id": "F08", "section": "p09", "title": "Stress boundaries", "route": "uncertainty.html#stress-boundaries", "status": "live",
       "purpose": "Illustrative triggers, evaluated history where evidence exists, and insufficient-evidence states.", "evidence_state": "Derived from located, verified quarterly values; illustrative threshold; no probabilities",
       "claims": ["CL-025"], "data": "data/derived/w1-compute-pressure-illustrative.csv", "fallback": "research/W1-FILING-RECONSTRUCTION.md#w1-stress" },
-    { "id": "F09", "section": "p10", "title": "Community evidence", "route": "impacts.html#community-evidence", "status": "planned",
+    { "id": "F09", "section": "p10", "title": "Community evidence", "route": "impacts.html#community-evidence", "status": "live",
       "purpose": "Who benefits, who bears burdens, documented local evidence and exclusions.",
-      "claims": [], "fallback": "paper/PAPER-DRAFT.md#p10" }
+      "evidence_state": "Company commitments and prospectus risk factors, quoted and located; standing recorded; no scores; no consultation",
+      "claims": ["CL-077", "CL-078"], "data": "data/extracted/w6-community-evidence.csv", "fallback": "research/W6-LOCATION-COVERAGE.md#w6-community" }
   ]
 }

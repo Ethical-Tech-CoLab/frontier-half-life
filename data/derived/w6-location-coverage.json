@@ -45,5 +45,22 @@
       "co2_kg_per_mwh": 109.8,
       "nonbaseload_co2_kg_per_mwh": 412.5
     }
-  ]
+  ],
+  "community": {
+    "rows": 13,
+    "by_link": {
+      "direct": 5,
+      "partial": 1,
+      "prospectus": 3,
+      "not-linked": 4
+    },
+    "by_kind": {
+      "commitment": 7,
+      "benefit": 2,
+      "contest": 2,
+      "regulation": 1,
+      "scope limit": 1
+    },
+    "scores": "none: the register records statements and their standing, not ratings"
+  }
 }
