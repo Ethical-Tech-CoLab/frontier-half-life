@@ -152,17 +152,32 @@ These are company statements with differing definitions, so they are not summed 
 <a id="p07"></a>
 ## P07 — Operational energy, geography, and excluded impacts
 
-Sector energy reports provide context, not a shortcut to company allocation. The indexed LBNL and IEA descriptions cover historical estimates and future scenarios, with different geography and inclusion of non-AI services ([SRC-007](../SOURCES.md#src-007), CL-009; [SRC-008](../SOURCES.md#src-008), CL-010). We have not inspected their full methods and do not insert their headline totals into the company model.
+Sector energy reports provide context, not a shortcut to company allocation. LBNL's 2024 report to Congress, now read in full, estimates US data-center electricity at 176 TWh in 2023 (4.4% of US use) and 325–580 TWh in 2028 ([SRC-007](../SOURCES.md#src-007), CL-072). It builds these bottom-up from an installed base of equipment. Its own water and emissions section uses about 178 TWh for the same year, a discrepancy we record rather than resolve. Direct on-site water was 66 billion litres. Water consumed through electricity generation was nearly 800 billion litres, about twelve times as much. That is why direct and indirect water are reported separately below. The IEA's global report could not be retrieved and stays indexed-only ([SRC-008](../SOURCES.md#src-008), CL-010). Neither total is inserted into the company model.
 
 Operational electricity, historical emissions accounting, fixed-grid marginal response, and long-run effects of persistent load are different questions. Indexed EPA and Cambium records identify candidate methods, but annual inventory rates and long-run modeled rates are not interchangeable ([SRC-012](../SOURCES.md#src-012), CL-018; [SRC-013](../SOURCES.md#src-013), CL-019). Each calculation must disclose year, geography, units, factor type, grid assumptions, and coverage.
 
+**Where Anthropic's capacity is, the evidence mostly does not say** ([W6 note](../research/W6-LOCATION-COVERAGE.md#w6-coverage), CL-070).
+- Of eleven capacity arrangements, one is located to a county: Amazon's Project Rainier has a site in St. Joseph County, Indiana.
+- One is located to states: Fluidstack's data centers are in Texas and New York.
+- Eight rest only on the prospectus's statement that infrastructure is "primarily in the United States".
+- One, CoreWeave's, has no location at all.
+- No source gives any site's capacity or share of Anthropic's load.
+
+So an Anthropic emission factor cannot be computed, and this draft does not compute one.
+
+What the evidence does show is how much location would matter (CL-071).
+- A megawatt-hour at the annual-average rate emits 661.0 kg of CO₂ in Indiana, 348.5 in Texas and 211.0 in New York. The US average is 348.0, and the spread across states is about 45-fold.
+- New York's own subregions run from 109.8 to 535.5 kg, so even a state does not fix the factor.
+
+These are sensitivities, not allocations.
+
 Unlocated capacity remains unlocated; US factors are not applied to non-US commitments. Direct cooling water is separate from electricity-generation water, and both are distinct from embodied/construction impacts. Missing factors produce unknowns or clearly labeled sensitivity scenarios, not zero impact.
 
-**F06 — Location coverage (planned):** `impacts.html#location-coverage`. Static caption: quantify the share of capacity with documented compatible regional evidence and show excluded/unknown locations. There is no regional capacity allocation or company energy total in this draft. Return: `paper.html#p07`.
+**F06 — Location coverage (live, for review):** `impacts.html#location-coverage`. The view shows each capacity arrangement's location evidence and source, eGRID2023 factors for the evidenced states beside the US and the extreme states, New York's subregion spread, and LBNL's sector boundaries with page locators. Static caption: two of eleven arrangements have a sub-national location; no load share is known anywhere, so no factor is allocated. There is no regional capacity allocation or company energy total in this draft. Return: `paper.html#p07`.
 
 Secondary energy figures in the tranche illustrate the boundary problem. One estimate converts chip power ratings into about 29.6 GW of AI data-center capacity using a roughly 2.5× multiplier (CL-049). Modeled per-prompt estimates span roughly 5 to 23 Wh depending on model and reasoning setting (CL-050). Neither is company metering, and neither is energy per successful task. Both are order-of-magnitude context only ([tranche 01 S5](../research/LITERATURE-TRANCHE-01.md#s5)).
 
-**Research backing:** [R04](../research/INDEPENDENT-EVIDENCE.md#r04), [tranche 01 S5](../research/LITERATURE-TRANCHE-01.md#s5), W2/W6.
+**Research backing:** [R04](../research/INDEPENDENT-EVIDENCE.md#r04), [tranche 01 S5](../research/LITERATURE-TRANCHE-01.md#s5), [W6 location coverage](../research/W6-LOCATION-COVERAGE.md) (first pass, 2026-11-29); CL-070–CL-072.
 
 <a id="p08"></a>
 ## P08 — Deterministic futures: synthetic checks before empirical results
@@ -231,6 +246,7 @@ Still unknown after the first literature tranche ([S7](../research/LITERATURE-TR
 | Equivalency | Are the three clocks and the separate “not comparable” status the right structure for P04? Is dating open models by weight availability, and counting only released checkpoints (the Qwen 3.8 Max case), right? | [Tranche 01 S1](../research/LITERATURE-TRANCHE-01.md#s1), [agent tranche §1](../research/PHASE1-AGENT-HISTORY.md#ph1a-method), `equivalency.html` |
 | Third-party results | Terminal-Bench 2.0 and the OpenHands Index are ingested. Should SWE-rebench's aggregates enter next, and which remaining gaps would justify a scoped own-run proposal? Should OpenHands history need a same-version sensitivity? | [Survey §4–5](../research/THIRD-PARTY-RESULTS.md#tp-plan) |
 | Provider edges | Should a provider's own announcement of an Anthropic agreement (CoreWeave) count as a sourced edge in F05 when the filings are silent? Should secondary statements be kept as unverified leads or dropped? | [W5 note §5](../research/W5-PROVIDER-PROFILES.md#w5-issues), `providers.html#provider-candidates` |
+| Location evidence | Is showing factors for evidenced states acceptable when no load share is known? Which evidence should come next: utility or interconnection filings for named sites, Fluidstack's disclosures, or Anthropic's later reports? | [W6 note §5](../research/W6-LOCATION-COVERAGE.md#w6-issues), `impacts.html#location-coverage` |
 | Primary coding | The 2026 gap is covered by published aggregates; rubric `0.4.2` makes the saturated V2 reading report-only. Is the evidence-based definition of a non-flagship reference (a different model from the same vendor shown ahead by more than δ in another harness) the right one? | [Coding tranche §6.3](../research/PHASE1-CODING-PRO.md#ph1p-board-v2), [rubric change log](../research/WORKLOAD-RUBRICS.md#change-log) |
 | Demand | Is the successful-task own-price elasticity the right estimand? Should the scenarios add a capacity-constrained regime? | [W4 note](../research/W4-DEMAND-IDENTIFICATION.md#w4-review) |
 | Model | Are the indexed presets and the threshold explorer clear about what they are not? | [Data dictionary](../DATA-DICTIONARY.md), `rebound.html` |
@@ -270,6 +286,8 @@ The following references are stable **discovery records**, not claims of complet
 **v0.4 intake update, 2026-11-28:** Requested text intake complete; claim reconciliation pending. PDF retrieval waived by author; non-analytical demo shell authorized and revised specification/plan/backlog separately approved. Evidence cutoff stays 2026-11-27; analytical release is not approved.
 
 **v0.4 W1 update, 2026-11-28:** Text-based filing reconstruction: located passages and line locators for all initial company claims; 22 derived checks pass; CL-005 superseded by CL-020; new claims CL-020–CL-025; P02/P03/P05/P06/P09 revised. All company claims remain unverified pending origin authentication and financial review.
+
+**v0.4 W6 location coverage, 2026-11-29:** Location register for eleven capacity arrangements (CL-070), eGRID2023 factor sensitivity (SRC-047, CL-071) and LBNL's report read in full (CL-072). F06 is live on a new `impacts.html`; P07 updated. The IEA and Masanet sources remain indexed-only (403).
 
 **v0.4 W5 provider profiles, 2026-11-29:** First pass over the seven provider candidates from their own releases, results and pages (SRC-041 to SRC-045). Each provider has ten fields with a status, date and source, and each gap has its reason. CoreWeave's company-announced Anthropic agreement is a second edge (CL-067). Capacity and financing are described without comparison (CL-068), and the disclosure gaps are recorded, utilization above all (CL-069). P06 and F05 updated. SEC filings are requested (R4).
 

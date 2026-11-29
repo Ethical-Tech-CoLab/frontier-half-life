@@ -149,6 +149,9 @@ const SECTOR_LABEL = {
 };
 const LBNL_PDF = 'https://eta-publications.lbl.gov/sites/default/files/2024-12/us_data_center_energy_usage_report_lbnl-2001637.pdf';
 
+const WORDS = ['none', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
+const word = (n, capital = false) => { const w = WORDS[n] ?? String(n); return capital ? w[0].toUpperCase() + w.slice(1) : w; };
+
 function locationSource(row) {
   if (row.source.startsWith('research/')) {
     const [file, line] = row.source.split('#L');
@@ -171,7 +174,7 @@ export function impactsBody(reviewStrip) {
     `Arrangements ${coverage.arrangements} · eGRID2023 rev2 · LBNL 2024 report · No load shares known`)}
     ${reviewStrip}
     <section class="section" id="location-coverage" aria-labelledby="coverage-title">
-      <div class="section-heading"><div><p class="eyebrow">F06 / Location coverage</p><h2 id="coverage-title">Where the capacity is: mostly unknown.</h2></div><p>Of ${coverage.arrangements} capacity arrangements, ${levels.county} is located to a county and ${levels.state} to two states. ${levels.country} rest on the prospectus’s single statement that infrastructure is “primarily in the United States”, and ${levels.none} has no location at all. No source gives any site’s share of Anthropic’s load, so a location-weighted emission factor cannot be computed.</p></div>
+      <div class="section-heading"><div><p class="eyebrow">F06 / Location coverage</p><h2 id="coverage-title">Where the capacity is: mostly unknown.</h2></div><p>Of ${word(coverage.arrangements)} capacity arrangements, ${word(levels.county)} is located to a county and ${word(levels.state)} to two states. ${word(levels.country, true)} rest on the prospectus’s single statement that infrastructure is “primarily in the United States”, and ${word(levels.none)} has no location at all. No source gives any site’s share of Anthropic’s load, so a location-weighted emission factor cannot be computed.</p></div>
       <div class="table-wrap" role="region" tabindex="0" aria-labelledby="coverage-title"><table class="profile-table">
         <thead><tr><th scope="col">Arrangement</th><th scope="col">Basis</th><th scope="col">Location evidence</th><th scope="col">Source</th></tr></thead>
         <tbody>
@@ -198,7 +201,7 @@ export function impactsBody(reviewStrip) {
       <div class="table-wrap" role="region" tabindex="0" aria-labelledby="sector-title"><table>
         <thead><tr><th scope="col">Measure</th><th scope="col">Value</th><th scope="col">Page</th></tr></thead>
         <tbody>
-        ${sector.map((row) => `<tr><th scope="row">${escape(SECTOR_LABEL[row.metric])}</th><td>${escape(row.value)} ${escape(row.unit)}</td><td><a class="line-ref" href="${LBNL_PDF}#page=${row.pdf_page}" rel="noopener">p. ${row.printed_page}</a></td></tr>`).join('\n        ')}
+        ${sector.map((row) => `<tr><th scope="row">${escape(SECTOR_LABEL[row.metric])}</th><td>${escape(row.value)}${row.unit === 'method' ? '' : row.unit.startsWith('%') ? escape(row.unit) : ` ${escape(row.unit)}`}</td><td><a class="line-ref" href="${LBNL_PDF}#page=${row.pdf_page}" rel="noopener">p. ${row.printed_page}</a></td></tr>`).join('\n        ')}
         </tbody></table></div>
       <p class="caption">The report gives 176 TWh for 2023 in its summary and about 178 TWh in its water and emissions section; both are shown. Its emission and water intensities are balancing-authority averages, not marginal rates. The IEA’s global report could not be retrieved (403) and stays indexed-only (SRC-008). Static fallback: <a href="../data/extracted/w6-sector-boundaries.csv">Sector boundaries (CSV)</a> · Claim ${siteLink('evidence.html#cl-072', 'CL-072')}</p>
     </section>

@@ -1,0 +1,54 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { build as buildEgrid } from '../tools/extract-egrid-summary.mjs';
+import { build, validate } from '../tools/build-location-coverage.mjs';
+import { parseCSV } from '../tools/csv.mjs';
+
+const root = fileURLToPath(new URL('../', import.meta.url));
+const read = (path) => readFile(resolve(root, path), 'utf8');
+
+test('the eGRID extract and the location coverage outputs are current', async () => {
+  for (const builder of [buildEgrid, build]) {
+    const { files } = await builder();
+    for (const [path, contents] of Object.entries(files)) assert.equal(await read(path), contents, `${path} is stale`);
+  }
+  const { summary } = await build();
+  assert.deepEqual(summary.sub_national, ['Amazon', 'Fluidstack']);
+  assert.equal(summary.load_share_known, 0);
+  assert.match(summary.location_weighted_factor, /^not computable/);
+});
+
+test('the location validator rejects unsupported levels, states and locators', async () => {
+  const rows = parseCSV(await read('data/extracted/w6-location-register.csv')).rows;
+  const filingFile = rows.find((row) => row.source.startsWith('research/')).source.split('#L')[0];
+  const context = {
+    captures: [...parseCSV(await read('data/raw/location-evidence/captures.csv')).rows, ...parseCSV(await read('data/raw/provider-disclosures/captures.csv')).rows],
+    claims: new Set(parseCSV(await read('CLAIM-LEDGER.csv')).rows.map((row) => row.claim_id)),
+    states: new Map(parseCSV(await read('data/raw/egrid-2023/state-rates.csv')).rows.map((row) => [row.state, Number(row.co2_lb_per_mwh)])),
+    filing: { file: filingFile, lines: (await read(filingFile)).split('\n') },
+  };
+  assert.deepEqual(validate(rows, context), []);
+  const edit = (name, change) => rows.map((row) => (row.arrangement === name ? { ...row, ...change } : row));
+  assert.match(validate(edit('Microsoft', { location_level: 'region' }), context).join(), /unknown level/);
+  assert.match(validate(edit('Fluidstack', { states: 'TX;ZZ' }), context).join(), /state ZZ not in eGRID/);
+  assert.match(validate(edit('Microsoft', { location_level: 'state' }), context).join(), /states must be given/);
+  assert.match(validate(edit('Microsoft', { source: `${filingFile}#L1` }), context).join(), /filing locator does not hold the quote/);
+  assert.match(validate(edit('Amazon', { evidence: '' }), context).join(), /evidence quote missing/);
+});
+
+test('F06 shows every arrangement and factor row and never presents a factor as Anthropic emissions', async () => {
+  const html = await read('docs/impacts.html');
+  const rows = parseCSV(await read('data/extracted/w6-location-register.csv')).rows;
+  const factors = parseCSV(await read('data/derived/w6-state-factors.csv')).rows;
+  const coverage = html.slice(html.indexOf('id="location-coverage"'), html.indexOf('id="regional-factors"'));
+  assert.equal((coverage.match(/<tr data-level="/g) || []).length, rows.length);
+  for (const level of ['county', 'state', 'country', 'none']) assert.equal((coverage.match(new RegExp(`data-level="${level}"`, 'g')) || []).length, rows.filter((row) => row.location_level === level).length, level);
+  const factorSection = html.slice(html.indexOf('id="regional-factors"'), html.indexOf('id="sector-boundaries"'));
+  for (const row of factors) assert.ok(factorSection.includes(`<td class="num">${Number(row.co2_kg_per_mwh).toFixed(1)}</td>`), row.state);
+  assert.match(factorSection, /not Anthropic’s emissions/);
+  assert.doesNotMatch(html, /Anthropic(?:’s|'s)? (?:emissions|footprint) (?:is|are|was|were) \d/);
+  assert.match(html, /<a href="impacts\.html" data-site-link aria-current="page">Impacts<\/a>/);
+});
