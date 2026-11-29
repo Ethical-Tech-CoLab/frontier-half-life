@@ -60,7 +60,7 @@ The two rules disagree because the open models' leads are small and noisy agains
 
 Costs are as recorded at each run's provider prices. The index lists the list prices per million input and output tokens. Models with more than 2% zero-cost instances are left out.
 
-Costs here are summed per-instance records, because they can be audited and paired with outcomes. They run below the index's published cost per instance, which is rounded to cents and whose derivation is not documented. Nineteen of 34 models differ by more than 1%, all but two of them lower, by up to 9.7% (MiniMax-M3). On the published figures, MiniMax-M3 costs $0.22 per resolved instance, Claude Opus 4.7 $1.63, Claude Opus 4.5 $2.38 and Claude Opus 4.8 $0.90. The patterns below do not change.
+Costs here are summed per-instance records, because they can be audited and paired with outcomes. They run below the index's published cost per instance, which is rounded to cents and whose derivation is not documented. Nineteen of 34 models differ by more than 1%, all but two of them lower, by up to 9.7% (MiniMax-M3). On the published figures, MiniMax-M3 costs $0.22 per resolved instance, Claude Opus 4.7 $1.63, Claude Opus 4.5 $2.38 and Claude Opus 4.8 $0.89. The patterns below do not change.
 
 | Model (resolved) | List price, input / output ($ per M tokens) | Cost per resolved instance |
 | --- | --- | ---: |
@@ -69,14 +69,16 @@ Costs here are summed per-instance records, because they can be audited and pair
 | Claude Opus 4.7 (81.6%) | 5 / 25 | $1.56 |
 | Claude Opus 4.8 (83.8%) | 5 / 25 | $0.89 |
 | GPT-5.5 (78.2%) | 5 / 30 | $1.93 |
+| GLM-5.1 (75.0%) | 1 / 3.2 | $2.04 |
 | Kimi-K2.6 (74.6%) | 0.95 / 4 | $0.89 |
+| GLM-4.7 (73.4%) | 0.28 / 1.11 | $0.70 |
 | MiniMax-M2.7 (75.6%) | 0.3 / 1.2 | $0.24 |
 | MiniMax-M3 (76.4%) | 0.6 / 2.4 | $0.20 |
 | DeepSeek-V4-Pro (73.2%) | 0.435 / 0.87 | $0.05 |
 
 Two patterns stand out:
 - **At unchanged list prices, Claude Opus's cost per resolved instance fell from $2.34 to $0.89** between Opus 4.5 and Opus 4.8, while the resolved share rose 7.2 points. The fall was not steady: Opus 4.7 cost $1.56. This is efficiency per successful task, not per token. The harness also changed (v1.8.3 to v1.24.0), so it cannot all be credited to the model.
-- **The best open models cost from the same as Claude Opus 4.8 to about a sixteenth, while resolving 7 to 11 points fewer instances.** Against Claude Opus 4.8's $0.89 (83.8%), Kimi-K2.6 costs the same (74.6%), MiniMax-M3 about a quarter ($0.20; 76.4%) and DeepSeek-V4-Pro about a sixteenth ($0.05; 73.2%). On quality they sit near Claude Opus 4.5 and 4.6 (76.6% and 76.8%), which cost $2.34 and $1.01. That spread is what the commercial clock and the rebound question depend on. These are list prices on the index's chosen providers, not like-for-like serving costs (T7, T8).
+- **The open models closest to Claude Opus 4.8 range from about a sixteenth of its cost to more than twice it, while resolving 7 to 11 points fewer instances.** Against Claude Opus 4.8's $0.89 (83.8%), the six evaluated open models at 73% or more are: MiniMax-M3 $0.20 (76.4%), MiniMax-M2.7 $0.24 (75.6%), GLM-5.1 $2.04 (75.0%), Kimi-K2.6 $0.89 (74.6%), GLM-4.7 $0.70 (73.4%) and DeepSeek-V4-Pro $0.05 (73.2%). On quality they sit near Claude Opus 4.5 and 4.6 (76.6% and 76.8%), which cost $2.34 and $1.01. That spread is what the commercial clock and the rebound question depend on. These are list prices on the index's chosen providers, not like-for-like serving costs (T7, T8).
 
 <a id="oh-issues"></a>
 ## 4. Issues raised for the author
