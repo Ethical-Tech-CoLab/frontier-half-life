@@ -1,0 +1,26 @@
+# Fetch SWE-Bench Pro per-task results from the public bucket named in scaleapi/SWE-bench_Pro-os
+# traj/README.md (anonymous reads; no AWS account). Produces an artifact only; it never writes to the repo.
+# The coordinator then scores the artifact locally: node tools/score-swebench-pro.mjs --fetch <dir>.
+name: fetch-swebench-pro
+on:
+  workflow_dispatch:
+  push:
+    branches: ['data/swebench-pro-**']
+    paths: ['tools/fetch-swebench-pro.mjs', '.github/workflows/fetch-swebench-pro.yml']
+permissions:
+  contents: read
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node tools/fetch-swebench-pro.mjs --out swebench-pro-fetch --concurrency 32
+      - uses: actions/upload-artifact@v4
+        with:
+          name: swebench-pro-fetch
+          path: swebench-pro-fetch
+          retention-days: 30
