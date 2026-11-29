@@ -43,6 +43,27 @@ export function validate(rows, { captures, claims, states, filing }) {
   return problems;
 }
 
+export const LINKS = Object.freeze(['direct', 'partial', 'not-linked']);
+export const KINDS = Object.freeze(['commitment', 'benefit', 'contest', 'regulation', 'scope limit']);
+
+// F09 community evidence: every row quotes a successful capture or a located filing range; no scores.
+export function validateCommunity(rows, { captures, filing }) {
+  const problems = [];
+  for (const row of rows) {
+    const id = row.id;
+    if (!LINKS.includes(row.link_to_anthropic)) problems.push(`${id}: unknown link ${row.link_to_anthropic}`);
+    if (!KINDS.includes(row.kind.replace(/ \(.*\)$/, ''))) problems.push(`${id}: unknown kind ${row.kind}`);
+    if (!row.evidence || !row.standing || !/^\d{4}-\d{2}-\d{2}$/.test(row.as_of)) problems.push(`${id}: evidence, standing and date are required`);
+    if (row.source.startsWith('research/')) {
+      const [file, range = ''] = row.source.split('#L');
+      const [first, last = first] = range.split('-L').map(Number);
+      const text = range && file === filing.file ? normalize(filing.lines.slice(first - 1, last).join(' ')) : '';
+      if (!text.includes(normalize(row.evidence))) problems.push(`${id}: filing locator does not hold the quote`);
+    } else if (captures.find((c) => c.url === row.source)?.http_status !== '200') problems.push(`${id}: source is not a successful capture`);
+  }
+  return problems;
+}
+
 export async function build() {
   const rows = parseCSV(await read('data/extracted/w6-location-register.csv')).rows;
   const captures = [...parseCSV(await read('data/raw/location-evidence/captures.csv')).rows, ...parseCSV(await read('data/raw/provider-disclosures/captures.csv')).rows];
@@ -54,6 +75,9 @@ export async function build() {
   const filing = { file: filingFile, lines: filingFile ? (await read(filingFile)).split('\n') : [] };
   const problems = validate(rows, { captures, claims, states, filing });
   if (problems.length) throw new Error(`location register invalid:\n${problems.join('\n')}`);
+  const community = parseCSV(await read('data/extracted/w6-community-evidence.csv')).rows;
+  const communityProblems = validateCommunity(community, { captures, filing });
+  if (communityProblems.length) throw new Error(`community evidence invalid:\n${communityProblems.join('\n')}`);
 
   const us = states.get('U.S.');
   const evidenced = [...new Set(rows.flatMap((row) => (row.states ? row.states.split(';') : [])))].sort();
@@ -84,6 +108,12 @@ export async function build() {
     evidenced_states: evidenced,
     state_range: { low, low_kg_per_mwh: round(states.get(low) * LB_TO_KG), high, high_kg_per_mwh: round(states.get(high) * LB_TO_KG) },
     new_york_subregions: ny,
+    community: {
+      rows: community.length,
+      by_link: Object.fromEntries(LINKS.map((link) => [link, community.filter((row) => row.link_to_anthropic === link).length])),
+      by_kind: Object.fromEntries(KINDS.map((kind) => [kind, community.filter((row) => row.kind.replace(/ \(.*\)$/, '') === kind).length])),
+      scores: 'none: the register records statements and their standing, not ratings',
+    },
   };
   const csv = (list) => `${Object.keys(list[0]).join(',')}\n${list.map((row) => Object.values(row).map((v) => (/[",\n;]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : v)).join(',')).join('\n')}\n`;
   return { rows, factorRows, summary, files: {

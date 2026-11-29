@@ -52,7 +52,7 @@ The requested texts are received; T-010 is complete for this scope. T-011–T-01
 | T-025 | Build the deterministic scenario view and compatible manifest replay | FR-05, FR-06, FR-07, FR-15; M3 | M / review (indexed, uncalibrated) | T-021/T-023; `docs/rebound.html` F04 `#elasticity-threshold` and F07 `#scenario-comparison` use the shared engine: three illustrative presets labeled `scenario` / `assumed — not calibrated`, field-level errors that withhold results and mark output stale, sensitivity, build-time static fallback, P05/P08 return links, run-manifest export/import (≤ 1 MiB, strict schema/version checks) and URL replay; results are theme-invariant. Pages deployment and human review pending |
 | T-026 | Source all 13 theme metadata records and contrast-tested tokens | FR-11, FR-12; M3 | M | T-001/T-002; bounded batches if needed; official/approximate distinction and font/license notes, no logos |
 | T-027 | Integrate theme switching independently of research state | FR-11, FR-12; M3 | M | T-021/T-026; keyboard, URL/state and unchanged-result checks |
-| T-028 | Implement one release-pair/provider/impact view at a time | FR-03, FR-08, FR-09, FR-10, FR-15; M3 | M per view / F05 provider view and F03 release-pair view done (review) | `providers.html#commitment-exposure` (F05) from W1 facts: issuer decomposition, excluded and conditional amounts, named arrangements never summed, seven candidates with unknown fields; every dollar amount traced to an extracted fact by test. `equivalency.html#release-pairs` (F03) renders the Phase 1 benchmark-clock pairs from derived CSVs, with censored references and unevaluated workload and commercial clocks. `impacts.html#location-coverage` (F06) renders the W6 location register, eGRID factor sensitivity and LBNL boundaries (first pass, review). F09 community evidence still waits |
+| T-028 | Implement one release-pair/provider/impact view at a time | FR-03, FR-08, FR-09, FR-10, FR-15; M3 | M per view / F05 provider view and F03 release-pair view done (review) | `providers.html#commitment-exposure` (F05) from W1 facts: issuer decomposition, excluded and conditional amounts, named arrangements never summed, seven candidates with unknown fields; every dollar amount traced to an extracted fact by test. `equivalency.html#release-pairs` (F03) renders the Phase 1 benchmark-clock pairs from derived CSVs, with censored references and unevaluated workload and commercial clocks. `impacts.html#location-coverage` (F06) renders the W6 location register, eGRID factor sensitivity and LBNL boundaries (first pass, review). `impacts.html#community-evidence` (F09) lists documented commitments, benefits, contests and rules with their standing, without scores (first pass, review) |
 | T-030 | Specify evidence/assumptions for one uncertainty parameter batch | FR-13; M4 | M | T-018/T-023 and relevant W5/W6 evidence; record distribution/correlation rationale |
 | T-031 | Add bounded seeded Monte Carlo with failure counts and replay | FR-07, FR-13; M4 | M | T-025/T-030; deterministic checks first; publish trial settings and model limitations |
 | T-032 | Implement each stress search in a separately reviewable tranche | FR-14; M4 | M per test / compute-pressure tranche done (review) | `uncertainty.html#stress-boundaries` (F08) evaluates the >60% four-quarter compute-pressure trigger on reported quarters with an adjustable threshold, strict-above and gap-interrupt rules; capacity-use and regional-power tests show insufficient evidence. Comparability across the 2026 composition change needs reviewer judgment |
@@ -89,6 +89,7 @@ Items marked **decide** need an author answer before the related work continues.
 | Provider filings | CoreWeave 10-K and 10-Q, Nebius 20-F: EDGAR blocks the capture workflow | [DATA-REQUESTS R4](research/DATA-REQUESTS.md#r4-provider-filings) | data request |
 | Location evidence | Factor sensitivity without load shares; which site evidence to pursue next | [W6 note §5](research/W6-LOCATION-COVERAGE.md#w6-issues), F06 | review |
 | Literature tranche 02 | 23 statements from the author's brief checked against sources (19 verified, 2 overtaken, 2 blocked); external lag estimates as context; UKERC summary report | [Tranche 02](research/LITERATURE-TRANCHE-02.md), CL-073 to CL-076 | review |
+| Community evidence | Statements about communities, not by them; whether to pursue public-comment dockets or reviewer outreach next | [W6 note §5–6](research/W6-LOCATION-COVERAGE.md#w6-community), F09 | review |
 | Demand identification | Estimand and candidate strategies | [W4 note](research/W4-DEMAND-IDENTIFICATION.md#w4-review) (T-018) | review |
 | Model and lab | Data dictionary, task-energy engine and the indexed rebound lab | [DATA-DICTIONARY.md](DATA-DICTIONARY.md), `rebound.html` (T-023, T-025) | review (methods reviewer) |
 | Views | F02, F03, F05 and F08 against their sources | `equivalency.html`, `providers.html`, `uncertainty.html` (T-028, T-032) | review |
@@ -96,6 +97,22 @@ Items marked **decide** need an author answer before the related work continues.
 | Independent evidence | R01–R06 summaries; indexed-source claims CL-006–CL-019 (still `unknown`) | [INDEPENDENT-EVIDENCE.md](research/INDEPENDENT-EVIDENCE.md) | review |
 | Site design | Recorded deviations from the lab design system | [SHELL-NOTES](docs/SHELL-NOTES.md) | review |
 | Release reviewers | Three scoped reviewers are not yet assigned | T-042; checkpoint 2026-12-01 | **assign** |
+
+<a id="milestone-status"></a>
+## Milestone status (2026-11-29)
+
+M2 and M3 now exist in first-pass form. Each is published for review and none is signed off. Each row says what exists and what is still missing.
+
+| Milestone / package | What exists | Still missing |
+| --- | --- | --- |
+| **M2 — W2 useful-task economics** | Cost per success from third-party runs: Terminal-Bench 2.0 (CL-064) and OpenHands (CL-066). Published cost comparisons, which are contested (CL-075) | Energy per successful task: no measured inference energy is in hand. Own runs are paused |
+| **M2 — W3 clocks** | Benchmark-clock release pairs on SWE-Bench Pro (primary), SWE-bench Verified in two harnesses, τ²-bench and Terminal-Bench 2.0. Commercial-availability conditions. External lag estimates as context (CL-073) | Labels are mostly inconclusive or "insufficient references". The workload and commercial clocks are not evaluated. There is no 2026 per-task data for the primary set |
+| **M2 — W4 demand and rebound** | Identification note (T-018). UKERC summary report read (CL-076). Literature tranches 01 and 02 | No AI demand elasticity, measured or borrowed. The Masanet paper is blocked (403) |
+| **M2 — W5 providers** | Seven profiles × ten fields, each value or gap explained (CL-067 to CL-069) | CoreWeave and Nebius filing text (R4). Utilization, for all seven |
+| **M2 — W6 impacts** | Location register (CL-070), eGRID factor sensitivity (CL-071), LBNL boundaries (CL-072), community register (CL-077, CL-078) | Load shares at any location. IEA, Cambium edition choice, and site-level utility or interconnection evidence |
+| **M2 — methods prose** | P01 and P03 to P07 and P10 state methods, evidence and limits, each linked to its notes and claims | Reviewer sign-off |
+| **M3 — views** | All nine figure routes are live (F01 to F09), rendered from the same derived files the claims cite. Tests check rendered rows and values against those files | A full cross-document number audit has not been run. No view is calibrated |
+| **M3 — futures and P08** | Three illustrative indexed futures with replayable manifests (F07) and synthetic checks (P08) | Calibrated futures: blocked by the missing task-volume denominator. The model dictionary (T-023) awaits approval |
 
 ## Draft research status
 
@@ -112,6 +129,7 @@ Items marked **decide** need an author answer before the related work continues.
 
 | ID | Work | Completed | PR |
 | --- | --- | --- | --- |
+| T-028 (F09), milestone status | Community register of 13 quoted statements with standing and no scores (SRC-053; CL-077, CL-078); F09 live; M2/M3 status recorded | 2026-11-29 | #41 |
 | T-003 (UKERC), lit. tranche 02 | Author's brief checked against primary sources; published lag estimates, benchmark-design and cost evidence; UKERC summary report (SRC-004, SRC-048 to SRC-052; CL-073 to CL-076) | 2026-11-29 | #40 |
 | T-017 (first pass) | W6 location coverage: eleven-arrangement location register, eGRID2023 factor sensitivity, LBNL boundaries; F06 live (CL-070 to CL-072) | 2026-11-29 | #39 |
 | T-016 (first pass) | W5 provider profiles: seven candidates × ten fields with status, date and source (SRC-041 to SRC-045; CL-067 to CL-069); F05 profiles | 2026-11-29 | #38 |

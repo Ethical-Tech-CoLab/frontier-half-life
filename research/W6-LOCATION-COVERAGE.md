@@ -4,7 +4,7 @@
 | --- | --- |
 | Author | yorkerhodes3 |
 | Status | draft for review, 2026-11-29 (T-017) |
-| Feeds | P07; F06 `impacts.html#location-coverage`; CL-070, CL-071, CL-072 |
+| Feeds | P07, P10; F06 `impacts.html#location-coverage`, F09 `impacts.html#community-evidence`; CL-070 to CL-072, CL-077, CL-078 |
 | Data | [Location register](../data/extracted/w6-location-register.csv) (11 arrangements); [eGRID2023 extract](../data/raw/egrid-2023/SOURCE.md); [LBNL boundaries](../data/extracted/w6-sector-boundaries.csv); [captures](../data/raw/location-evidence/SOURCE.md) |
 | Reproduce | `node tools/extract-egrid-summary.mjs --check` and `node tools/build-location-coverage.mjs --check` |
 
@@ -96,8 +96,33 @@ Its method is bottom-up, from an installed base of equipment (p. 7). Its intensi
 
 Indirect water is about twelve times direct water, so a water figure that leaves out generation misstates the footprint by an order of magnitude. That supports P07's rule of reporting direct and indirect water separately.
 
+<a id="w6-community"></a>
+## 5. Community evidence (F09, first pass)
+
+The [community register](../data/extracted/w6-community-evidence.csv) holds 13 statements. Each has its party, place, kind, standing and a quote checked against the captured page or the located filing lines. No statement is scored, and no community was consulted for this draft.
+
+| Group | What the evidence says | Standing |
+| --- | --- | --- |
+| **Anthropic's own commitments** (2026-02-11) | Pay 100% of grid-upgrade costs to interconnect its data centers. Bring net-new generation online, or estimate and cover demand-driven price effects. Invest in curtailment at peak demand. | Voluntary pledges; the price-effect estimation method is not published |
+| **Their scope** | The commitments are made directly where Anthropic develops data centers with partners. For capacity leased in existing data centers, Anthropic is "exploring further ways". | Most of Anthropic's capacity is cloud or leased (§2), so the pledges cover a minority of it on current evidence |
+| **Benefits claimed** | About 800 permanent and 2,400 construction jobs from the Fluidstack programme in Texas and New York. Outside-air cooling at the Rainier site in Indiana. | Company projections and design statements |
+| **Contest and regulation, in the prospectus** | Jurisdictions considering or approving moratoriums. New York has paused state permitting for new large facilities, and Texas can curtail or disconnect large loads in grid emergencies. Opposition is "more organized and coordinated", and Anthropic's profile "may draw particular attention". | New York and Texas rules are binding. Moratoriums and opposition are public decision-making |
+| **Provider cohort, not linked to Anthropic** | Lambda pays the full power and grid cost in Alabama, and 100% of energy costs in Oklahoma under the state's ratepayer protection act. It projects $2.8B of local tax revenue in Alabama through 2049. Crusoe's Texas campus for Google uses closed-loop, non-evaporative cooling. | Alabama: a company pledge pending utility approval. Oklahoma: a statute |
+
+**What this shows.**
+- **Ratepayer protection is becoming a standard term.** It appears as a voluntary pledge (Anthropic, Lambda in Alabama) and as law (Oklahoma).
+- **The places line up.** The two states where Anthropic's Fluidstack sites are announced, New York and Texas, are the two the prospectus cites for new data-center rules. That is a coincidence of record, not evidence that the rules respond to these sites.
+
+**What it cannot show.**
+- Whether any pledge has been kept: no compliance or utility-filing evidence was captured.
+- How local residents assess the trade-offs.
+- Water, noise, land or air effects at any named site.
+
+These stay open for P10. Their absence is not evidence of no effect.
+
 <a id="w6-issues"></a>
-## 5. Issues raised for the author
+## 6. Issues raised for the author
 
 1. **Sensitivity framing.** Is showing evidenced-state factors acceptable when no load share is known, or should F06 show only the coverage table?
 2. **Next evidence.** Which would most improve coverage: utility filings or interconnection queues for the named sites; Fluidstack's own site disclosures; or Anthropic's later reports? Each would need a separate capture tranche.
+3. **Community participation.** F09 records statements made about communities, not by them. Should the next step be local public-comment records (for example utility-commission dockets for the named sites), or reviewer outreach?

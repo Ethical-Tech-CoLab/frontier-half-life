@@ -623,7 +623,7 @@ These records support the [rubric selections](research/WORKLOAD-RUBRICS.md#selec
   - Closed-loop cooling and ratepayer commitments at both sites.
   - Neither capacity nor utilization is given, and Anthropic is not named.
 - **Limit:** Company announcements. The "two hyperscale customers" are not named.
-- **Feeds:** CL-067, CL-068, CL-069; W6/P10 community evidence.
+- **Feeds:** CL-067, CL-068, CL-069, CL-078; W6/P10 community evidence.
 
 <a id="src-044"></a>
 ## SRC-044 — Crusoe releases (captured)
@@ -664,7 +664,7 @@ These records support the [rubric selections](research/WORKLOAD-RUBRICS.md#selec
   - Project Rainier serves Anthropic, and St. Joseph County, Indiana is "one of the Project Rainier sites".
   - No source gives capacity per site or Anthropic's share of load at any site.
 - **Limit:** Company announcements. The Google and Broadcom agreement is not mapped to a specific filing arrangement.
-- **Feeds:** CL-070; [W6 note](research/W6-LOCATION-COVERAGE.md).
+- **Feeds:** CL-070, CL-077; [W6 note](research/W6-LOCATION-COVERAGE.md).
 
 <a id="src-047"></a>
 ## SRC-047 — EPA eGRID2023 revision 2 summary tables (committed)
@@ -737,6 +737,19 @@ These records support the [rubric selections](research/WORKLOAD-RUBRICS.md#selec
 - **Observed:** "As of March 2026, the top closed model leads the top open model by 3.3%, up from 0.5% in August 2024" on the Arena leaderboard.
 - **Limit:** a preference leaderboard, not a task-success measure.
 - **Feeds:** CL-073.
+
+<a id="src-053"></a>
+## SRC-053 — Anthropic, *Covering electricity price increases from our data centers* (2026-02-11; captured)
+
+- **URL:** https://www.anthropic.com/news/covering-electricity-price-increases. The publication date comes from the page metadata.
+- **Access:** `capture-web`, 2026-11-29 ([captures](data/raw/location-evidence/captures.csv)).
+- **Observed:**
+  - Anthropic will pay 100% of the grid upgrades needed to interconnect its data centers.
+  - It will bring net-new generation online, or estimate and cover demand-driven price effects with utilities and experts.
+  - It will invest in curtailment at peak demand, and in water-efficient cooling.
+  - The commitments are made directly where Anthropic works with partners to develop data centers for its own workloads. Where it leases capacity in existing data centers, it is "exploring further ways".
+- **Limit:** Voluntary company commitments. No enforcement mechanism or estimation method is published.
+- **Feeds:** CL-077; [W6 note §5](research/W6-LOCATION-COVERAGE.md#w6-community).
 
 ## Remaining source streams
 

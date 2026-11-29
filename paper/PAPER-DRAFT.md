@@ -226,11 +226,19 @@ These are research triggers, not solvency, covenant, climate, or community accep
 
 A useful task can benefit one group while shifting infrastructure burdens to another. The research therefore retains questions about affordability, water, land, noise, pollution and who participates in decisions, even where the initial quantitative boundary is operational electricity and emissions. Omitting an impact from a numerical total does not establish its absence.
 
-Affected communities are participants who can contest sources, boundaries and acceptable tradeoffs, not merely constraints in a simulation. No stakeholder consultation or community-threshold agreement is claimed here. W6 must locate relevant evidence and review needs before drawing local conclusions.
+Affected communities are participants who can contest sources, boundaries and acceptable tradeoffs, not merely constraints in a simulation. No stakeholder consultation or community-threshold agreement is claimed here.
 
-**F09 — Community evidence (planned):** `impacts.html#community-evidence`. Static caption: identify who benefits, who bears burdens, documented local evidence, exclusions, and who can challenge an assumption. No invented community score or threshold is supplied. Return: `paper.html#p10`.
+The first community evidence records statements made about communities, not by them ([W6 note §5](../research/W6-LOCATION-COVERAGE.md#w6-community)).
+- **Anthropic's commitments.** In February 2026 Anthropic committed to pay 100% of the grid upgrades its data centers need. It also committed to bring net-new generation online or cover estimated demand-driven price increases, and to curtail at peak demand (CL-077).
+- **Their scope.** It makes these commitments directly only where it develops data centers with partners. For leased capacity it is "exploring further ways". On current evidence most of its capacity is cloud or leased (CL-070), so the pledges reach a minority of it.
+- **Contest, in the prospectus.** The prospectus treats community contest as a business risk: moratoriums under consideration, New York's permitting pause, Texas's curtailment rules, and opposition that is "more organized and coordinated" (CL-078). New York and Texas are also the two states where Anthropic's Fluidstack sites are announced, a coincidence of record rather than evidence of cause.
+- **The provider cohort.** Among the provider candidates, ratepayer protection appears both as a company pledge (Lambda in Alabama) and as law (Oklahoma).
 
-**Research backing:** [R04](../research/INDEPENDENT-EVIDENCE.md#r04), the [initial ethical review questions](../INITIAL-RESEARCH.md#13-ethical-tech-colab-review-questions), W6.
+None of this shows whether a pledge has been kept, or how residents weigh the trade-offs. Those remain open questions for reviewers and, eventually, for the communities themselves.
+
+**F09 — Community evidence (live, for review):** `impacts.html#community-evidence`. The view lists each documented commitment, benefit, contest and rule with its party, place, standing and source. Anthropic's own items are grouped apart from the provider cohort's. Static caption: identify who benefits, who bears burdens, documented local evidence, exclusions, and who can challenge an assumption. No invented community score or threshold is supplied. Return: `paper.html#p10`.
+
+**Research backing:** [R04](../research/INDEPENDENT-EVIDENCE.md#r04), the [initial ethical review questions](../INITIAL-RESEARCH.md#13-ethical-tech-colab-review-questions), [W6 note §5](../research/W6-LOCATION-COVERAGE.md#w6-community) (first pass, 2026-11-29); CL-077, CL-078.
 
 <a id="p11"></a>
 ## P11 — Discussion, limits, and review questions
@@ -258,6 +266,7 @@ Still unknown after the first literature tranche ([S7](../research/LITERATURE-TR
 | Provider edges | Should a provider's own announcement of an Anthropic agreement (CoreWeave) count as a sourced edge in F05 when the filings are silent? Should secondary statements be kept as unverified leads or dropped? | [W5 note §5](../research/W5-PROVIDER-PROFILES.md#w5-issues), `providers.html#provider-candidates` |
 | Location evidence | Is showing factors for evidenced states acceptable when no load share is known? Which evidence should come next: utility or interconnection filings for named sites, Fluidstack's disclosures, or Anthropic's later reports? | [W6 note §5](../research/W6-LOCATION-COVERAGE.md#w6-issues), `impacts.html#location-coverage` |
 | External lag estimates | Published estimates (Epoch 4 or 6 months, UK AISI 4–7, Mozilla 4.4, Helmcode 2–11) overlap the four-to-six-month frame. Should any enter the decision as a sensitivity, or stay context only? Should the two figures in the author's brief that later page updates overtook be noted in the brief? | [Tranche 02 §7](../research/LITERATURE-TRANCHE-02.md#lit02-issues) |
+| Community participation | F09 records statements about communities, not by them. Should the next step be public-comment records (utility-commission dockets for the named sites) or reviewer outreach? | [W6 note §6](../research/W6-LOCATION-COVERAGE.md#w6-issues), `impacts.html#community-evidence` |
 | Primary coding | The 2026 gap is covered by published aggregates; rubric `0.4.2` makes the saturated V2 reading report-only. Is the evidence-based definition of a non-flagship reference (a different model from the same vendor shown ahead by more than δ in another harness) the right one? | [Coding tranche §6.3](../research/PHASE1-CODING-PRO.md#ph1p-board-v2), [rubric change log](../research/WORKLOAD-RUBRICS.md#change-log) |
 | Demand | Is the successful-task own-price elasticity the right estimand? Should the scenarios add a capacity-constrained regime? | [W4 note](../research/W4-DEMAND-IDENTIFICATION.md#w4-review) |
 | Model | Are the indexed presets and the threshold explorer clear about what they are not? | [Data dictionary](../DATA-DICTIONARY.md), `rebound.html` |
@@ -297,6 +306,8 @@ The following references are stable **discovery records**, not claims of complet
 **v0.4 intake update, 2026-11-28:** Requested text intake complete; claim reconciliation pending. PDF retrieval waived by author; non-analytical demo shell authorized and revised specification/plan/backlog separately approved. Evidence cutoff stays 2026-11-27; analytical release is not approved.
 
 **v0.4 W1 update, 2026-11-28:** Text-based filing reconstruction: located passages and line locators for all initial company claims; 22 derived checks pass; CL-005 superseded by CL-020; new claims CL-020–CL-025; P02/P03/P05/P06/P09 revised. All company claims remain unverified pending origin authentication and financial review.
+
+**v0.4 F09 community evidence and milestone status, 2026-11-29:** A first community register of 13 quoted statements, each with its standing and no scores: Anthropic's ratepayer commitments and their scope (SRC-053, CL-077), and the prospectus's contest risks with the provider cohort's ratepayer terms (CL-078). F09 is live, so all nine figures now have a live view. P10 updated; M2 and M3 status recorded in the backlog.
 
 **v0.4 Literature tranche 02, 2026-11-29:** 23 statements from the author's open-model brief (SRC-048) were checked against their primary sources: 19 verified, 2 discrepancies (probably overtaken by page updates), 2 not captured. The checks yield published lag estimates (CL-073), benchmark-design effects (CL-074) and contested cost per task (CL-075). UKERC's rebound summary report was read in full (CL-076). P01, P04, P05 and P11 updated.
 
