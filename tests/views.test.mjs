@@ -137,8 +137,10 @@ test('published review snapshots match their recorded SHA-256 checksums', async 
 test('F03 renders every release pair from the derived data and keeps censored references and unevaluated clocks visible', async () => {
   const html = await read('docs/equivalency.html');
   const agent = parseCSV(await read('data/derived/agent-history-pairs.csv')).rows.filter((row) => row.variant === 'released-checkpoints');
-  const coding = parseCSV(await read('data/derived/coding-history-pairs.csv')).rows;
+  const coding = [...parseCSV(await read('data/derived/coding-history-pairs.csv')).rows, ...parseCSV(await read('data/derived/coding-pro-pairs.csv')).rows];
   assert.match(html, /id="release-pairs"/);
+  assert.match(html, /id="pro-pairs"/);
+  assert.match(html, /href="evidence\.html#cl-060"/);
   assert.match(html, /<a href="equivalency.html" data-site-link aria-current="page">Equivalency<\/a>/);
   assert.equal((html.match(/<tr data-status="/g) ?? []).length, agent.length + coding.length);
   const censored = [...agent, ...coding].filter((row) => row.confirmed_lag_days === '').length;

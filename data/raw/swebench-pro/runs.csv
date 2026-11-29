@@ -1,0 +1,17 @@
+run,bucket,official_file,model_recorded,call_limit,cost_limit_usd,reasoning_effort,run_date,trajectories,reports,resolved,flips_with_current_lists,official_tasks,official_resolved,official_extra_ids,agree,disagree,logged_cost_usd,tokens_sent,tokens_received
+claude-45haiku-10222025,yes,no,litellm_proxy/anthropic/claude-haiku-4-5,250,0,default,2025-10-22,729,726,298,0,,,,,,2707.44,1998348272,2585401
+claude-45sonnet-10132025,yes,yes,litellm_proxy/anthropic/claude-sonnet-4-5,85 (109); 250 (621),0,default,2025-10-13,730,726,330,0,730,319,0,719,11,8303.38,2049240980,1975780
+claude-4sonnet-10132025,yes,yes,litellm_proxy/anthropic/claude-sonnet-4-20250514,250,0,default,2025-10-13,563,553,248,0,562,240,0,554,8,4999.93,1215417684,1127118
+claude-opus-4-1-paper,yes,yes,litellm_proxy/anthropic/claude-4-sonnet-20250514,100,4,default,2025-10-13,730,643,155,0,663,162,228,650,13,2741.96,648044475,675352
+claude-sonnet-4-paper,yes,yes,litellm_proxy/anthropic/claude-opus-4-1-20250805,100,4,default,2025-10-13,637,610,120,0,663,166,0,554,109,2633.42,117265581,198239
+gemini-2-5-pro-preview-250-turns-debug-nov17,yes,no,litellm_proxy/gemini/gemini-2.5-pro-preview-06-05,250,0,default,2025-11-17,730,724,148,0,,,,,,1852.19,2286278768,2723441
+gemini-2-5-pro-preview-250-turns-debug-oct22,yes,no,litellm_proxy/gemini/gemini-2.5-pro-preview-06-05,250,0,default,2025-10-22,730,724,148,0,,,,,,1852.19,2286278768,2723441
+gemini-2-5-pro-preview-paper,yes,yes,litellm_proxy/gemini/gemini-2.5-pro-preview-06-05,100,2,default,2025-10-13,730,696,88,0,719,90,236,711,8,1165.39,516383690,1191186
+glm-4p5-10222025,yes,no,litellm_proxy/fireworks_ai/glm-4p5,250,0,default,2025-10-22,730,728,267,0,,,,,,0,1357999676,3147182
+gpt-4o-paper,yes,yes,litellm_proxy/openai/gpt-4o,100,4,default,2025-10-13,643,596,29,0,619,36,0,612,7,568.55,354264424,1202814
+gpt-5-250-turns-10132025,yes,yes,litellm_proxy/openai/gpt-5,250,0,high,2025-10-13,730,721,278,0,729,265,0,716,13,1320.78,2078052441,609730
+gpt-5-codex-debug-oct22,yes,no,litellm_proxy/openai/gpt-5-codex,250,0,default,2025-10-22,729,707,195,0,,,,,,4915.34,3584785257,45393
+gpt-5-high-paper,yes,no,litellm_proxy/openai/gpt-5,50,1,high,2025-10-13,730,707,180,0,,,,,,642.64,730406679,55882
+gptoss-paper,yes,yes,litellm_proxy/fireworks_ai/gpt-oss-120b,50,1,default,2025-10-13,728,702,107,0,728,118,0,717,11,588.65,621315252,8388
+kimi-k2-instruct-10132025,no,yes,,,,,,0,0,,,729,202,0,,,,,
+kimi-paper,yes,no,litellm_proxy/fireworks_ai/kimi-k2-instruct,50,1,default,2025-10-13,729,706,193,0,,,,,,0,878928728,773274
