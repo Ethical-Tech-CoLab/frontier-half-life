@@ -1,0 +1,21 @@
+# OpenHands Index SWE-bench results — pinned extract (SRC-040)
+
+- **Source:** `OpenHands/openhands-index-results` at commit `3015ac612e7196f428e6e8a3948965d32d9a3331` (2026-06-30, "Fix per-instance index costs"). The README states "MIT License"; the repository has no licence file.
+- **Retrieved:** 2026-11-29 from the GitHub tarball through the GitHub API. `tools/extract-openhands-index.mjs` reads it.
+- **Files:**
+  - `models.csv` has one row for each of the 34 models with SWE-bench results. Fields:
+    - the index's metadata: model, openness, release date, OpenHands version, parameter counts, and list prices per million tokens;
+    - the SWE-bench run's version and submission time;
+    - the published score and cost per instance;
+    - counts of instances, resolved instances and zero-cost instances;
+    - the SHA-256 of the per-instance file.
+  - `swe-bench-instances.csv` holds 17,000 rows, one per (model, instance), with resolved (1/0) and cost in USD as recorded.
+  - `MANIFEST.csv` holds checksums.
+- **Not kept:** the index's other task sets (SWT-bench, GAIA, commit0, SWE-bench multimodal). They are not in rubric `0.4.2`.
+- **Checks:** every model's per-instance resolved share reproduces its published score within 0.2 points (Gemini 3.1 Pro: 77.0 against 76.8).
+- **Observed:**
+  - **Versions vary.** OpenHands versions run from v1.8.3 (most January 2026 runs) to v1.28.0 (June 2026).
+  - **Dates.** Release dates are the index maintainers' entries; their guide requires a sourced quote.
+  - **Costs.** Costs are at each run's provider prices, which `models.csv` records as list prices. Three models have many zero-cost instances, so their total cost is understated: GLM-5 (95), Qwen3-Coder-Next (27) and Claude Sonnet 4.6 (22).
+  - **Saturation.** Claude Fable 5 resolves 95.8%, at the ceiling.
+- **Use:** a second harness for the contamination-flagged coding history (rubric T12), and cost per resolved instance (W2). See the [note](../../../research/PHASE1-CODING-OPENHANDS.md), `tools/evaluate-coding-openhands.mjs`, CL-065 and CL-066.
