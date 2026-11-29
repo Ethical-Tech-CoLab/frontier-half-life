@@ -1,4 +1,4 @@
-// SWE-Bench Pro benchmark clock from Scale's published leaderboard aggregates (SRC-037), under rubric 0.4.1.
+// SWE-Bench Pro benchmark clock from Scale's published leaderboard aggregates (SRC-037), under rubric 0.4.2.
 // Author decision 2026-11-29: the 2026 gap is captured with aggregates for now. Comparisons are unpaired from
 // the published 95% intervals (T1-T2), within one board, tab and harness at a time: V1 and V2 are never
 // mixed, nor are SWE-agent, mini-swe-agent, Claude Code and Codex rows. This is a separate reading from the
@@ -6,15 +6,18 @@
 // Run: node tools/evaluate-coding-pro-board.mjs [--check]
 import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
-import { margin, matchStatus, unpairedComparison, daysBetween, Z_ONE_SIDED_95, Z_TWO_SIDED_95 } from '../docs/assets/js/model/clocks.mjs';
-import { CUTOFF, RUBRIC, followUpEnd, summarize, csv, round } from './evaluate-coding-history.mjs';
+import { margin, matchStatus, unpairedComparison, daysBetween, isSaturated, Z_ONE_SIDED_95, Z_TWO_SIDED_95 } from '../docs/assets/js/model/clocks.mjs';
+import { CUTOFF, RUBRIC, followUpEnd, summarize, reportOnly, csv, round } from './evaluate-coding-history.mjs';
 
 const RAW = new URL('../data/raw/swebench-pro-leaderboard/', import.meta.url);
 export const TASKS = Object.freeze({ 'v1/public': 730, 'v2/full': 642, 'v2/hard': 51 });
 const REFERENCE_VENDORS = new Set(['Anthropic', 'OpenAI']);
-// Proposed for rubric 0.4.2, not applied to any label: a reference scoring at or above this share leaves too
-// little headroom for a non-inferiority margin to discriminate.
-export const SATURATION_FLAG = 90;
+// T12 (rubric 0.4.2): sets whose publisher reports likely training-time exposure are flagged like
+// contamination and are never the sole basis for dating a catch-up.
+export const EXPOSURE = Object.freeze({
+  'v2/full': 'publisher reports likely training-time exposure on the V2 public set (SRC-037)',
+  'v2/hard': 'publisher reports likely training-time exposure on the V2 public set (SRC-037)',
+});
 
 // Release dates (closed models) and weight dates (open models). Sources: SRC-032 (SWE-bench Bash Only
 // metadata), SRC-033 (τ²-bench submissions), SRC-034 (open-weight register), SRC-038 (this register's
@@ -35,10 +38,11 @@ export const REGISTER = Object.freeze({
   'Claude Opus 5': { display: 'Claude Opus 5', org: 'Anthropic', released: '2026-07-24', source: 'SRC-033' },
   'GPT 5.6 Sol': { display: 'GPT-5.6 Sol', org: 'OpenAI', released: '2026-07-09', source: 'SRC-033' },
   'Claude Haiku 4.5': { display: 'Claude Haiku 4.5', org: 'Anthropic', released: '2025-10-15', source: 'SRC-032' },
-  // Anthropic/OpenAI models seen only in harnesses with no open-weight row; no date is needed or sourced.
+  // Anthropic/OpenAI models seen only in harnesses with no open-weight row. A date is needed only for the
+  // T9 non-flagship check; an undated model cannot mark a reference non-flagship.
   'Claude Fable 5.1': { display: 'Claude Fable 5.1', org: 'Anthropic', released: null },
   'Claude Sonnet 5': { display: 'Claude Sonnet 5', org: 'Anthropic', released: null },
-  'GPT 6 Astra': { display: 'GPT-6 Astra', org: 'OpenAI', released: null },
+  'GPT 6 Astra': { display: 'GPT-6 Astra', org: 'OpenAI', released: '2026-09-04', source: 'SRC-038' },
   'GPT 5.6 Terra': { display: 'GPT-5.6 Terra', org: 'OpenAI', released: null },
   // Closed models from other vendors: never references (T9), never open candidates.
   'gemini-3-pro-preview': { display: 'Gemini 3 Pro (preview)', org: 'Google' },
@@ -99,8 +103,18 @@ export function groups(rows) {
   return [...out.values()];
 }
 
+// T9 (rubric 0.4.2): a reference is non-flagship when the same board and tab show a higher-scoring model
+// from the same vendor, released on or before it, run in another harness. Returns that model, or null.
+export function strongerElsewhere(f, setRows) {
+  const vendor = f.company;
+  const better = setRows.filter((row) => row.harness !== f.harness && row.company === vendor && !REGISTER[row.model_label]?.open
+    && REGISTER[row.model_label]?.released && REGISTER[row.model_label].released <= f.released && row.score > f.score)
+    .sort((a, b) => b.score - a.score)[0];
+  return better ? `${REGISTER[better.model_label].display} (${better.harness}, ${round(better.score * 100, 2)}%)` : null;
+}
+
 // T13: follow-up ends at the group's last posting date; { atStudyCutoff: true } gives the reading censored at T.
-export function evaluateGroup(group, { atStudyCutoff = false } = {}) {
+export function evaluateGroup(group, { atStudyCutoff = false, setRows = group.rows } = {}) {
   const n = TASKS[group.set];
   const delta = margin(n);
   const models = group.rows.map((row) => {
@@ -136,15 +150,16 @@ export function evaluateGroup(group, { atStudyCutoff = false } = {}) {
     return { f, rows, delta, end, censored: daysBetween(f.released, end),
       confirmed: describe(after.find((r) => r.confirmed)), nominal: describe(after.find((r) => r.nominal)),
       preexisting: rows.filter(({ o, confirmed }) => o.released && o.released <= f.released && confirmed).map(({ o }) => o.display),
-      saturated: f.score * 100 >= SATURATION_FLAG };
+      saturated: isSaturated(f.score), nonFlagship: strongerElsewhere(f, setRows), exposure: EXPOSURE[group.set] ?? '' };
   });
   return { ...group, n, delta, end, references, open, excluded: models.filter((m) => m.excluded), pairs };
 }
 
 export async function build() {
   const rows = await loadRows();
-  const results = groups(rows).map((g) => evaluateGroup(g));
-  const atCutoff = Object.fromEntries(groups(rows).map((g) => [g.key, evaluateGroup(g, { atStudyCutoff: true })]));
+  const setRows = (g) => rows.filter((row) => `${row.board}/${row.tab}` === g.set);
+  const results = groups(rows).map((g) => evaluateGroup(g, { setRows: setRows(g) }));
+  const atCutoff = Object.fromEntries(groups(rows).map((g) => [g.key, evaluateGroup(g, { atStudyCutoff: true, setRows: setRows(g) })]));
   const groupRows = results.map((g) => ({ group: g.key, tasks: g.n, delta: round(g.delta, 2), rows: g.rows.length,
     anthropic_openai_rows: g.rows.filter((r) => ['anthropic', 'openai'].includes(r.company) && !REGISTER[r.model_label].open).length,
     open_weight_rows: g.open.length, references: g.references.length, follow_up_end: g.end,
@@ -154,20 +169,22 @@ export async function build() {
     delta: round(p.delta, 2), confirmed_model: p.confirmed?.model ?? '', confirmed_released: p.confirmed?.released ?? '', confirmed_lag_days: p.confirmed?.lag ?? '',
     confirmed_diff: round(p.confirmed?.diff ?? null), confirmed_lower_bound: round(p.confirmed?.lower ?? null),
     nominal_model: p.nominal?.model ?? '', nominal_released: p.nominal?.released ?? '', nominal_lag_days: p.nominal?.lag ?? '',
-    status: p.confirmed ? 'confirmed match' : `not observed by ${p.end}`, censored_days: p.confirmed ? '' : p.censored,
+    status: reportOnly(p) ? `report only (${[p.saturated && 'saturated', p.nonFlagship && 'non-flagship'].filter(Boolean).join('; ')}): ${p.confirmed ? 'confirmed match' : `not observed by ${p.end}`}`
+      : p.confirmed ? 'confirmed match' : `not observed by ${p.end}`, censored_days: p.confirmed ? '' : p.censored,
     censored_days_at_study_cutoff: p.confirmed ? '' : daysBetween(p.f.released, CUTOFF), preexisting_matches: p.preexisting.join(';'),
-    saturation_flag: p.saturated ? `reference at or above ${SATURATION_FLAG}% (proposed 0.4.2 rule; not applied)` : '' })));
+    saturated: p.saturated, stronger_vendor_model_elsewhere: p.nonFlagship ?? '', exposure_flag: p.exposure })));
   const gapRows = results.filter((g) => g.references.length && g.open.length).flatMap((g) => g.pairs.flatMap((p) => p.rows.map(({ o, cmp, binomial, binomialConfirmed, status }) => ({
     group: g.key, reference: p.f.display, reference_released: p.f.released, reference_score_pct: round(p.f.score * 100, 2),
     open_model: o.display, open_released: o.released ?? '', timing: !o.released ? 'unknown' : o.released > p.end ? 'after follow-up end' : o.released > p.f.released ? 'after reference' : 'before reference',
     open_score_pct: round(o.score * 100, 2), diff_points: cmp ? round(cmp.diff * 100, 2) : '', lower_bound_points: cmp ? round(cmp.lower * 100, 2) : '', status,
     binomial_lower_bound_points: binomial ? round(binomial.lower * 100, 2) : '', binomial_status: binomial ? (binomialConfirmed ? 'confirmed match' : 'not confirmed') : '' }))));
   const summary = { rubric: RUBRIC, source: 'SRC-037', cutoff: CUTOFF,
-    status: 'Published aggregates, unpaired. Separate from the per-task V1 clock (CL-060). V2 public scores are near ceiling and the publisher reports likely training-time exposure.',
+    status: 'Published aggregates, unpaired. Separate from the per-task V1 clock (CL-060). Under rubric 0.4.2 saturated and non-flagship references are report-only, and V2 public results are exposure-flagged (never the sole basis).',
     groups: Object.fromEntries(evaluable.map((g) => [g.key, { tasks: g.n, delta_points: Math.round(g.delta * 100), follow_up_end: g.end,
       references: g.pairs.map((p) => p.f.display), confirmed: summarize(g.pairs, 'confirmed'), nominal: summarize(g.pairs, 'nominal'),
       confirmed_at_study_cutoff: summarize(atCutoff[g.key].pairs, 'confirmed'),
-      saturated_references: g.pairs.filter((p) => p.saturated).length }])),
+      saturated_references: g.pairs.filter((p) => p.saturated).length, non_flagship_references: g.pairs.filter((p) => p.nonFlagship).length,
+      exposure_flag: EXPOSURE[g.set] ?? '' }])),
     not_evaluable: Object.fromEntries(groupRows.filter((g) => g.evaluable !== 'yes').map((g) => [g.group, g.evaluable])),
     excluded_rows: Object.fromEntries(Object.entries(REGISTER).filter(([, m]) => m.excluded).map(([k, m]) => [k, m.excluded])) };
   return { summary, files: {

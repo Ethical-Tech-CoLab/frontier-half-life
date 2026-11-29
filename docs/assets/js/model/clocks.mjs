@@ -1,4 +1,4 @@
-// Release-pair clock statistics for rubric 0.4.1 (T1, T2, T11, T13, T14).
+// Release-pair clock statistics for rubric 0.4.2 (T1, T2, T9, T11, T12, T13, T14).
 // Pure functions shared by the Phase 1 tools and tests.
 export const DAYS_PER_MONTH = 30.44;
 export const Z_ONE_SIDED_95 = 1.6448536269514722;
@@ -32,6 +32,12 @@ export function matchStatus(comparison, delta) {
   if (delta === null) return { confirmed: false, nominal: false, reason: 'fewer than 80 tasks' };
   return { confirmed: comparison.lower >= -delta, nominal: comparison.diff >= -delta, reason: '' };
 }
+
+// T1 (rubric 0.4.2): a reference scoring at or above this share is report-only. Near the ceiling a
+// margin of a few points cannot separate models, so no match is declared and the reference stays out of
+// the T14 decision.
+export const SATURATION_CEILING = 0.9;
+export const isSaturated = (score) => Number.isFinite(score) && score >= SATURATION_CEILING;
 
 export const daysBetween = (from, to) => Math.round((Date.parse(to) - Date.parse(from)) / 86400000);
 

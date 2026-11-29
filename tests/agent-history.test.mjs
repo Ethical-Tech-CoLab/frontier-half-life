@@ -37,9 +37,9 @@ test('open models are dated by weights, and Qwen 3.8 Max is open only in its sen
   assert.deepEqual([toModel(qwen, PROTOCOLS.banking, { openFromSensitivity: true }).openWeight, toModel(qwen, PROTOCOLS.banking, { openFromSensitivity: true }).released], [true, '2026-08-12']);
 });
 
-test('rubric 0.4.1: follow-up ends at the source, labels need five references, and both censoring readings are kept', async () => {
+test('rubric 0.4.2 (follow-up rules from 0.4.1): follow-up ends at the source, labels need five references, and both censoring readings are kept', async () => {
   const { summary } = await build();
-  assert.equal(summary.rubric, '0.4.1');
+  assert.equal(summary.rubric, '0.4.2');
   assert.equal(summary.adopted.confirmed.t14_label, 'insufficient references');
   assert.equal(summary.banking.role, 'secondary');
   assert.equal(summary.banking.follow_up_end, '2026-08-03');

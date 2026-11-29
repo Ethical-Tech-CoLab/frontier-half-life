@@ -3,7 +3,7 @@
 | Field | Value |
 | --- | --- |
 | Initial author / coordinator | yorkerhodes3 |
-| Prepared | 2026-11-28 under rubric `0.4.0`; re-evaluated the same day under [`0.4.1`](WORKLOAD-RUBRICS.md#change-log) |
+| Prepared | 2026-11-28 under rubric `0.4.0`; re-evaluated the same day under `0.4.1`, and under [`0.4.2`](WORKLOAD-RUBRICS.md#change-log) on 2026-11-29: no reference is saturated or non-flagship, so nothing changed |
 | Status | **Contamination-flagged history (T12).** Not used to decide the four-to-six-month hypothesis; never the sole basis for dating a catch-up. Draft for review |
 | Data | [Pinned submissions](../data/raw/swebench-verified-bash-only/SOURCE.md) (48 mini-SWE-agent runs at `SWE-bench/experiments@40f164d`, SHA-256 in `MANIFEST.csv`) |
 | Reproduce | `node tools/evaluate-coding-history.mjs --check` (offline); refetch with `node tools/fetch-swebench-bash-only.mjs` |

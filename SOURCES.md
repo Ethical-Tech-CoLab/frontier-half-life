@@ -3,6 +3,12 @@
 **Initial author:** yorkerhodes3. **Research cutoff / access check:** 2026-11-27.
 **Status:** Discovery and access triage, not a completed literature review or authenticated financial dataset.
 
+<a id="author-decisions-2026-11-29b"></a>
+**Author decisions, 2026-11-29, second set (yorkerhodes3):**
+1. **Scale's figures can stay on Pages.** The factual fields from Scale's SWE-Bench Pro leaderboards and V2 blog (SRC-037) may be shown on the site with attribution. Page copies are still not committed.
+2. **Rubric `0.4.2` adopted as proposed:** saturation is report-only (T1), publisher-reported exposure is flagged like contamination (T12), and non-flagship references are kept out of the hypothesis decision (T9). The coordinator's operational definition of "flagship absent" is recorded in the [rubric change log](research/WORKLOAD-RUBRICS.md#change-log). Applying `0.4.2` changed no T14 label.
+3. **Next milestones.** The author directed work to continue with the next two milestones, M2 (research dossier and paper methods) and M3 (paired paper and dashboard baseline) ([PLAN §6](PLAN.md#6-milestones-and-dependencies)). The third-party ingestion order proposed in [the survey](research/THIRD-PARTY-RESULTS.md#tp-plan) is followed unless the author changes it.
+
 <a id="author-decisions-2026-11-29"></a>
 **Author decisions, 2026-11-29 (yorkerhodes3):**
 1. **Literature tranche 01 reviewed.** The author reported reviewing [LITERATURE-TRANCHE-01.md](research/LITERATURE-TRANCHE-01.md). CL-040–CL-051 are recorded `verified` with reviewer and date, as the financial review was. Here `verified` means the claim accurately reports what the supplied text says; it does not mean the finding is independently established. Confidence, classification and the other caveats are unchanged, and relayed figures remain relays. The coordinator inferred this scope from the review report; the author may narrow it.
@@ -491,7 +497,7 @@ These records support the [rubric selections](research/WORKLOAD-RUBRICS.md#selec
 
 - **Source:** `labs.scale.com/leaderboard/swe_bench_pro` (V1: Public and Private tabs), `labs.scale.com/leaderboard/swe_bench_pro_public_v2` (V2: Full and HARD tabs) and `labs.scale.com/blog/swe-bench-pro-v2` (2026-09-22).
 - **Local copy:** [data/raw/swebench-pro-leaderboard](data/raw/swebench-pro-leaderboard/SOURCE.md). It holds 61 rows of factual fields: label, harness, effort, score, 95% half-width and posting date. It also holds the blog's resolved counts, and the SHA-256 of each capture.
-- **Access:** Captured 2026-11-29 by GitHub Actions (`capture-web`, runs 46221791359 and 46221903680), because the build sandbox cannot resolve scale.com. robots.txt allows `/leaderboard`. Scale's Website Terms license use "for your own internal purposes", so no page copies are committed, and publication is raised for the author.
+- **Access:** Captured 2026-11-29 by GitHub Actions (`capture-web`, runs 46221791359 and 46221903680), because the build sandbox cannot resolve scale.com. robots.txt allows `/leaderboard`. Scale's Website Terms license use "for your own internal purposes", so no page copies are committed. The author decided on 2026-11-29 that the factual figures may stay on Pages ([decisions](#author-decisions-2026-11-29b)).
 - **Observed:**
   - The V1 board has been revised since the maintainers' per-task files (GPT-5 high: 41.78% on the board against 36.30% on GitHub). The last V1 SWE-agent rows were posted on 2026-01-27; the later 2026 V1 rows (April and July) used mini-swe-agent and include no open-weight model.
   - On V2, the flagship models ran only in their vendors' harnesses: Claude Code for Claude Opus 5 and Fable 5.1, Codex for GPT-6 Astra and GPT-5.6. Open models ran in mini-swe-agent.
@@ -512,6 +518,7 @@ These records support the [rubric selections](research/WORKLOAD-RUBRICS.md#selec
   - Muse Spark Open (weights 2026-10-15; "Muse Model License with limited commercial terms"): https://research.meta.ai/blog/muse-spark-open and https://pytorch.org/blog/muse-spark-open/
   - MiniMax-M2.1 (weights 2025-12-23): https://epoch.ai/models/minimax-m2-1
   - Gemma 3 (2025-03-12; release log 2025-03-10): https://aiwiki.ai/wiki/gemma
+  - GPT-6 Astra (limited preview 2026-09-03; general release 2026-09-04) and GPT-6.1 Sol (2026-09-29; GPT-6.1 Astra cancelled): https://en.wikipedia.org/wiki/GPT-6 and https://en.wikipedia.org/wiki/GPT-6.1, captured through GitHub Actions run 46224239481 on 2026-11-29
 - **Access:** Indexed search excerpts only; several are secondary sites. The other dates in the register come from SRC-032, SRC-033 and SRC-034.
 - **Use:** The `REGISTER` in `tools/evaluate-coding-pro-board.mjs`. Three open models have no sourced day-level weights date (Qwen3-235B-A22B, Llama 3.1 405B and Codestral 2405) and are "not comparable" (T11). Each scores more than 20 points below every reference.
 - **Limit:** To be confirmed against vendor pages before publication.

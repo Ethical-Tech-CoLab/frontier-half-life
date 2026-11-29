@@ -22,7 +22,10 @@ test('SWE-Bench Pro aggregate outputs are current and the pinned rows match thei
   }
   assert.deepEqual(Object.keys(summary.groups).sort(), ['v1/public/swe-agent', 'v2/full/mini-swe-agent']);
   for (const group of Object.values(summary.groups)) assert.equal(group.confirmed.t14_label, 'insufficient references');
-  assert.equal(summary.groups['v2/full/mini-swe-agent'].saturated_references, 2);
+  const v2 = summary.groups['v2/full/mini-swe-agent'];
+  assert.deepEqual([v2.saturated_references, v2.non_flagship_references, v2.confirmed.references, v2.confirmed.report_only_references], [2, 2, 0, 2]);
+  assert.match(v2.exposure_flag, /exposure/);
+  assert.equal(summary.groups['v1/public/swe-agent'].confirmed.references, 3);
 });
 
 test('labels give the harness: V1 "*" is mini-swe-agent, V2 names it; the blog counts parse despite dotted names', () => {

@@ -79,8 +79,7 @@ Items marked **decide** need an author answer before the related work continues.
 | Item | What to check | Where | Type |
 | --- | --- | --- | --- |
 | SWE-Bench Pro 2026 gap | **Decided 2026-11-29: aggregates for now.** Captured and evaluated: V1 SWE-agent rows show no match through 2026-01-27 (CL-061); V2 mini-swe-agent rows match two non-flagship references on a saturated, possibly exposed set (CL-062) | [Coding tranche §6](research/PHASE1-CODING-PRO.md#ph1p-board) | review |
-| Publishing Scale's figures | Scale's Website Terms license site use for internal purposes and claim its data compilation. Only factual fields with attribution are committed, with no page copies. Keep them on Pages, or cite them only in the paper text? | [Source record](data/raw/swebench-pro-leaderboard/SOURCE.md), [§6.4](research/PHASE1-CODING-PRO.md#ph1p-board-issues) | **decide** |
-| Rubric `0.4.2` proposals | Saturation rule (report only at 90%+), publisher-reported exposure treated like T12, non-flagship references outside the hypothesis decision | [Rubric change log](research/WORKLOAD-RUBRICS.md#change-log) | **decide** |
+| Non-flagship definition | Rubric `0.4.2` was adopted 2026-11-29. Confirm the coordinator's operational reading: a reference is non-flagship when the same source shows a stronger model from the same vendor in another uncapped harness. A tier-based reading would have changed the Verified-history label | [Rubric change log](research/WORKLOAD-RUBRICS.md#change-log) | review |
 | Third-party order of work | Approve, reorder or cut the proposed ingestion order, and which gaps would justify a scoped own-run proposal | [Survey §4–5](research/THIRD-PARTY-RESULTS.md#tp-plan) | **decide** |
 | Literature review scope | Confirm that the review verifies CL-040–CL-051 as accurately reported (not as true findings), or narrow it | [Decisions 2026-11-29](SOURCES.md#author-decisions-2026-11-29) | **decide** (confirm) |
 | Phase 1 clock tranches | Methods, interpretation choices and results of the primary coding, coding-history, agent and commercial-availability tranches; claims CL-052–CL-060 | [Primary coding](research/PHASE1-CODING-PRO.md), [coding history](research/PHASE1-CODING-HISTORY.md), [agents](research/PHASE1-AGENT-HISTORY.md), [availability](research/PHASE1-COMMERCIAL-AVAILABILITY.md) | review |
@@ -109,6 +108,7 @@ Items marked **decide** need an author answer before the related work continues.
 
 | ID | Work | Completed | PR |
 | --- | --- | --- | --- |
+| Rubric 0.4.2 | Adopted and applied to every Phase 1 clock; no label changed; V2 reading report-only; Scale figures stay on Pages | 2026-11-29 | #34 |
 | SWE-Bench Pro aggregates | Scale V1/V2 leaderboard aggregates captured through Actions (SRC-037), date register (SRC-038), unpaired clock per board, tab and harness (CL-061, CL-062), rubric `0.4.2` proposals | 2026-11-29 | #33 |
 | Review record and third-party direction | Literature tranche review recorded (CL-040–CL-051); own runs paused; third-party results survey (T-043); author review list | 2026-11-29 | #32 |
 | Phase 1 primary coding | SWE-Bench Pro per-task extract (SRC-036), uniform rescoring checked against the maintainers' files, paired benchmark clock (CL-060) | 2026-11-29 | #31 |

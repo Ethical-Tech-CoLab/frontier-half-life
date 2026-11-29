@@ -1,6 +1,6 @@
-group,reference,reference_released,reference_score_pct,delta,confirmed_model,confirmed_released,confirmed_lag_days,confirmed_diff,confirmed_lower_bound,nominal_model,nominal_released,nominal_lag_days,status,censored_days,censored_days_at_study_cutoff,preexisting_matches,saturation_flag
-v1/public/swe-agent,Claude Sonnet 4,2025-05-22,42.7,0.03,,,,,,,,,not observed by 2026-01-27,250,557,,
-v1/public/swe-agent,Claude Sonnet 4.5,2025-09-29,43.6,0.03,,,,,,,,,not observed by 2026-01-27,120,427,,
-v1/public/swe-agent,Claude Opus 4.5,2025-11-24,45.89,0.03,,,,,,,,,not observed by 2026-01-27,64,371,,
-v2/full/mini-swe-agent,Claude Sonnet 5.5,2026-09-28,95.79,0.03,Muse Spark Open,2026-10-15,17,-0.0077,-0.0239,Muse Spark Open,2026-10-15,17,confirmed match,,,Kimi K3;GLM-5.3,reference at or above 90% (proposed 0.4.2 rule; not applied)
-v2/full/mini-swe-agent,GPT-6.1 Sol,2026-09-29,96.11,0.03,Muse Spark Open,2026-10-15,16,-0.0109,-0.0268,Muse Spark Open,2026-10-15,16,confirmed match,,,Kimi K3;GLM-5.3,reference at or above 90% (proposed 0.4.2 rule; not applied)
+group,reference,reference_released,reference_score_pct,delta,confirmed_model,confirmed_released,confirmed_lag_days,confirmed_diff,confirmed_lower_bound,nominal_model,nominal_released,nominal_lag_days,status,censored_days,censored_days_at_study_cutoff,preexisting_matches,saturated,stronger_vendor_model_elsewhere,exposure_flag
+v1/public/swe-agent,Claude Sonnet 4,2025-05-22,42.7,0.03,,,,,,,,,not observed by 2026-01-27,250,557,,false,,
+v1/public/swe-agent,Claude Sonnet 4.5,2025-09-29,43.6,0.03,,,,,,,,,not observed by 2026-01-27,120,427,,false,,
+v1/public/swe-agent,Claude Opus 4.5,2025-11-24,45.89,0.03,,,,,,,,,not observed by 2026-01-27,64,371,,false,,
+v2/full/mini-swe-agent,Claude Sonnet 5.5,2026-09-28,95.79,0.03,Muse Spark Open,2026-10-15,17,-0.0077,-0.0239,Muse Spark Open,2026-10-15,17,report only (saturated; non-flagship): confirmed match,,,Kimi K3;GLM-5.3,true,"Claude Opus 5 (claude-code, 99.4%)",publisher reports likely training-time exposure on the V2 public set (SRC-037)
+v2/full/mini-swe-agent,GPT-6.1 Sol,2026-09-29,96.11,0.03,Muse Spark Open,2026-10-15,16,-0.0109,-0.0268,Muse Spark Open,2026-10-15,16,report only (saturated; non-flagship): confirmed match,,,Kimi K3;GLM-5.3,true,"GPT-6 Astra (codex, 96.9%)",publisher reports likely training-time exposure on the V2 public set (SRC-037)

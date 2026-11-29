@@ -3,8 +3,8 @@
 | Field | Value |
 | --- | --- |
 | Initial author / coordinator | yorkerhodes3 |
-| Prepared | 2026-11-29 under rubric [`0.4.1`](WORKLOAD-RUBRICS.md#change-log); §6 added the same day after the author chose to capture the 2026 gap with aggregates |
-| Status | **Benchmark clock, paired by task (§1–5).** Two frontier references, no open-weight match by 2025-10-22, when the per-task data end: label "insufficient references". **Published aggregates (§6),** unpaired. On V1 SWE-agent rows, no match through 2026-01-27. On V2 mini-swe-agent rows, open models match two non-flagship 2026 references, but the scores are saturated. Every set reads "insufficient references". Draft for review |
+| Prepared | 2026-11-29 under rubric `0.4.1`; §6 added the same day after the author chose to capture the 2026 gap with aggregates; re-evaluated under [`0.4.2`](WORKLOAD-RUBRICS.md#change-log) the same day (§6.3 becomes report-only; no label changed) |
+| Status | **Benchmark clock, paired by task (§1–5).** Two frontier references, no open-weight match by 2025-10-22, when the per-task data end: label "insufficient references". **Published aggregates (§6),** unpaired. On V1 SWE-agent rows, no match through 2026-01-27. On V2 mini-swe-agent rows, open models match two 2026 references, but under rubric `0.4.2` both are report-only (saturated and non-flagship) and the set is exposure-flagged. Every set reads "insufficient references". Draft for review |
 | Data | [Pinned extract](../data/raw/swebench-pro/SOURCE.md) (SRC-036): every per-task test report in the maintainers' public bucket, rescored with the official rule; the maintainers' nine GitHub files kept alongside; SHA-256 checksums in `MANIFEST.csv` |
 | Reproduce | `node tools/evaluate-coding-pro.mjs --check` and `node tools/evaluate-coding-pro-board.mjs --check` (offline). Refetch: run the `fetch-swebench-pro` workflow, then `node tools/score-swebench-pro.mjs --fetch <dir> --hf <dir>`; for the boards, run `capture-web`, then `node tools/extract-scale-leaderboard.mjs --capture <dir>` |
 | Outputs | Per-task: [models](../data/derived/coding-pro-models.csv) · [pairs](../data/derived/coding-pro-pairs.csv) · [gaps](../data/derived/coding-pro-gaps.csv) · [summary](../data/derived/coding-pro-summary.json). Aggregates: [groups](../data/derived/coding-pro-board-groups.csv) · [pairs](../data/derived/coding-pro-board-pairs.csv) · [gaps](../data/derived/coding-pro-board-gaps.csv) · [summary](../data/derived/coding-pro-board-summary.json) |
@@ -61,7 +61,7 @@ A second workflow step read the Hugging Face dataset's full history. This gives 
 
 Kimi K2 Instruct trails Claude Sonnet 4 by 15.0 points (lower bound −18.4, maintainers' scorer, 561 common tasks). Released before Claude Sonnet 4.5, GLM-4.5 and Kimi K2 trail it by 8.6 and 16.0 points, so neither is a pre-existing match.
 
-| Summary | Matches / references | Kaplan–Meier median | T14 label (`0.4.1`) |
+| Summary | Matches / references | Kaplan–Meier median | T14 label (`0.4.2`) |
 | --- | --- | --- | --- |
 | Confirmed match (primary) | 0 / 2 | not reached | insufficient references |
 | Maintainers' files where both sides have them | 0 / 2 | not reached | insufficient references |
@@ -103,7 +103,7 @@ On 2026-11-29 the author chose to cover the 2026 gap with Scale's published aggr
 
 **Data.** Scale's V1 and V2 leaderboard pages and the V2 blog were captured through GitHub Actions. Their embedded rows were pinned as factual fields ([source record](../data/raw/swebench-pro-leaderboard/SOURCE.md), SRC-037). Release and weight dates come from pinned sources, or from a new register of indexed excerpts (SRC-038).
 
-**Rules.** These follow rubric `0.4.1`, applied to aggregates:
+**Rules.** These follow rubric `0.4.2`, applied to aggregates:
 - **One group at a time.** Comparisons stay within one board, tab and harness. V1 and V2 are never mixed, nor are SWE-agent, mini-swe-agent, Claude Code and Codex rows.
 - **Unpaired.** Comparisons use the published 95% intervals (T2). A sensitivity with binomial standard errors gives the same status for every pair.
 - **Separate from §3.** The board was revised after the per-task files, so it is a different scorer from the per-task clock.
@@ -144,10 +144,12 @@ This agrees with the per-task reading (§3). It extends follow-up by three month
 
 MiniMax M3.1 Flash (2026-10-23, 96.6%) also matches both references. Inkling 2 Small (97.7%) would too, but its weights came on 2026-11-12, after the group's last posting (2026-11-06), so it falls outside follow-up. Inkling (89.9%) does not. Claude Haiku 5.5 (87.2%) is not a reference, because it scored below the earlier Sonnet 5.5.
 
-By the rubric's letter, both references have a confirmed match within about two and a half weeks, and two open models already matched them before release (pre-existing matches, T11). With two references the label is "insufficient references" (CL-062). Three facts limit what this reading means:
-1. **Saturation.** Every score in this group lies between 87.2% and 99.2%. With little headroom left, a three-point margin no longer separates models. The rubric has no ceiling rule; one is proposed below.
-2. **Exposure.** Scale's own V2 blog reports a large public-versus-private gap: Claude Opus 5 resolves 638/642 public tasks but 222/272 private ones. It names training-time exposure to the public repositories as the more plausible cause. Like the Verified history, V2 public scores may partly measure exposure.
-3. **The references are not the flagships.** Anthropic's and OpenAI's flagships ran only in their own harnesses: Claude Opus 5 at 99.4% and Claude Fable 5.1 in Claude Code; GPT-6 Astra in Codex. Claude Opus 5.5 (2026-09-22) is not on the board. The same-harness references here are Claude Sonnet 5.5 and GPT-6.1 Sol. T9 says "flagship"; the tranches have used "best Anthropic or OpenAI model so far in the harness", and here the two differ.
+The comparison test is met for both references within about two and a half weeks, and two open models already matched them before release (pre-existing matches, T11). **Under rubric `0.4.2` (adopted 2026-11-29) neither reference counts toward the decision.** Three rules apply:
+1. **Saturation (T1).** Both references score above 90%, and every score in this group lies between 87.2% and 99.2%. With little headroom left, a three-point margin no longer separates models, so the pairs are report-only.
+2. **Non-flagship references (T9).** Each vendor has a higher-scoring model, released earlier, that ran in its own harness: Claude Opus 5 (2026-07-24) at 99.4% in Claude Code, and GPT-6 Astra (2026-09-04) at 96.9% in Codex. Claude Opus 5.5 (2026-09-22) is not on the board.
+3. **Exposure (T12).** Scale's own V2 blog reports a large public-versus-private gap: Claude Opus 5 resolves 638/642 public tasks but 222/272 private ones. It names training-time exposure to the public repositories as the more plausible cause. V2 public results are therefore exposure-flagged and never the sole basis, like the Verified history.
+
+The group reads "insufficient references", with no reference counted and two report-only (CL-062).
 
 **HARD-51 (report only).** On the 51 tasks Scale selected to separate frontier models, the mini-swe-agent scores are:
 - open models: Kimi K3 88.2%, Inkling 2 Small 86.3%, MiniMax M3.1 Flash 84.3%, GLM-5.3 84.3%, Muse Spark Open 82.35% and Inkling 56.9%;
@@ -160,11 +162,6 @@ With fewer than 80 tasks, no match can be declared.
 <a id="ph1p-board-issues"></a>
 ### 6.4 Issues raised for the author
 
-1. **Publishing Scale's figures.** Scale's Website Terms license use of the site for internal purposes and assert ownership of its data compilation. Only factual fields with attribution are committed, and no page copies. Should these figures appear on Pages, or only be cited in the paper text?
-2. **Proposed for rubric `0.4.2` (not adopted):**
-   - A **saturation rule**: when the reference scores 90% or more, report only.
-   - Treat **publisher-reported exposure** like contamination under T12: flagged, never the sole basis.
-   - When the vendors' flagships are absent from a harness, label the best same-harness Anthropic or OpenAI model a **non-flagship reference**, and keep it out of the four-to-six-month decision.
-
-   Under these rules, §6.3 would be report-only. No label changes either way, because every group has fewer than five references.
+1. **Publishing Scale's figures — decided 2026-11-29:** the factual figures may stay on Pages ([decisions](../SOURCES.md#author-decisions-2026-11-29b)). Page copies are still not committed.
+2. **Rubric `0.4.2` — adopted 2026-11-29 as proposed:** saturation (T1), exposure (T12) and non-flagship references (T9). The operational definition of "flagship absent" is in the [rubric change log](WORKLOAD-RUBRICS.md#change-log). No T14 label changed.
 3. **Per-task V2 results.** Only per-task results on the HARD subset or the private set could discriminate between models. Neither is published. The request to the maintainers stays open for later.

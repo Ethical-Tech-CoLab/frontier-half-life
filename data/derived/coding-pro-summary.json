@@ -1,5 +1,5 @@
 {
-  "rubric": "0.4.1",
+  "rubric": "0.4.2",
   "task_set": "SWE-Bench Pro public set V1 (731 tasks), standard configuration (250-call limit, uncapped cost), SWE-agent",
   "source": "SRC-036",
   "cutoff": "2026-11-30",
@@ -17,7 +17,8 @@
     "ci_lower_months": null,
     "ci_upper_months": "not reached",
     "within_6_months": 0,
-    "t14_label": "insufficient references"
+    "t14_label": "insufficient references",
+    "report_only_references": 0
   },
   "nominal": {
     "events": 0,
@@ -27,7 +28,8 @@
     "ci_lower_months": null,
     "ci_upper_months": "not reached",
     "within_6_months": 0,
-    "t14_label": "insufficient references"
+    "t14_label": "insufficient references",
+    "report_only_references": 0
   },
   "confirmed_at_study_cutoff": {
     "events": 0,
@@ -37,7 +39,8 @@
     "ci_lower_months": null,
     "ci_upper_months": "not reached",
     "within_6_months": 0,
-    "t14_label": "insufficient references"
+    "t14_label": "insufficient references",
+    "report_only_references": 0
   },
   "sensitivities": {
     "official_files_first": {
@@ -48,7 +51,8 @@
       "ci_lower_months": null,
       "ci_upper_months": "not reached",
       "within_6_months": 0,
-      "t14_label": "insufficient references"
+      "t14_label": "insufficient references",
+      "report_only_references": 0
     },
     "v2_tasks_only": {
       "events": 0,
@@ -58,7 +62,8 @@
       "ci_lower_months": null,
       "ci_upper_months": "not reached",
       "within_6_months": 0,
-      "t14_label": "insufficient references"
+      "t14_label": "insufficient references",
+      "report_only_references": 0
     }
   },
   "excluded_published_rows": {
