@@ -40,11 +40,12 @@ const PROFILE_COLUMNS = [['anthropic_edge'], ['capacity_active', 'capacity_contr
 const FIELD_LABEL = Object.fromEntries(PROFILE_FIELDS);
 
 function profileValue(row) {
-  if (PROFILE_MISSING.includes(row.status)) return `<span class="cell-state">${PROFILE_STATUS[row.status]}</span>`;
+  const note = row.note ? `<span class="caption">${escape(row.note)}</span>` : '';
+  if (PROFILE_MISSING.includes(row.status)) return `<span class="cell-state">${row.field === 'anthropic_edge' && row.status === 'not-disclosed' ? 'None found' : PROFILE_STATUS[row.status]}</span>${note}`;
   const source = row.source.startsWith('CL-') ? siteLink(`evidence.html#${row.source.toLowerCase()}`, row.source)
     : row.source.startsWith('SRC-') ? docLink(`SOURCES.md#${row.source.toLowerCase()}`, row.source)
       : `<a href="${escape(row.source)}" rel="noopener">source ↗</a>`;
-  return `${escape(row.value)} <span class="caption">${PROFILE_STATUS[row.status]} · ${row.as_of} · ${source}</span>`;
+  return `${escape(row.value)} <span class="caption">${PROFILE_STATUS[row.status]} · ${row.as_of} · ${source}</span>${note}`;
 }
 
 function profileCell(rows, fields) {
@@ -89,11 +90,10 @@ export function providersBody(reviewStrip) {
   const value = (id, period, filing = FINAL) => fact(facts, id, period, filing).value;
   const aggA1 = value('AGG-OBLIGATIONS', 'as of and subsequent to 2026-09-30', A1);
   const subsequentDelta = (num(value('OBL-SUBSEQUENT', 'after 2026-09-30')) - num(value('OBL-SUBSEQUENT', 'after 2026-09-30', A1))).toFixed(1);
-  const lambda = value('C-LAMBDA', 'terms into 2034');
   const nscale = value('C-NSCALE', 'terms into 2033');
   return `<main id="main" class="wrap" tabindex="-1" data-research-content>
     ${intro('Providers and commitments / F05', 'Commitments are not', 'one number.',
-    `The final prospectus states about $${aggregate.value}B of compute and infrastructure commitments. That total mixes fixed tables, leases not yet commenced and post-quarter deals; it excludes variable arrangements; and about a fifth of it can be terminated or depends on conditions. Every value here is located in the filing text; the claims it supports were verified by the financial reviewer on 2026-11-28.`,
+    `The final prospectus states about $${aggregate.value}B of compute and infrastructure commitments. That total mixes fixed tables, leases not yet commenced and post-quarter deals; it excludes variable arrangements; and about a fifth of it can be terminated or depends on conditions. Every commitment value is located in the filing text, and the claims it supports were verified by the financial reviewer on 2026-11-28. The provider profiles below are company announcements and registry counts, not yet reviewed.`,
     'Filing captures through 2026-11-25 · Verified 2026-11-28 · No summed exposure across instruments')}
     ${reviewStrip}
     <section class="section" id="commitment-exposure" aria-labelledby="exposure-title">

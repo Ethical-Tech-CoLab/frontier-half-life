@@ -22,6 +22,7 @@ test('the validator rejects gaps, duplicates, unsupported values and registry mi
     captures: parseCSV(await read('data/raw/provider-disclosures/captures.csv')).rows,
     claims: new Set(parseCSV(await read('CLAIM-LEDGER.csv')).rows.map((row) => row.claim_id)),
     hosts: parseCSV(await read('data/derived/commercial-availability-hosts.csv')).rows,
+    filingValues: new Set(parseCSV(await read('data/extracted/w1-filing-facts.csv')).rows.map((row) => row.value.replace(/,/g, ''))),
   };
   assert.deepEqual(validate(rows, context), []);
   const edit = (provider, field, change) => rows.map((row) => (row.provider === provider && row.field === field ? { ...row, ...change } : row));
@@ -31,5 +32,7 @@ test('the validator rejects gaps, duplicates, unsupported values and registry mi
   assert.match(validate(edit('Crusoe', 'financing', { evidence: '' }), context).join(), /evidence quote missing/);
   assert.match(validate(edit('Crusoe', 'financing', { source: 'https://data.sec.gov/submissions/CIK0001769628.json' }), context).join(), /not a successful capture/);
   assert.match(validate(edit('Nebius', 'open_model_hosting', { value: '7 of 7 open candidates listed' }), context).join(), /registry count is 4 of 7/);
+  assert.match(validate(edit('CoreWeave', 'open_model_hosting', { value: '0 of 7 open candidates listed' }), context).join(), /registry count is 1 of 7/, 'CoreWeave hosts through its W&B Inference group');
   assert.match(validate(edit('Lambda', 'anthropic_edge', { source: 'CL-999' }), context).join(), /ledger claim/);
+  assert.match(validate(edit('Lambda', 'anthropic_edge', { value: 'About $42.3B of commitments' }), context).join(), /\$42\.3B is not an extracted filing value/);
 });

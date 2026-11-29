@@ -36,9 +36,13 @@ test('named arrangements are never totalled and research candidates keep unknown
   const rows = [...candidates.matchAll(/<tr><th scope="row">([^<]+)<\/th>/g)].map((match) => match[1]);
   assert.deepEqual(rows, ['CoreWeave', 'Nebius', 'Lambda', 'Crusoe', 'Together AI', 'Fireworks AI', 'Baseten']);
   const register = parseCSV(await read('data/extracted/w5-provider-profiles.csv')).rows;
-  for (const [status, label] of [['not-disclosed', 'Not disclosed'], ['awaiting-filing', 'Awaiting filing text']]) {
-    assert.equal((candidates.match(new RegExp(`<span class="cell-state">${label}</span>`, 'g')) || []).length, register.filter((row) => row.status === status).length, label);
+  const edge = (row) => row.field === 'anthropic_edge';
+  for (const [label, expected] of [['None found', register.filter((row) => edge(row) && row.status === 'not-disclosed').length],
+    ['Not disclosed', register.filter((row) => !edge(row) && row.status === 'not-disclosed').length],
+    ['Awaiting filing text', register.filter((row) => row.status === 'awaiting-filing').length]]) {
+    assert.equal((candidates.match(new RegExp(`<span class="cell-state">${label}</span>`, 'g')) || []).length, expected, label);
   }
+  assert.equal((candidates.match(/absence is not evidence of no relationship/g) || []).length, 4, 'unfound relationships keep the FR-08 caveat');
   assert.equal((candidates.match(/<td>/g) || []).length, 7 * 7, 'seven providers by seven columns');
   assert.match(candidates, /Filed · 2026-11-10 · <a href="evidence\.html#cl-023" data-site-link>CL-023<\/a>/);
   assert.match(candidates, /Company-announced · 2026-04-10/);

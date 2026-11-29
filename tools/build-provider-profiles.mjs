@@ -32,6 +32,12 @@ export const FIELDS = Object.freeze([
   ['utilization', 'Utilization'],
 ]);
 
+// Host groups in data/derived/commercial-availability-hosts.csv that belong to each provider.
+export const HOST_GROUPS = Object.freeze({
+  CoreWeave: ['CoreWeave (W&B Inference)'], Nebius: ['Nebius'], Lambda: [], Crusoe: [],
+  'Together AI': ['Together AI'], 'Fireworks AI': ['Fireworks AI'], Baseten: ['Baseten'],
+});
+
 // Statuses with a value, and statuses that record why there is none.
 export const VALUED = Object.freeze(['filed', 'company-announced', 'registry', 'lead-unverified']);
 export const MISSING = Object.freeze(['awaiting-filing', 'not-disclosed']);
@@ -42,7 +48,7 @@ export async function loadProfiles() {
   return parseCSV(await read('data/extracted/w5-provider-profiles.csv')).rows;
 }
 
-export function validate(rows, { captures, claims, hosts }) {
+export function validate(rows, { captures, claims, hosts, filingValues }) {
   const problems = [];
   const names = PROVIDERS.map((p) => p.name);
   const fields = FIELDS.map(([id]) => id);
@@ -64,9 +70,13 @@ export function validate(rows, { captures, claims, hosts }) {
       if (!capture || capture.http_status !== '200') problems.push(`${id}: source is not a successful capture`);
       if (!row.evidence) problems.push(`${id}: evidence quote missing`);
     }
-    if (row.status === 'filed' && !claims.has(row.source)) problems.push(`${id}: filed source must be a ledger claim`);
+    if (row.status === 'filed') {
+      if (!claims.has(row.source)) problems.push(`${id}: filed source must be a ledger claim`);
+      for (const [, amount] of row.value.matchAll(/\$(\d+(?:\.\d+)?)B/g)) if (!filingValues.has(amount)) problems.push(`${id}: $${amount}B is not an extracted filing value`);
+    }
     if (row.status === 'registry') {
-      const listed = new Set(hosts.filter((h) => h.host === row.provider).map((h) => h.model)).size;
+      const groups = HOST_GROUPS[row.provider] ?? [];
+      const listed = new Set(hosts.filter((h) => groups.includes(h.host)).map((h) => h.model)).size;
       const total = new Set(hosts.map((h) => h.model)).size;
       if (row.value !== `${listed} of ${total} open candidates listed`) problems.push(`${id}: registry count is ${listed} of ${total}`);
     }
@@ -79,7 +89,8 @@ export async function build() {
   const captures = parseCSV(await read('data/raw/provider-disclosures/captures.csv')).rows;
   const claims = new Set(parseCSV(await read('CLAIM-LEDGER.csv')).rows.map((row) => row.claim_id));
   const hosts = parseCSV(await read('data/derived/commercial-availability-hosts.csv')).rows;
-  const problems = validate(rows, { captures, claims, hosts });
+  const filingValues = new Set(parseCSV(await read('data/extracted/w1-filing-facts.csv')).rows.map((row) => row.value.replace(/,/g, '')));
+  const problems = validate(rows, { captures, claims, hosts, filingValues });
   if (problems.length) throw new Error(`provider register invalid:\n${problems.join('\n')}`);
   const count = (list, status) => list.filter((row) => row.status === status).length;
   const statuses = [...VALUED, ...MISSING];

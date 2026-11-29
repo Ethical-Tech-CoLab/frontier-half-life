@@ -571,7 +571,7 @@ These records support the [rubric selections](research/WORKLOAD-RUBRICS.md#selec
   - 52 data centers, 1.7+ GW of active power and 4.6+ GW of contracted power.
   - A 240 MW deployment planned in Navi Mumbai.
 - **Limit:** Company announcements, not audited filings. The page's capacity figures carry no as-of date.
-- **Feeds:** CL-067, CL-068; [W5 note](research/W5-PROVIDER-PROFILES.md).
+- **Feeds:** CL-067, CL-068, CL-069; [W5 note](research/W5-PROVIDER-PROFILES.md).
 
 <a id="src-042"></a>
 ## SRC-042 — Nebius Q3 2026 results, shareholder letter and Citi facility (captured)
@@ -594,7 +594,7 @@ These records support the [rubric selections](research/WORKLOAD-RUBRICS.md#selec
   - A $3.5B, 364-day senior secured facility from Citi.
   - Anthropic is not named.
 - **Limit:** Unaudited, consolidated results, including Avride and TripleTen. The 20-F has not been retrieved.
-- **Feeds:** CL-067, CL-068.
+- **Feeds:** CL-067, CL-068, CL-069.
 
 <a id="src-043"></a>
 ## SRC-043 — Lambda releases (captured)
@@ -608,7 +608,7 @@ These records support the [rubric selections](research/WORKLOAD-RUBRICS.md#selec
   - Closed-loop cooling and ratepayer commitments at both sites.
   - Neither capacity nor utilization is given, and Anthropic is not named.
 - **Limit:** Company announcements. The "two hyperscale customers" are not named.
-- **Feeds:** CL-068; W6/P10 community evidence.
+- **Feeds:** CL-067, CL-068, CL-069; W6/P10 community evidence.
 
 <a id="src-044"></a>
 ## SRC-044 — Crusoe releases (captured)
@@ -622,7 +622,7 @@ These records support the [rubric selections](research/WORKLOAD-RUBRICS.md#selec
   - Developer of Google's Armstrong County campus, connected to adjacent wind farms.
   - A Wyoming site acquired by Google.
 - **Limit:** Company announcements. "Gross" and "total contracted value" are not defined.
-- **Feeds:** CL-068.
+- **Feeds:** CL-067, CL-068, CL-069.
 
 <a id="src-045"></a>
 ## SRC-045 — Together AI, Fireworks AI and Baseten sites (captured; no disclosures found)
@@ -631,7 +631,7 @@ These records support the [rubric selections](research/WORKLOAD-RUBRICS.md#selec
 - **Access:** `capture-web`, 2026-11-29.
 - **Observed:** No capacity, financial, utilization or Anthropic-relationship disclosure in the captured pages. Wikipedia has no articles on these companies.
 - **Use:** Records the search behind the `not-disclosed` fields. Hosting comes from SRC-035.
-- **Feeds:** CL-069.
+- **Feeds:** CL-067, CL-069.
 
 ## Remaining source streams
 
