@@ -110,7 +110,7 @@ Items marked **decide** need an author answer before the related work continues.
 
 | ID | Work | Completed | PR |
 | --- | --- | --- | --- |
-| T-016 (first pass) | W5 provider profiles: seven candidates × ten fields with status, date and source (SRC-041 to SRC-045; CL-067 to CL-069); F05 profiles | 2026-11-29 | #37 |
+| T-016 (first pass) | W5 provider profiles: seven candidates × ten fields with status, date and source (SRC-041 to SRC-045; CL-067 to CL-069); F05 profiles | 2026-11-29 | #38 |
 | OpenHands Index | SWE-bench Verified per-instance results in the OpenHands agent (SRC-040): flagged history with five references (CL-065), cost per resolved instance (CL-066) | 2026-11-29 | #36 |
 | Terminal-Bench 2.0 | Per-trial tranche (SRC-039), secondary agent clock (CL-063) and cost per success (CL-064); `0.4.2` non-flagship δ clarification | 2026-11-29 | #35 |
 | Rubric 0.4.2 | Adopted and applied to every Phase 1 clock; no label changed; V2 reading report-only; Scale figures stay on Pages | 2026-11-29 | #34 |
