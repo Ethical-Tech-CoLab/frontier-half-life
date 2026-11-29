@@ -10,17 +10,20 @@ Actions (.github/workflows/fetch-swebench-pro.yml). Python is used only because 
 Run: python tools/fetch-swebench-pro-dataset.py --out DIR
 """
 import argparse
+import csv
 import hashlib
 import io
 import json
 import os
+import sys
 import urllib.request
 
 import pyarrow.parquet as pq
 
 API = "https://huggingface.co/api/datasets/ScaleAI/SWE-bench_Pro"
 RESOLVE = "https://huggingface.co/datasets/ScaleAI/SWE-bench_Pro/resolve"
-DATA_SUFFIXES = (".parquet", ".jsonl", ".json", ".csv")
+DATA_SUFFIXES = (".parquet", ".jsonl", ".csv")
+csv.field_size_limit(sys.maxsize)
 
 
 def get(url, raw=False):
@@ -47,6 +50,8 @@ def rows(body, path):
         return table.to_pylist()
     if path.endswith(".jsonl"):
         return [json.loads(line) for line in body.decode().splitlines() if line.strip()]
+    if path.endswith(".csv"):
+        return list(csv.DictReader(io.StringIO(body.decode("utf-8"))))
     return None
 
 
@@ -63,10 +68,20 @@ def main():
     history = []
     seen = {}
     refs = get(f"{API}/refs")
-    for commit in commits():
+    listed = commits()
+    known = {commit["id"] for commit in listed}
+    for tag in refs.get("tags", []):
+        if tag["targetCommit"] not in known:
+            listed.append({"id": tag["targetCommit"], "date": None, "title": f"tag {tag['name']} (not on main)"})
+    readmes = {}
+    for commit in listed:
         sha = commit["id"]
         tree = get(f"{API}/tree/{sha}?recursive=true")
         files = []
+        readme = next((entry for entry in tree if entry.get("path") == "README.md"), None)
+        if readme and readme["oid"] not in readmes:
+            text = get(f"{RESOLVE}/{sha}/README.md", raw=True).decode("utf-8")
+            readmes[readme["oid"]] = text.split("\n---", 1)[0] if text.startswith("---") else ""
         for entry in tree:
             path = entry.get("path", "")
             if entry.get("type") != "file" or not path.endswith(DATA_SUFFIXES):
@@ -84,10 +99,10 @@ def main():
                             handle.write(json.dumps(lists(row), default=str) + "\n")
                 seen[oid] = {"sha256": digest, "bytes": len(body), "rows": len(parsed) if parsed else None, "lists": kept}
             files.append({"path": path, "oid": oid, **seen[oid]})
-        history.append({"commit": sha, "date": commit.get("date"), "title": commit.get("title"), "files": files})
+        history.append({"commit": sha, "date": commit.get("date"), "title": commit.get("title"), "readme_oid": readme and readme["oid"], "files": files})
         print(sha[:10], commit.get("date"), commit.get("title"), len(files), "data files")
     with open(os.path.join(out, "history.json"), "w") as handle:
-        json.dump({"refs": refs, "commits": history}, handle, indent=1)
+        json.dump({"refs": refs, "readme_front_matter": readmes, "commits": history}, handle, indent=1)
 
 
 if __name__ == "__main__":
