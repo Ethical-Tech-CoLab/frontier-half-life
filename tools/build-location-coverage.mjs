@@ -12,6 +12,9 @@ const read = (path) => readFile(resolve(root, path), 'utf8');
 export const LEVELS = Object.freeze(['site', 'county', 'state', 'country', 'none']);
 export const LB_TO_KG = 0.45359237;
 const round = (value, digits = 1) => Number(value.toFixed(digits));
+const normalize = (text) => text.replace(/[’‘]/g, "'").replace(/\s+/g, ' ').trim();
+// Codes in eGRID's state table that are not states.
+export const NON_STATES = Object.freeze(['U.S.', 'DC', 'PR']);
 
 export function validate(rows, { captures, claims, states, filing }) {
   const problems = [];
@@ -21,16 +24,21 @@ export function validate(rows, { captures, claims, states, filing }) {
     if (!['filed', 'company-announced'].includes(row.basis)) problems.push(`${id}: unknown basis ${row.basis}`);
     if (!claims.has(row.claim)) problems.push(`${id}: claim ${row.claim} not in the ledger`);
     const codes = row.states ? row.states.split(';') : [];
-    for (const code of codes) if (!states.has(code)) problems.push(`${id}: state ${code} not in eGRID`);
+    for (const code of codes) if (!states.has(code) || code === 'U.S.') problems.push(`${id}: state ${code} not in eGRID`);
     if (['state', 'county', 'site'].includes(row.location_level) !== codes.length > 0) problems.push(`${id}: states must be given exactly for sub-national levels`);
-    if (row.location_level !== 'none' && !row.evidence) problems.push(`${id}: evidence quote missing`);
+    if (['county', 'site'].includes(row.location_level) && codes.length !== 1) problems.push(`${id}: a county or site lies in exactly one state`);
+    if (row.location_level === 'none') {
+      if (row.evidence || row.states) problems.push(`${id}: an unlocated row carries no evidence quote or states`);
+    } else if (!row.evidence) problems.push(`${id}: evidence quote missing`);
     if (row.source.startsWith('research/')) {
-      const [file, line] = row.source.split('#L');
-      if (file !== filing.file || !filing.lines[Number(line) - 1]?.includes(row.evidence.split('.')[0])) problems.push(`${id}: filing locator does not hold the quote`);
-    } else {
+      const [file, range] = row.source.split('#L');
+      const [first, last = first] = range.split('-L').map(Number);
+      const text = normalize(filing.lines.slice(first - 1, last).join(' '));
+      if (file !== filing.file || !row.evidence || !text.includes(normalize(row.evidence))) problems.push(`${id}: filing locator does not hold the quote`);
+    } else if (row.source) {
       const capture = captures.find((c) => c.url === row.source);
       if (!capture || (row.evidence && capture.http_status !== '200')) problems.push(`${id}: source is not a successful capture`);
-    }
+    } else if (row.location_level !== 'none') problems.push(`${id}: a located row needs a source`);
   }
   return problems;
 }
@@ -42,14 +50,14 @@ export async function build() {
   const stateRows = parseCSV(await read('data/raw/egrid-2023/state-rates.csv')).rows;
   const subregions = parseCSV(await read('data/raw/egrid-2023/subregion-rates.csv')).rows;
   const states = new Map(stateRows.map((row) => [row.state, Number(row.co2_lb_per_mwh)]));
-  const filingFile = rows.find((row) => row.source.startsWith('research/'))?.source.split('#L')[0];
+  const filingFile = rows.find((row) => row.source.startsWith('research/'))?.source.split('#L')[0] ?? '';
   const filing = { file: filingFile, lines: filingFile ? (await read(filingFile)).split('\n') : [] };
   const problems = validate(rows, { captures, claims, states, filing });
   if (problems.length) throw new Error(`location register invalid:\n${problems.join('\n')}`);
 
   const us = states.get('U.S.');
   const evidenced = [...new Set(rows.flatMap((row) => (row.states ? row.states.split(';') : [])))].sort();
-  const stateOnly = [...states].filter(([code]) => code !== 'U.S.');
+  const stateOnly = [...states].filter(([code]) => !NON_STATES.includes(code));
   const [low] = stateOnly.reduce((a, b) => (b[1] < a[1] ? b : a));
   const [high] = stateOnly.reduce((a, b) => (b[1] > a[1] ? b : a));
   const factorRows = [...evidenced, low, high, 'U.S.'].map((code) => ({
@@ -71,6 +79,7 @@ export async function build() {
     sub_national: rows.filter((row) => ['site', 'county', 'state'].includes(row.location_level)).map((row) => row.arrangement),
     load_share_known: 0,
     location_weighted_factor: 'not computable: no source attributes Anthropic load or capacity to any site, state or arrangement location',
+    filing_statement_scope: 'The 424B4 US statement (L20131) closes the Anthropic Direct section, so it locates direct arrangements only',
     egrid_edition: 'eGRID2023 rev2 (EPA, 2025-06-12); annual average total output rates; state rates are generation-based',
     evidenced_states: evidenced,
     state_range: { low, low_kg_per_mwh: round(states.get(low) * LB_TO_KG), high, high_kg_per_mwh: round(states.get(high) * LB_TO_KG) },

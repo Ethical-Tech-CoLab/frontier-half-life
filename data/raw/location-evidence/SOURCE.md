@@ -6,7 +6,7 @@
   - [46226647405](https://github.com/Ethical-Tech-CoLab/frontier-half-life/actions/runs/46226647405);
   - [46227067186](https://github.com/Ethical-Tech-CoLab/frontier-half-life/actions/runs/46227067186).
 - **Files:**
-  - `captures.csv`: 12 pages with URL, HTTP status, capture time, run and SHA-256. Two are failed IEA attempts (403).
+  - `captures.csv`: 14 pages with URL, HTTP status, capture time, run and SHA-256. Three are failed attempts (two IEA, one Science; 403), and one is the OSTI search.
   - The extracted facts are in [`data/extracted/w6-location-register.csv`](../../extracted/w6-location-register.csv) and [`data/extracted/w6-sector-boundaries.csv`](../../extracted/w6-sector-boundaries.csv).
   - Each quote was checked against the captured text: `pdftotext` for the LBNL PDF, DOM text for pages.
   - Publication dates come from each page's `datePublished` metadata.

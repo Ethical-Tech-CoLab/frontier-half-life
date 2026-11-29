@@ -136,7 +136,7 @@ The ledger also contains explicitly `derived` algebra/synthetic fixtures with lo
 - **Institution/title:** Lawrence Berkeley National Laboratory, *2024 United States Data Center Energy Usage Report*, report `LBNL-2001637`.
 - **Official record:** https://datacenters.lbl.gov/publications/2024-lbnl-data-center-energy-usage-report
 - **Report:** https://eta-publications.lbl.gov/sites/default/files/2024-12/us_data_center_energy_usage_report_lbnl-2001637.pdf
-- **Observed:** Indexed official record describes historical estimates using studies/shipment data and future demand scenarios through 2028. The indexed executive summary gives 176 TWh for 2023 and a 325–580 TWh range for 2028; full tables and boundaries have not been retrieved.
+- **Observed:** Indexed official record describes historical estimates using studies/shipment data and future demand scenarios through 2028. The indexed executive summary gives 176 TWh for 2023 and a 325–580 TWh range for 2028. The full report has since been retrieved (below).
 - **Use:** Sector-level context and boundary checks, not a company/facility energy allocation.
 - **Limit:** Historical estimates and future scenario ranges are neither direct meter readings for all facilities nor marginal regional emissions factors.
 - **Next:** Inspect report assumptions, accelerator/load accounting, PUE, water, and uncertainty; do not transfer its sector totals into the company model.

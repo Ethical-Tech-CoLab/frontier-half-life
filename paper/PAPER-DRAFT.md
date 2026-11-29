@@ -159,8 +159,8 @@ Operational electricity, historical emissions accounting, fixed-grid marginal re
 **Where Anthropic's capacity is, the evidence mostly does not say** ([W6 note](../research/W6-LOCATION-COVERAGE.md#w6-coverage), CL-070).
 - Of eleven capacity arrangements, one is located to a county: Amazon's Project Rainier has a site in St. Joseph County, Indiana.
 - One is located to states: Fluidstack's data centers are in Texas and New York.
-- Eight rest only on the prospectus's statement that infrastructure is "primarily in the United States".
-- One, CoreWeave's, has no location at all.
+- One is located only to the country: Broadcom's equipment leases, through the prospectus's statement that Anthropic's own (Direct) data-center projects are "primarily in the United States". That statement does not cover capacity bought as a cloud service.
+- The other eight, including every cloud arrangement but Amazon's and CoreWeave's announced agreement, have no location in any source.
 - No source gives any site's capacity or share of Anthropic's load.
 
 So an Anthropic emission factor cannot be computed, and this draft does not compute one.
@@ -173,7 +173,7 @@ These are sensitivities, not allocations.
 
 Unlocated capacity remains unlocated; US factors are not applied to non-US commitments. Direct cooling water is separate from electricity-generation water, and both are distinct from embodied/construction impacts. Missing factors produce unknowns or clearly labeled sensitivity scenarios, not zero impact.
 
-**F06 — Location coverage (live, for review):** `impacts.html#location-coverage`. The view shows each capacity arrangement's location evidence and source, eGRID2023 factors for the evidenced states beside the US and the extreme states, New York's subregion spread, and LBNL's sector boundaries with page locators. Static caption: two of eleven arrangements have a sub-national location; no load share is known anywhere, so no factor is allocated. There is no regional capacity allocation or company energy total in this draft. Return: `paper.html#p07`.
+**F06 — Location coverage (live, for review):** `impacts.html#location-coverage`. The view shows each capacity arrangement's location evidence and source, eGRID2023 factors for the evidenced states beside the US and the extreme states, New York's subregion spread, and LBNL's sector boundaries with page locators. Static caption: two of eleven arrangements have a sub-national location, one a country, and eight none; no load share is known anywhere, so no factor is allocated. There is no regional capacity allocation or company energy total in this draft. Return: `paper.html#p07`.
 
 Secondary energy figures in the tranche illustrate the boundary problem. One estimate converts chip power ratings into about 29.6 GW of AI data-center capacity using a roughly 2.5× multiplier (CL-049). Modeled per-prompt estimates span roughly 5 to 23 Wh depending on model and reasoning setting (CL-050). Neither is company metering, and neither is energy per successful task. Both are order-of-magnitude context only ([tranche 01 S5](../research/LITERATURE-TRANCHE-01.md#s5)).
 

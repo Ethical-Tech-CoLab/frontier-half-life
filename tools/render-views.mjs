@@ -132,7 +132,7 @@ export function providersBody(reviewStrip) {
   </main>`;
 }
 
-const LEVEL_LABEL = { site: 'Site', county: 'County', state: 'State', country: 'Country only', none: 'Not stated' };
+const LEVEL_LABEL = { site: 'Site', county: 'County', state: 'State', country: 'Country only', none: 'Not located' };
 const SECTOR_LABEL = {
   us_dc_electricity_2023: 'US data-center electricity, 2023',
   us_dc_share_2023: 'Share of US electricity, 2023',
@@ -157,6 +157,7 @@ function locationSource(row) {
     const [file, line] = row.source.split('#L');
     return `Final prospectus <a class="line-ref" href="${escape(sourceLine(file, line))}">L${line}</a>`;
   }
+  if (!row.source) return '<span class="cell-state">No source</span>';
   return `<a href="${escape(row.source)}" rel="noopener">source ↗</a> · ${row.as_of}`;
 }
 
@@ -174,11 +175,11 @@ export function impactsBody(reviewStrip) {
     `Arrangements ${coverage.arrangements} · eGRID2023 rev2 · LBNL 2024 report · No load shares known`)}
     ${reviewStrip}
     <section class="section" id="location-coverage" aria-labelledby="coverage-title">
-      <div class="section-heading"><div><p class="eyebrow">F06 / Location coverage</p><h2 id="coverage-title">Where the capacity is: mostly unknown.</h2></div><p>Of ${word(coverage.arrangements)} capacity arrangements, ${word(levels.county)} is located to a county and ${word(levels.state)} to two states. ${word(levels.country, true)} rest on the prospectus’s single statement that infrastructure is “primarily in the United States”, and ${word(levels.none)} has no location at all. No source gives any site’s share of Anthropic’s load, so a location-weighted emission factor cannot be computed.</p></div>
+      <div class="section-heading"><div><p class="eyebrow">F06 / Location coverage</p><h2 id="coverage-title">Where the capacity is: mostly unknown.</h2></div><p>Of ${word(coverage.arrangements)} capacity arrangements, ${word(levels.county)} is located to a county, ${word(levels.state)} to two states, and ${word(levels.country)} only to the country, through the prospectus’s statement about Anthropic’s own (Direct) data centers. The other ${word(levels.none)}, including every cloud arrangement but Amazon’s, have no location in any source. No source gives any site’s share of Anthropic’s load, so a location-weighted emission factor cannot be computed.</p></div>
       <div class="table-wrap" role="region" tabindex="0" aria-labelledby="coverage-title"><table class="profile-table">
         <thead><tr><th scope="col">Arrangement</th><th scope="col">Basis</th><th scope="col">Location evidence</th><th scope="col">Source</th></tr></thead>
         <tbody>
-        ${register.map((row) => `<tr data-level="${row.location_level}"><th scope="row">${escape(row.arrangement)}</th><td>${row.basis === 'filed' ? `Filed (${siteLink(`evidence.html#${row.claim.toLowerCase()}`, row.claim)})` : `Company-announced (${siteLink(`evidence.html#${row.claim.toLowerCase()}`, row.claim)})`}</td><td><span class="status-label">${LEVEL_LABEL[row.location_level]}</span> ${escape(row.locations)}${row.note ? `<span class="caption">${escape(row.note)}</span>` : ''}</td><td>${locationSource(row)}</td></tr>`).join('\n        ')}
+        ${register.map((row) => `<tr data-level="${row.location_level}"><th scope="row">${escape(row.arrangement)}</th><td>${row.basis === 'filed' ? `Filed (${siteLink(`evidence.html#${row.claim.toLowerCase()}`, row.claim)})` : `Company-announced (${siteLink(`evidence.html#${row.claim.toLowerCase()}`, row.claim)})`}</td><td><span class="status-label">${LEVEL_LABEL[row.location_level]}</span>${row.location_level === 'none' ? '' : ` ${escape(row.locations)}`}${row.note ? `<span class="caption">${escape(row.note)}</span>` : ''}</td><td>${locationSource(row)}</td></tr>`).join('\n        ')}
         </tbody></table></div>
       <p class="caption">Arrangements as named in F05; CoreWeave’s is company-announced and absent from the filings. A county or state names where some capacity is, not how much. Static fallback: <a href="../data/extracted/w6-location-register.csv">Location register (CSV)</a> · ${docLink('research/W6-LOCATION-COVERAGE.md#w6-coverage', 'W6 note §2 ↗')} · Claim ${siteLink('evidence.html#cl-070', 'CL-070')} · ${siteLink('paper.html#p07', 'Return to P07 →')}</p>
     </section>

@@ -16,12 +16,14 @@
    - Anthropic's own directly executed leases are mentioned in the filing but never located or sized, so they cannot be a row.
 2. **Location level.** Each arrangement gets the finest level any source *ties to Anthropic*:
    - site, county or state;
-   - country, when only the prospectus's aggregate statement covers it;
+   - country, when only the prospectus's statement covers it;
    - none.
+
+   The prospectus's statement, "Our data center infrastructure projects are currently located primarily in the United States" (424B4 L20131), closes its "Our Data Center Strategy" section on **Anthropic Direct**: accelerators leased and run in dedicated facilities on Anthropic's behalf. It therefore locates direct arrangements only, not capacity bought as a cloud service.
 
    A provider's own sites (for example Lambda's Alabama and Oklahoma campuses) are not counted unless a source links them to Anthropic.
 3. **Evidence.**
-   - The final prospectus (424B4, L20131): "Our data center infrastructure projects are currently located primarily in the United States."
+   - The final prospectus (424B4, L20131), for Anthropic Direct arrangements only.
    - Anthropic's own posts:
      - 2025-11-12: Fluidstack, Texas and New York;
      - 2026-04-06: Google and Broadcom, "vast majority" in the United States.
@@ -34,7 +36,7 @@
    - Every factor is a **sensitivity**, "if a megawatt-hour were here". None is an allocation.
 5. **Sector boundaries.** LBNL's 2024 report to Congress, retrieved in full (82 pages). Values are located by printed page.
    - The IEA report returned 403 and stays indexed-only (SRC-008).
-   - The Masanet et al. Science paper returned 403. An OSTI search was captured, but no open copy was confirmed.
+   - The Masanet et al. Science paper returned 403. An OSTI search was captured, but no open copy was confirmed. Both attempts are in the capture log.
 
 <a id="w6-coverage"></a>
 ## 2. Coverage
@@ -43,11 +45,11 @@
 | --- | --- |
 | County | Amazon (St. Joseph County, Indiana: one Project Rainier site) |
 | State | Fluidstack (Texas and New York) |
-| Country only | Google CSP hosting, Google additional TPU, Broadcom equipment leases, Microsoft, SpaceXAI, Nscale, Lambda, AMD |
-| None | CoreWeave (company-announced; not in the filings) |
+| Country only | Broadcom equipment leases (Anthropic Direct) |
+| None | Google CSP hosting, Google additional TPU, Microsoft, SpaceXAI, Nscale, Lambda, AMD, CoreWeave |
 
 **What this shows.**
-- **Location is known for 2 of 11 arrangements, and load share for none.** The filing names no site. The two sub-national locations come from announcements, and neither says how much of Anthropic's load runs there. Rainier is one part of the Amazon arrangement. Fluidstack's sites are "coming online throughout 2026", "with more sites to come".
+- **Location is known below country level for 2 of 11 arrangements, at country level for 1 more, and load share for none.** Eight arrangements, including every cloud arrangement but Amazon's, have no location in any source. The filing names no site. The two sub-national locations come from announcements, and neither says how much of Anthropic's load runs there. Rainier is one part of the Amazon arrangement. Fluidstack's sites are "coming online throughout 2026", "with more sites to come".
 - **A location-weighted emission factor for Anthropic cannot be computed.** P07 therefore reports factor sensitivity and coverage, not a company footprint. This is the FR-09 outcome the specification anticipated: unknown locations stay visible.
 - **The prospectus itself flags location risk.** Its risk factors cite moratoriums and curtailment (New York's permitting pause, Texas's grid-emergency rules). That is community and regulatory evidence for P10, not an energy input.
 

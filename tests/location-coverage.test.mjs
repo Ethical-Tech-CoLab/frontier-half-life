@@ -33,18 +33,25 @@ test('the location validator rejects unsupported levels, states and locators', a
   assert.deepEqual(validate(rows, context), []);
   const edit = (name, change) => rows.map((row) => (row.arrangement === name ? { ...row, ...change } : row));
   assert.match(validate(edit('Microsoft', { location_level: 'region' }), context).join(), /unknown level/);
+  const broadcom = rows.find((row) => row.arrangement === 'Broadcom equipment leases');
+  assert.match(validate(edit('Broadcom equipment leases', { evidence: `${broadcom.evidence} Some capacity is in Washington.` }), context).join(), /filing locator does not hold the quote/, 'the whole quote is compared');
+  assert.match(validate(edit('Amazon', { states: 'IN;OH' }), context).join(), /exactly one state/);
+  assert.match(validate(edit('Fluidstack', { states: 'U.S.' }), context).join(), /not in eGRID/);
+  assert.match(validate(edit('Microsoft', { evidence: 'located somewhere' }), context).join(), /unlocated row carries no evidence/);
   assert.match(validate(edit('Fluidstack', { states: 'TX;ZZ' }), context).join(), /state ZZ not in eGRID/);
   assert.match(validate(edit('Microsoft', { location_level: 'state' }), context).join(), /states must be given/);
-  assert.match(validate(edit('Microsoft', { source: `${filingFile}#L1` }), context).join(), /filing locator does not hold the quote/);
+  assert.match(validate(edit('Broadcom equipment leases', { source: `${filingFile}#L1` }), context).join(), /filing locator does not hold the quote/);
   assert.match(validate(edit('Amazon', { evidence: '' }), context).join(), /evidence quote missing/);
 });
 
 test('F06 shows every arrangement and factor row and never presents a factor as Anthropic emissions', async () => {
   const html = await read('docs/impacts.html');
+  const { summary } = await build();
   const rows = parseCSV(await read('data/extracted/w6-location-register.csv')).rows;
   const factors = parseCSV(await read('data/derived/w6-state-factors.csv')).rows;
   const coverage = html.slice(html.indexOf('id="location-coverage"'), html.indexOf('id="regional-factors"'));
   assert.equal((coverage.match(/<tr data-level="/g) || []).length, rows.length);
+  assert.deepEqual(summary.by_level, { site: 0, county: 1, state: 1, country: 1, none: 8 });
   for (const level of ['county', 'state', 'country', 'none']) assert.equal((coverage.match(new RegExp(`data-level="${level}"`, 'g')) || []).length, rows.filter((row) => row.location_level === level).length, level);
   const factorSection = html.slice(html.indexOf('id="regional-factors"'), html.indexOf('id="sector-boundaries"'));
   for (const row of factors) assert.ok(factorSection.includes(`<td class="num">${Number(row.co2_kg_per_mwh).toFixed(1)}</td>`), row.state);

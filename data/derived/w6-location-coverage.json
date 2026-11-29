@@ -4,8 +4,8 @@
     "site": 0,
     "county": 1,
     "state": 1,
-    "country": 8,
-    "none": 1
+    "country": 1,
+    "none": 8
   },
   "sub_national": [
     "Amazon",
@@ -13,6 +13,7 @@
   ],
   "load_share_known": 0,
   "location_weighted_factor": "not computable: no source attributes Anthropic load or capacity to any site, state or arrangement location",
+  "filing_statement_scope": "The 424B4 US statement (L20131) closes the Anthropic Direct section, so it locates direct arrangements only",
   "egrid_edition": "eGRID2023 rev2 (EPA, 2025-06-12); annual average total output rates; state rates are generation-based",
   "evidenced_states": [
     "IN",
