@@ -1,0 +1,48 @@
+{
+  "arrangements": 11,
+  "by_level": {
+    "site": 0,
+    "county": 1,
+    "state": 1,
+    "country": 8,
+    "none": 1
+  },
+  "sub_national": [
+    "Amazon",
+    "Fluidstack"
+  ],
+  "load_share_known": 0,
+  "location_weighted_factor": "not computable: no source attributes Anthropic load or capacity to any site, state or arrangement location",
+  "egrid_edition": "eGRID2023 rev2 (EPA, 2025-06-12); annual average total output rates; state rates are generation-based",
+  "evidenced_states": [
+    "IN",
+    "NY",
+    "TX"
+  ],
+  "state_range": {
+    "low": "VT",
+    "low_kg_per_mwh": 19.5,
+    "high": "WV",
+    "high_kg_per_mwh": 886.5
+  },
+  "new_york_subregions": [
+    {
+      "subregion": "NYCW",
+      "name": "NPCC NYC/Westchester",
+      "co2_kg_per_mwh": 392.1,
+      "nonbaseload_co2_kg_per_mwh": 443.1
+    },
+    {
+      "subregion": "NYLI",
+      "name": "NPCC Long Island",
+      "co2_kg_per_mwh": 535.5,
+      "nonbaseload_co2_kg_per_mwh": 597.1
+    },
+    {
+      "subregion": "NYUP",
+      "name": "NPCC Upstate NY",
+      "co2_kg_per_mwh": 109.8,
+      "nonbaseload_co2_kg_per_mwh": 412.5
+    }
+  ]
+}

@@ -5,7 +5,7 @@ import { SECTIONS, FILINGS } from '../docs/assets/js/research.mjs';
 import { THEMES, tokensFor, DEFAULT_BRAND, BRAND_ALIASES } from '../docs/assets/js/themes.mjs';
 import { STORAGE_KEY } from '../docs/assets/js/site.mjs';
 import { paperBody, evidenceBody, loadResearch } from './render-reader.mjs';
-import { providersBody, uncertaintyBody, efficiencyBody, equivalencyBody } from './render-views.mjs';
+import { providersBody, uncertaintyBody, efficiencyBody, equivalencyBody, impactsBody } from './render-views.mjs';
 import { MODEL_VERSION, TOLERANCE, SWEEP_VALUES, SYNTHETIC_FIXTURES, compute, sweepElasticity } from '../docs/assets/js/model/task-energy.mjs';
 import { SCENARIOS, FIELDS, WORKLOAD } from '../docs/assets/js/model/scenarios.mjs';
 import { EVIDENCE_CUTOFF } from '../docs/assets/js/model/manifest.mjs';
@@ -21,7 +21,7 @@ const siteLink = (path, label, className = '') =>
 
 // Primary pages, then the dashboard views grouped like the lab's Portfolio dropdown (§5.1, §6).
 const PRIMARY = [['index.html', 'Overview'], ['paper.html', 'Paper'], ['evidence.html', 'Evidence']];
-const DASHBOARD = [['rebound.html', 'Rebound lab'], ['efficiency.html', 'Efficiency'], ['equivalency.html', 'Equivalency'], ['providers.html', 'Providers'], ['uncertainty.html', 'Stress']];
+const DASHBOARD = [['rebound.html', 'Rebound lab'], ['efficiency.html', 'Efficiency'], ['equivalency.html', 'Equivalency'], ['providers.html', 'Providers'], ['impacts.html', 'Impacts'], ['uncertainty.html', 'Stress']];
 const NAV = [...PRIMARY, ...DASHBOARD];
 const REPOSITORY = 'https://github.com/Ethical-Tech-CoLab/frontier-half-life';
 const LAB_SITE = 'https://ethical-tech-colab.github.io/website/';
@@ -173,7 +173,7 @@ function overview() {
       <div class="cards tilt-grid">
         <div class="tilt-scene"><article class="card tilt-card"><span class="step">01 / Evidence room</span><span class="status-label">Company claims verified</span><h3>Know what supports a claim.</h3><p>Follow the filing lineage and inspect every claim with its classification, verification state, locator and the paper sections that cite it.</p><p class="card-actions">${siteLink('evidence.html#claims', 'Open the claim inspector →')}</p></article></div>
         <div class="tilt-scene"><article class="card tilt-card"><span class="step">02 / Paper reader</span><span class="status-label">Review draft · P00–P12</span><h3>Read the argument, then contest it.</h3><p>The full manuscript, rendered from its source. Claim IDs open the evidence; figure panels say whether a view is live or planned.</p><p class="card-actions">${siteLink('paper.html#about', 'Read the paper →')}</p></article></div>
-        <div class="tilt-scene"><article class="card tilt-card"><span class="step">03 / Dashboard workspace</span><span class="status-label">${liveFigures()} figures live · none calibrated</span><h3>Challenge the assumptions.</h3><p>Explore the indexed rebound lab (F04/F07), the efficiency denominators (F02), the release-pair clocks (F03), commitment exposure (F05) and stress boundaries (F08). Impact views wait for evidence. Nothing here is a forecast or a calibrated result.</p><p class="card-actions">${siteLink('rebound.html', 'Open the rebound lab →')} · ${siteLink('efficiency.html', 'Denominators →')} · ${siteLink('equivalency.html', 'Catch-up clocks →')} · ${siteLink('providers.html', 'Commitments →')} · ${siteLink('uncertainty.html', 'Stress →')}</p></article></div>
+        <div class="tilt-scene"><article class="card tilt-card"><span class="step">03 / Dashboard workspace</span><span class="status-label">${liveFigures()} figures live · none calibrated</span><h3>Challenge the assumptions.</h3><p>Explore the indexed rebound lab (F04/F07), the efficiency denominators (F02), the release-pair clocks (F03), commitment exposure and provider profiles (F05), location coverage (F06) and stress boundaries (F08). Nothing here is a forecast or a calibrated result.</p><p class="card-actions">${siteLink('rebound.html', 'Open the rebound lab →')} · ${siteLink('efficiency.html', 'Denominators →')} · ${siteLink('equivalency.html', 'Catch-up clocks →')} · ${siteLink('providers.html', 'Commitments →')} · ${siteLink('impacts.html', 'Locations →')} · ${siteLink('uncertainty.html', 'Stress →')}</p></article></div>
       </div>
     </section>
     <section class="section two-column" id="boundaries" aria-labelledby="boundaries-title">
@@ -452,6 +452,7 @@ ${Object.entries(tokensFor(THEMES['colab-daylight'])).map(([key, value]) => `   
     'equivalency.html': page('equivalency.html', 'Release-pair clocks', 'F03 benchmark-clock release pairs from published leaderboard rows: confirmed and nominal open-weight matches, censored references, and workload and commercial clocks marked not evaluated.', equivalencyBody(reviewStrip())),
     'providers.html': page('providers.html', 'Providers and commitments', 'F05 commitment exposure from the final prospectus: components, exclusions, conditional amounts and named arrangements. Commitments verified by the financial reviewer and never summed; provider profiles from company disclosures, not yet reviewed.', providersBody(reviewStrip())),
     'efficiency.html': page('efficiency.html', 'Efficiency denominators', 'F02: financial, compute, task-cost, capacity and energy measures kept in their own units, with located values or explicit unknowns.', efficiencyBody(reviewStrip())),
+    'impacts.html': page('impacts.html', 'Location and impacts', 'F06 location coverage of Anthropic capacity arrangements, eGRID2023 factor sensitivity for evidenced states, and LBNL sector boundaries. No energy or emissions are allocated to Anthropic.', impactsBody(reviewStrip())),
     'uncertainty.html': page('uncertainty.html', 'Stress boundaries', 'F08 illustrative reverse-stress boundaries: compute-cost pressure evaluated on reported quarters; capacity use and regional power marked insufficient evidence. No probabilities.', uncertaintyBody(reviewStrip())),
     'assets/themes.css': themeCSS,
   };

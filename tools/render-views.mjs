@@ -132,6 +132,79 @@ export function providersBody(reviewStrip) {
   </main>`;
 }
 
+const LEVEL_LABEL = { site: 'Site', county: 'County', state: 'State', country: 'Country only', none: 'Not stated' };
+const SECTOR_LABEL = {
+  us_dc_electricity_2023: 'US data-center electricity, 2023',
+  us_dc_share_2023: 'Share of US electricity, 2023',
+  us_dc_electricity_2028_range: 'US data-center electricity, 2028 scenario range',
+  us_dc_share_2028_range: 'Share of US electricity, 2028 scenario range',
+  us_dc_power_2028_range: 'Implied power demand, 2028',
+  us_dc_direct_water_2023: 'Direct (on-site) water consumption, 2023',
+  hyperscale_direct_water_2028: 'Hyperscale direct water, 2028 scenario range',
+  us_dc_electricity_2023_alt: 'US data-center electricity, 2023 (water and emissions section)',
+  us_dc_indirect_water_2023: 'Indirect water, through electricity generation, 2023',
+  us_dc_ghg_2023: 'Greenhouse-gas emissions of that electricity, 2023',
+  method_bottom_up: 'Energy method',
+  method_grid_intensity: 'Grid intensity method',
+};
+const LBNL_PDF = 'https://eta-publications.lbl.gov/sites/default/files/2024-12/us_data_center_energy_usage_report_lbnl-2001637.pdf';
+
+function locationSource(row) {
+  if (row.source.startsWith('research/')) {
+    const [file, line] = row.source.split('#L');
+    return `Final prospectus <a class="line-ref" href="${escape(sourceLine(file, line))}">L${line}</a>`;
+  }
+  return `<a href="${escape(row.source)}" rel="noopener">source ↗</a> · ${row.as_of}`;
+}
+
+export function impactsBody(reviewStrip) {
+  const file = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
+  const register = parseCSV(file('data/extracted/w6-location-register.csv')).rows;
+  const factors = parseCSV(file('data/derived/w6-state-factors.csv')).rows;
+  const coverage = JSON.parse(file('data/derived/w6-location-coverage.json'));
+  const sector = parseCSV(file('data/extracted/w6-sector-boundaries.csv')).rows;
+  const maxKg = Math.max(...factors.map((row) => Number(row.co2_kg_per_mwh)));
+  const levels = coverage.by_level;
+  return `<main id="main" class="wrap" tabindex="-1" data-research-content>
+    ${intro('Impacts / F06', 'Location decides', 'the footprint.',
+    'Where Anthropic’s capacity sits, as far as the evidence says, what a megawatt-hour would emit in those places, and the sector boundaries that frame them. Nothing here allocates energy or emissions to Anthropic.',
+    `Arrangements ${coverage.arrangements} · eGRID2023 rev2 · LBNL 2024 report · No load shares known`)}
+    ${reviewStrip}
+    <section class="section" id="location-coverage" aria-labelledby="coverage-title">
+      <div class="section-heading"><div><p class="eyebrow">F06 / Location coverage</p><h2 id="coverage-title">Where the capacity is: mostly unknown.</h2></div><p>Of ${coverage.arrangements} capacity arrangements, ${levels.county} is located to a county and ${levels.state} to two states. ${levels.country} rest on the prospectus’s single statement that infrastructure is “primarily in the United States”, and ${levels.none} has no location at all. No source gives any site’s share of Anthropic’s load, so a location-weighted emission factor cannot be computed.</p></div>
+      <div class="table-wrap" role="region" tabindex="0" aria-labelledby="coverage-title"><table class="profile-table">
+        <thead><tr><th scope="col">Arrangement</th><th scope="col">Basis</th><th scope="col">Location evidence</th><th scope="col">Source</th></tr></thead>
+        <tbody>
+        ${register.map((row) => `<tr data-level="${row.location_level}"><th scope="row">${escape(row.arrangement)}</th><td>${row.basis === 'filed' ? `Filed (${siteLink(`evidence.html#${row.claim.toLowerCase()}`, row.claim)})` : `Company-announced (${siteLink(`evidence.html#${row.claim.toLowerCase()}`, row.claim)})`}</td><td><span class="status-label">${LEVEL_LABEL[row.location_level]}</span> ${escape(row.locations)}${row.note ? `<span class="caption">${escape(row.note)}</span>` : ''}</td><td>${locationSource(row)}</td></tr>`).join('\n        ')}
+        </tbody></table></div>
+      <p class="caption">Arrangements as named in F05; CoreWeave’s is company-announced and absent from the filings. A county or state names where some capacity is, not how much. Static fallback: <a href="../data/extracted/w6-location-register.csv">Location register (CSV)</a> · ${docLink('research/W6-LOCATION-COVERAGE.md#w6-coverage', 'W6 note §2 ↗')} · Claim ${siteLink('evidence.html#cl-070', 'CL-070')} · ${siteLink('paper.html#p07', 'Return to P07 →')}</p>
+    </section>
+    <section class="section" id="regional-factors" aria-labelledby="factors-title">
+      <div class="section-heading"><div><p class="eyebrow">F06 / Factor sensitivity</p><h2 id="factors-title">If a megawatt-hour were here.</h2></div><p>Annual-average CO₂ output rates for the evidenced states, beside the US average and the lowest and highest states. They show how much location matters. They are not Anthropic’s emissions: no load is attributed to any state.</p></div>
+      <div class="table-wrap" role="region" tabindex="0" aria-labelledby="factors-title"><table class="bar-table">
+        <thead><tr><th scope="col">State</th><th scope="col">Why shown</th><th scope="col" class="bar-col">Scale</th><th scope="col" class="num">kg CO₂ / MWh</th><th scope="col" class="num">× US</th></tr></thead>
+        <tbody>
+        ${factors.map((row) => `<tr><th scope="row">${escape(row.state)}</th><td>${escape(row.role)}</td><td class="bar-col">${bar(Number(row.co2_kg_per_mwh), maxKg)}</td><td class="num">${Number(row.co2_kg_per_mwh).toFixed(1)}</td><td class="num">${Number(row.ratio_to_us).toFixed(2)}</td></tr>`).join('\n        ')}
+        </tbody></table></div>
+      <div class="table-wrap" role="region" tabindex="0" aria-label="New York subregions"><table>
+        <thead><tr><th scope="col">New York subregion</th><th scope="col" class="num">Annual average, kg CO₂ / MWh</th><th scope="col" class="num">Non-baseload, kg CO₂ / MWh</th></tr></thead>
+        <tbody>
+        ${coverage.new_york_subregions.map((row) => `<tr><th scope="row">${escape(row.subregion)} · ${escape(row.name)}</th><td class="num">${row.co2_kg_per_mwh.toFixed(1)}</td><td class="num">${row.nonbaseload_co2_kg_per_mwh.toFixed(1)}</td></tr>`).join('\n        ')}
+        </tbody></table></div>
+      <p class="caption">${escape(coverage.egrid_edition)}. Bar length is scaled to the largest value in the table. State rates divide in-state generation emissions by in-state generation, so imports and exports are not reflected. A state-level location cannot pick a factor: within New York the annual average runs from ${Math.min(...coverage.new_york_subregions.map((r) => r.co2_kg_per_mwh)).toFixed(1)} to ${Math.max(...coverage.new_york_subregions.map((r) => r.co2_kg_per_mwh)).toFixed(1)} kg. Non-baseload rates are EPA’s proxy, not a marginal or long-run response to new load (SRC-012, SRC-013). Static fallback: <a href="../data/derived/w6-state-factors.csv">State factors (CSV)</a> · <a href="../data/raw/egrid-2023/SOURCE.md">eGRID extract</a> · Claim ${siteLink('evidence.html#cl-071', 'CL-071')}</p>
+    </section>
+    <section class="section" id="sector-boundaries" aria-labelledby="sector-title">
+      <div class="section-heading"><div><p class="eyebrow">Context / LBNL 2024</p><h2 id="sector-title">The sector, not the company.</h2></div><p>US data-center totals from the Lawrence Berkeley National Laboratory report to Congress, with page locators. They frame scale and method; they are never divided down to a company.</p></div>
+      <div class="table-wrap" role="region" tabindex="0" aria-labelledby="sector-title"><table>
+        <thead><tr><th scope="col">Measure</th><th scope="col">Value</th><th scope="col">Page</th></tr></thead>
+        <tbody>
+        ${sector.map((row) => `<tr><th scope="row">${escape(SECTOR_LABEL[row.metric])}</th><td>${escape(row.value)} ${escape(row.unit)}</td><td><a class="line-ref" href="${LBNL_PDF}#page=${row.pdf_page}" rel="noopener">p. ${row.printed_page}</a></td></tr>`).join('\n        ')}
+        </tbody></table></div>
+      <p class="caption">The report gives 176 TWh for 2023 in its summary and about 178 TWh in its water and emissions section; both are shown. Its emission and water intensities are balancing-authority averages, not marginal rates. The IEA’s global report could not be retrieved (403) and stays indexed-only (SRC-008). Static fallback: <a href="../data/extracted/w6-sector-boundaries.csv">Sector boundaries (CSV)</a> · Claim ${siteLink('evidence.html#cl-072', 'CL-072')}</p>
+    </section>
+  </main>`;
+}
+
 export function uncertaintyBody(reviewStrip) {
   const rows = parseCSV(readFileSync(new URL('../data/derived/w1-compute-pressure-illustrative.csv', import.meta.url), 'utf8')).rows;
   const quarters = rows.map((row) => ({ period: row.period, ratio: Number(row.ratio_percent) }));
