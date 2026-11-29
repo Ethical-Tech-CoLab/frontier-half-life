@@ -339,3 +339,9 @@ The author approved the [§0](#selections) selections as proposed. In particular
 
   Applied in the Phase 1 tools and notes the same day.
 - **Erratum to `0.4.0` (2026-11-28, no rule changed):** τ²-bench retail has 114 tasks in the `base` split at the pinned commit, not 115 as taken from a secondary summary. The pooled agent set is 278 tasks, the margin is unchanged at 4 points, and the Phase 2 agent ceiling is $834 per model.
+- **Proposed for `0.4.2` (2026-11-29, not adopted; for the author's decision):** raised by the published SWE-Bench Pro aggregates ([coding tranche §6.4](PHASE1-CODING-PRO.md#ph1p-board-issues)).
+  - **Saturation (T1):** when the reference scores 90% or more on a set, report only and declare no match. A three-point margin cannot discriminate near the ceiling.
+  - **Publisher-reported exposure (T12):** treat it like contamination, flagged and never the sole basis.
+  - **Non-flagship references (T9):** when the vendors' flagships are absent from a harness, label the best same-harness Anthropic or OpenAI model a non-flagship reference, and keep it out of the four-to-six-month decision.
+
+  No current label would change, because every set has fewer than five references.
