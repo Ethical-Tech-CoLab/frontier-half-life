@@ -1,0 +1,34 @@
+# Capture public web pages the build sandbox cannot resolve, for fact extraction (tools/capture-web.mjs).
+# Artifact only (30 days); page bodies are third-party content and are never committed.
+name: capture-web
+on:
+  workflow_dispatch:
+    inputs:
+      name:
+        description: 'Artifact name'
+        required: true
+      urls:
+        description: 'Space-separated URLs'
+        required: true
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Capture
+        env:
+          URLS: ${{ inputs.urls }}
+        run: |
+          read -r -a list <<< "$URLS"
+          node tools/capture-web.mjs --out web-capture "${list[@]}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.name }}
+          path: web-capture
+          retention-days: 30
