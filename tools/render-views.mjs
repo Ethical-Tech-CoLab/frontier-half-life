@@ -93,7 +93,7 @@ export function providersBody(reviewStrip) {
   const nscale = value('C-NSCALE', 'terms into 2033');
   return `<main id="main" class="wrap" tabindex="-1" data-research-content>
     ${intro('Providers and commitments / F05', 'Commitments are not', 'one number.',
-    `The final prospectus states about $${aggregate.value}B of compute and infrastructure commitments. That total mixes fixed tables, leases not yet commenced and post-quarter deals; it excludes variable arrangements; and about a fifth of it can be terminated or depends on conditions. Every commitment value is located in the filing text, and the claims it supports were verified by the financial reviewer on 2026-11-28. The provider profiles below are company announcements and registry counts, not yet reviewed.`,
+    `The final prospectus states about $${aggregate.value}B of compute and infrastructure commitments. That total mixes fixed tables, leases not yet commenced and post-quarter deals; it excludes variable arrangements; and about a fifth of it can be terminated or depends on conditions. Every commitment value is located in the filing text, and the claims it supports were verified by the financial reviewer on 2026-11-28. The provider profiles below are mostly company announcements and registry counts, with one filed relationship and one unverified lead; they are not yet reviewed.`,
     'Filing captures through 2026-11-25 · Verified 2026-11-28 · No summed exposure across instruments')}
     ${reviewStrip}
     <section class="section" id="commitment-exposure" aria-labelledby="exposure-title">
