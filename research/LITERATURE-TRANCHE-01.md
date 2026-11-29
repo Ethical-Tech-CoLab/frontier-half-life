@@ -4,7 +4,7 @@
 | --- | --- |
 | Initial author | yorkerhodes3 |
 | Drafting support | AI assistance; human review required |
-| Status | **Draft analysis for review — not reviewed** |
+| Status | **Reviewed by the author, 2026-11-29** ([decisions](../SOURCES.md#author-decisions-2026-11-29)). CL-040–CL-051 are `verified` in the sense of accurately reported from the supplied text; the findings are not independently established |
 | Analysis date | 2026-11-28 |
 | Inputs | Seven supplied text captures with the `05-lit` prefix, registered in [MANIFEST.csv](MANIFEST.csv) |
 | Records created | [SRC-020–SRC-026](../SOURCES.md#supplied-literature-tranche-01); CL-040–CL-051 in the [claim ledger](../CLAIM-LEDGER.csv) |
@@ -16,7 +16,7 @@ On 2026-11-28 the SHA-256 hash and byte size of each of the seven files matched 
 
 The manifest still marks the two Stanford files and the Anthropic file "held back - license check"; on 2026-11-28 the author decided they may be used as attributed input to this project ([decisions](../SOURCES.md#author-decisions-2026-11-28)). This note quotes at most a sentence from any source and otherwise paraphrases. The four arXiv papers are listed as CC BY 4.0 (see [research/README.md](README.md)).
 
-**Locators.** `Lnnn` is a line number in the local file as hashed; a section name is the source's own heading. **Tags:** **[obs]** is the source authors' own observation or measurement; **[relay]** is a figure repeated from another party (vendor, press, another study); **[est]** is an estimate or model output from stated assumptions; **[proj]** is a projection, scenario or subjective probability; **[assert]** is an argument without a method in the text. Ledger mapping: obs/relay → `reported`, est → `estimated`, proj → `scenario`. Assertions are not entered as claims we rely on. All new claims remain verification state `unknown`.
+**Locators.** `Lnnn` is a line number in the local file as hashed; a section name is the source's own heading. **Tags:** **[obs]** is the source authors' own observation or measurement; **[relay]** is a figure repeated from another party (vendor, press, another study); **[est]** is an estimate or model output from stated assumptions; **[proj]** is a projection, scenario or subjective probability; **[assert]** is an argument without a method in the text. Ledger mapping: obs/relay → `reported`, est → `estimated`, proj → `scenario`. Assertions are not entered as claims we rely on. Claims were entered as `unknown`; after the author's review on 2026-11-29 they are `verified` in the narrow sense above.
 
 Separation rule: each source section states what the source says before giving **our assessment**. Interpretations are marked as ours.
 
@@ -323,4 +323,4 @@ None is company metering, and none is per successful task. R04's boundary, facto
 
 ## Limitations of this analysis
 
-One analyst pass, not reviewed. Line locators depend on the hashed captures and will not match origin pagination. Chart-derived numbers are reconstructions. Cited secondary studies were not inspected. No numbers were recomputed from raw data. The summaries may contain errors and should be checked against the files before any claim's status changes.
+One analyst pass, reviewed by the author on 2026-11-29. Line locators depend on the hashed captures and will not match origin pagination. Chart-derived numbers are reconstructions. Cited secondary studies were not inspected. No numbers were recomputed from raw data. The summaries may contain errors and should be checked against the files before any claim's status changes.

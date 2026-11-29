@@ -53,4 +53,4 @@ Hand the file over as in R1, under `data/raw/terminal-bench-2/<retrieval date>/`
 <a id="r3-phase2-access"></a>
 ## R3 — Phase 2 execution access
 
-These items are needed before any own run: an execution host, API keys provided as environment variables, the confirmed model registry, and the Stage A cap ([Phase 2 plan §4](PHASE2-RUN-PLAN.md#ph2-needs)).
+**Status: paused 2026-11-29**, with own runs ([decisions](../SOURCES.md#author-decisions-2026-11-29)); no action is needed now. Originally, these items were needed before any own run: an execution host, API keys provided as environment variables, the confirmed model registry, and the Stage A cap ([Phase 2 plan §4](PHASE2-RUN-PLAN.md#ph2-needs)).

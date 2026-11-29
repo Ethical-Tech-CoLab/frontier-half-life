@@ -3,8 +3,8 @@
 | Field | Value |
 | --- | --- |
 | Initial author / coordinator | yorkerhodes3 |
-| Last groomed | 2026-11-28 |
-| Current milestone | M0 published; M1 reconstruction reviewed (financial review recorded 2026-11-28); Phase 1 benchmark clocks drafted; Phase 2 approved, awaiting model API access |
+| Last groomed | 2026-11-29 |
+| Current milestone | M0 published; M1 reconstruction reviewed (financial review recorded 2026-11-28); literature tranche reviewed 2026-11-29; Phase 1 benchmark clocks drafted, including the primary coding set; own runs paused 2026-11-29 in favour of third-party results (T-043) |
 | Status | Specification, plan and backlog approved 2026-11-28; claim/release review still required |
 
 IDs are stable. **S** means less than an hour of active work; **M** means a few hours. These are proposed sizes, not measured effort. Tasks larger than a source batch or one view must be split before work. Dependencies are explicit, not inferred from order. References point to [SPECIFICATION.md](SPECIFICATION.md) requirements and [PLAN §3](PLAN.md#3-evidence-work-packages) work packages. Drafted artifacts are not marked reviewed or merged merely because they exist.
@@ -37,6 +37,7 @@ The requested texts are received; T-010 is complete for this scope. T-011–T-01
 | T-015 | Inspect Epoch method and create one workload-specific release-pair tranche | FR-03; W3 | M / Phase 1 history tranche done (review) | [Coding history tranche](research/PHASE1-CODING-HISTORY.md): SWE-bench Verified Bash Only, 48 pinned submissions, paired tests, Kaplan–Meier summary; contamination-flagged (T12). [Primary SWE-Bench Pro tranche](research/PHASE1-CODING-PRO.md) done 2026-11-29 from the maintainers' public bucket: two references, no match by 2025-10-22, no 2026 data (CL-060). τ²-bench tranche done; Terminal-Bench 2.0 not evaluable in reachable data |
 | T-016 | Acquire one provider/counterparty profile batch | FR-08; W5 | M / first batch: open-model hosting (review) | [Commercial availability](research/PHASE1-COMMERCIAL-AVAILABILITY.md): which independent hosts list each Phase 2 open candidate with public per-token prices, from a pinned price registry (SRC-035, CL-059). Still to do: neocloud company profiles (capacity, backlog, customer concentration); preserve unknowns; no inference of Anthropic ties without evidence |
 | T-017 | Inspect LBNL/IEA/eGRID/Cambium boundaries and one regional evidence tranche | FR-09, FR-10; W6 | M | Source access; compatible editions, location/period units, coverage and unknowns; no company allocation by revenue |
+| T-043 | Research third-party evaluation results to replace own runs where possible | FR-03, FR-08; W3 | M / survey done (review) | Author direction 2026-11-29 ([decisions](SOURCES.md#author-decisions-2026-11-29)). [Survey](research/THIRD-PARTY-RESULTS.md): what published results can and cannot replace, the sources by access route, a proposed order of ingestion (Terminal-Bench 2.0, OpenHands Index, SWE-rebench, Vals, LiveBench) and the gaps left for a possible scoped own-run proposal. Each source enters as its own pinned, reviewed tranche |
 | T-018 | Write demand-identification note with competing empirical studies | FR-02, FR-06; W4 | M / draft (review) | [W4 identification note](research/W4-DEMAND-IDENTIFICATION.md): estimand, the filing supply constraint (CL-026) that invalidates naive estimation, confounders, five candidate strategies with data needs, and review questions. No elasticity estimated; P05 updated |
 
 ## Implementation queue — shell exception; full phase still gated
@@ -67,18 +68,38 @@ The requested texts are received; T-010 is complete for this scope. T-011–T-01
 | Public-source full-text retrieval fails DNS | T-003/T-004 and full-method portions of T-015–T-018 | Session environment/access restoration or lawful accessible documents | 2026-11-27; provisional indexed synthesis remains limited, not falsely complete |
 | Author decisions 2026-11-28 | Claim promotion; rubric adoption; literature use | yorkerhodes3 | Decided: filing copies authentic; financial reviewer is yorkerhodes3; literature files usable as attributed input ([decisions](SOURCES.md#author-decisions-2026-11-28)). Rubric selections approved as proposed (T-005, OQ-02). Pending: Phase 2 spend decision |
 | Phase 1 decisions raised 2026-11-28 | Primary coding clock; hypothesis decision rule; agent coverage | yorkerhodes3 | **Decided 2026-11-28** ([decisions](SOURCES.md#author-decisions-2026-11-28b)): `ffx-0.4` gold approved; rubric `0.4.1` approved as proposed; Bash Only kept as one protocol; Phase 2 spend approved. SWE-Bench Pro per-task data obtained 2026-11-29 ([R1](research/DATA-REQUESTS.md#r1-swebench-pro)) |
-| Phase 2 execution access | Own runs (workload and commercial clocks) | yorkerhodes3 | Spend approved 2026-11-28. Needed: an execution host, API keys as environment variables, the confirmed [model registry](research/phase2/models.json), and the Stage A cap ([plan §4](research/PHASE2-RUN-PLAN.md#ph2-needs)) |
+| Phase 2 execution access | Own runs (workload and commercial clocks) | yorkerhodes3 | **Paused 2026-11-29** by author direction: third-party results first (T-043); own runs return only as a scoped proposal. Spend approval of 2026-11-28 stands, not drawn on. Previously needed: an execution host, API keys as environment variables, the confirmed [model registry](research/phase2/models.json), and the Stage A cap ([plan §4](research/PHASE2-RUN-PLAN.md#ph2-needs)) |
 | SWE-Bench Pro per-task data | Primary coding benchmark clock | — | **Resolved 2026-11-29:** fetched anonymously from the maintainers' bucket through GitHub Actions, following their README ([R1](research/DATA-REQUESTS.md#r1-swebench-pro), SRC-036). Remaining gap: no 2026 per-task results exist there ([note §5](research/PHASE1-CODING-PRO.md#ph1p-issues)) |
 | Release reviewers not assigned | T-042 and public analytical release | yorkerhodes3 | 2026-11-27; proposed assignment/access checkpoint 2026-12-01, not an automated reminder |
+
+## Open for author review (2026-11-29)
+
+Items marked **decide** need an author answer before the related work continues. The others are review items: drafts that are published with "for review" status and wait for the author or a named reviewer.
+
+| Item | What to check | Where | Type |
+| --- | --- | --- | --- |
+| SWE-Bench Pro 2026 gap | The primary coding set's per-task data end in October 2025. Choose: capture 2026 V2 aggregates unpaired, ask the maintainers for per-task V2 results, or accept a 2025-only primary coding set | [Coding tranche §5](research/PHASE1-CODING-PRO.md#ph1p-issues) | **decide** |
+| Third-party order of work | Approve, reorder or cut the proposed ingestion order, and which gaps would justify a scoped own-run proposal | [Survey §4–5](research/THIRD-PARTY-RESULTS.md#tp-plan) | **decide** |
+| Literature review scope | Confirm that the review verifies CL-040–CL-051 as accurately reported (not as true findings), or narrow it | [Decisions 2026-11-29](SOURCES.md#author-decisions-2026-11-29) | **decide** (confirm) |
+| Phase 1 clock tranches | Methods, interpretation choices and results of the primary coding, coding-history, agent and commercial-availability tranches; claims CL-052–CL-060 | [Primary coding](research/PHASE1-CODING-PRO.md), [coding history](research/PHASE1-CODING-HISTORY.md), [agents](research/PHASE1-AGENT-HISTORY.md), [availability](research/PHASE1-COMMERCIAL-AVAILABILITY.md) | review |
+| Classification registers | Open-weight status and weight dates (SRC-034); host independence and US presence (SRC-035) are coordinator classifications from indexed excerpts | [SRC-034](SOURCES.md#src-034), [SRC-035](SOURCES.md#src-035) | review |
+| Rubric questions | Should a label also need a minimum number of matches, or of references followed for six months? Phase 2 plan §6 (SWE-Bench Pro V2 for own runs) is moot while own runs are paused | [P11 questions](paper/PAPER-DRAFT.md#p11), [Phase 2 plan §6](research/PHASE2-RUN-PLAN.md) | review |
+| Demand identification | Estimand and candidate strategies | [W4 note](research/W4-DEMAND-IDENTIFICATION.md#w4-review) (T-018) | review |
+| Model and lab | Data dictionary, task-energy engine and the indexed rebound lab | [DATA-DICTIONARY.md](DATA-DICTIONARY.md), `rebound.html` (T-023, T-025) | review (methods reviewer) |
+| Views | F02, F03, F05 and F08 against their sources | `equivalency.html`, `providers.html`, `uncertainty.html` (T-028, T-032) | review |
+| Snapshot r2 questions | The review questions published with snapshot `v0.4-review.2` | `docs/snapshots/v0.4-review.2/` (T-041) | review |
+| Independent evidence | R01–R06 summaries; indexed-source claims CL-006–CL-019 (still `unknown`) | [INDEPENDENT-EVIDENCE.md](research/INDEPENDENT-EVIDENCE.md) | review |
+| Site design | Recorded deviations from the lab design system | [SHELL-NOTES](docs/SHELL-NOTES.md) | review |
+| Release reviewers | Three scoped reviewers are not yet assigned | T-042; checkpoint 2026-12-01 | **assign** |
 
 ## Draft research status
 
 | Artifact | Current completion boundary | Ref |
 | --- | --- | --- |
 | v0.4 specification/plan and author attribution | Author approved 2026-11-28; evidence/release verdicts remain separate | FR-15, FR-16 |
-| Source register and ledger | Received filing-text provenance; W1 passages located for company claims (CL-001–CL-005, CL-011/012, CL-020–CL-025); all unverified pending review | FR-01, FR-02 |
+| Source register and ledger | Received filing-text provenance; W1 passages located for company claims (CL-001–CL-005, CL-011/012, CL-020–CL-025); company claims verified 2026-11-28 and literature claims 2026-11-29; benchmark-clock, indexed-source and model claims still `unknown` | FR-01, FR-02 |
 | Independent evidence synthesis R01–R06 | Scoped source summaries and checked algebra; not full W2–W6 research | FR-03, FR-04, FR-05 |
-| Literature tranche 01 | Seven supplied `05-lit` texts analyzed with line locators in [research/LITERATURE-TRANCHE-01.md](research/LITERATURE-TRANCHE-01.md). Draft, not reviewed. Recorded as SRC-020–SRC-026 and CL-040–CL-051 at verification state `unknown`; three files license-pending; paper integration pending | FR-02, FR-03, FR-05 |
+| Literature tranche 01 | Seven supplied `05-lit` texts analyzed with line locators in [research/LITERATURE-TRANCHE-01.md](research/LITERATURE-TRANCHE-01.md). **Reviewed by the author 2026-11-29**; CL-040–CL-051 `verified` as accurately reported from the supplied texts, not independently established ([decisions](SOURCES.md#author-decisions-2026-11-29)). Recorded as SRC-020–SRC-026; the three formerly license-pending files are usable as attributed input (2026-11-28) | FR-02, FR-03, FR-05 |
 | Paper P00–P12 | Prose/methods/synthetic checks and gaps linked to work and planned figures | FR-15 |
 | Task-energy model and rebound lab | Dictionary, engine, fixtures and F04/F07 illustrative indexed views; uncalibrated and unreviewed | FR-04–FR-07, FR-15 |
 
@@ -86,6 +107,7 @@ The requested texts are received; T-010 is complete for this scope. T-011–T-01
 
 | ID | Work | Completed | PR |
 | --- | --- | --- | --- |
+| Review record and third-party direction | Literature tranche review recorded (CL-040–CL-051); own runs paused; third-party results survey (T-043); author review list | 2026-11-29 | #32 |
 | Phase 1 primary coding | SWE-Bench Pro per-task extract (SRC-036), uniform rescoring checked against the maintainers' files, paired benchmark clock (CL-060) | 2026-11-29 | #31 |
 | Commercial availability | T8 availability conditions for the Phase 2 open candidates from 43 weekly registry extracts (CL-059) | 2026-11-28 | #30 |
 | Phase 2 preparation | Extraction runner and scorer (offline-tested), model registry, run plan, data requests | 2026-11-28 | #26 |
