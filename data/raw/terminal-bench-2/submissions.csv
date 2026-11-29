@@ -1,0 +1,76 @@
+submission,harness,models,providers,metadata,trials,tasks,mean_reward,exceptions,first_run,last_run
+0error-Ledger__Claude-Opus-4.7,scaffold-agent 0.4.1,anthropic/claude-opus-4-7,openrouter,yes,445,89,0.3978,215,2026-05-12,2026-05-12
+Ante__Gemini-3-Pro-Preview,ante unknown,gemini-3-pro-preview,Google,yes,445,89,0.6472,30,2025-12-31,2026-01-01
+Ante__Gemini-3.1-Pro-Preview,ante unknown,gemini-3-pro-preview,Google,yes,445,89,0.7371,83,2026-02-20,2026-02-21
+BashAgent__TermiGen-32B,qwen-agent 1.0.0,UCSB-SURFI/TermiGen-32B,UCSB-SURFI,yes,445,89,0.1933,162,2026-03-17,2026-03-18
+Capy__Claude-Opus-4.6,capy-build unknown,claude-opus-4-6,anthropic,yes,445,89,0.7528,70,2026-03-11,2026-03-11
+Capy__GPT-5.5,capy-build unknown,gpt-5.5,openai,yes,445,89,0.8315,27,2026-04-28,2026-04-28
+ClaudeCode__GLM-4.7,claude-code unknown,GLM-4.7,z-ai,yes,445,89,0.3326,48,2026-02-06,2026-02-07
+CodeBrain-1.5__GPT-5.3-Codex,ruley 1.0.0,gpt-5.3-codex,OpenAI,yes,445,89,0.8135,35,2026-03-25,2026-03-28
+CodeBrain-1__GPT-5.3-Codex,ruley 1.0.0,gpt-5.3-codex,OpenAI,yes,445,89,0.7034,36,2026-02-08,2026-02-09
+CodeBrain-1__Gemini-3-Pro-Preview,ruley 1.0.0,gemini-3-pro-preview,Google,yes,445,89,0.6225,35,2026-01-31,2026-02-05
+Codelia__GPT-5.3-Codex,codelia unknown,gpt-5.3-codex,openai,yes,445,89,0.7573,28,2026-03-19,2026-03-21
+Crux__Claude-Opus-4.6,claude-code-enhanced unknown;oracle 1.0.0;codex unknown;claude-code unknown;factory-droid 0.26.12,claude-opus-4-6,anthropic,yes,445,89,0.6112,78,2025-11-23,2026-02-19
+Deep-Agents__GPT-5.2-Codex,deepagent-harbor 0.0.1,gpt-5.2-codex,openai,yes,445,89,0.6584,82,2026-02-10,2026-02-10
+Dirac__Gemini-3-Flash-Preview,dirac 0.2.55,gemini-3-flash-preview,google,yes,445,89,0.6517,64,2026-04-18,2026-04-19
+Droid__Claude-Opus-4.6,Factory Droid unknown,claude-opus-4-6,anthropic,yes,445,89,0.6989,26,2026-01-29,2026-01-30
+Droid__GPT-5.3-Codex,Factory Droid unknown,gpt-5.3-codex,openai,yes,445,89,0.773,29,2026-02-16,2026-02-22
+Forge__GPT-5.4,forge unknown,gpt-5.4,OpenAI,yes,445,89,0.818,45,2026-03-07,2026-03-07
+Forge__Gemini-3.1-Pro-Preview,forge unknown,gemini-3.1-pro-preview,Google,yes,445,89,0.7843,63,2026-02-26,2026-02-26
+Forge__Opus-4.6,forge unknown,claude-opus-4-6,Anthropic,yes,445,89,0.818,53,2026-03-11,2026-03-11
+Gemini_CLI__Gemini-3-Flash-Preview,gemini-cli unknown,gemini-3-flash-preview,Google,yes,445,89,0.4742,57,2026-03-05,2026-03-05
+Gemini_CLI__Gemini-3.1-Pro-Preview,gemini-cli 0.34.0;gemini-cli 0.35.0;gemini-cli unknown,gemini-3.1-pro-preview,Google,yes,445,89,0.5978,69,2026-03-24,2026-03-25
+IndusAGICodingAgent__MiniMax-M2.7,IndusAGICodingAgent unknown,minimax/MiniMax-M2.7,Minimax,yes,445,89,0.3438,210,2026-03-21,2026-03-21
+IndusAGICodingAgent__gpt-5.3-codex,IndusAGICodingAgent unknown,gpt-5.3-codex,openai,yes,445,89,0.5865,106,2026-03-17,2026-03-17
+JJAgent__Multiple,jj-agent-harness 0.1.0,multiple,multiple,yes,890,89,0.8708,19,2026-05-04,2026-05-07
+Judy__Claude-Opus-4.6,judy 0.7.0,claude-opus-4.6,anthropic,yes,445,89,0.7191,86,2026-02-10,2026-02-13
+Judy__Gemini-3.1-Pro-Preview,judy 0.8.0,gemini-3.1-pro-preview,Google,yes,445,89,0.8022,94,2026-03-07,2026-03-08
+Junie_CLI__Gemini-3-Flash-Preview-Gemini-3.1-Pro-Preview-Claude-Opus-4.6-GPT-5.3-Codex,Junie 507.2,gemini-3-flash-preview;gemini-3.1-pro-preview;claude-opus-4-6;gpt-5.3-codex,Google;Google;anthropic;OpenAI,yes,445,89,0.7101,35,2026-03-06,2026-03-06
+LemonCode__GPT-5.3-Codex,Lemoncode-agent 1.0.0,gpt-3.5-codex;gemini-3.1-pro-preview,openai;google,yes,445,89,0.7843,22,2026-04-20,2026-04-24
+LemonHarness_GPT-5.3-CodeX,Lemoncode-agent 1.0.0,gpt-5.3-codex;gemini-3.1-pro-preview,openai;google,yes,445,89,0.8449,39,2026-04-25,2026-04-29
+MAYA__Claude-4.5-sonnet,final 1.5-official,claude-4.5-sonnet,anthropic,yes,445,89,0.427,14,2025-11-13,2025-12-09
+MAYA__Claude-4.6-opus,final 1.5-official,claude-4.6-opus,anthropic,yes,445,89,0.7191,11,2026-02-27,2026-03-09
+Meta-Harness__Claude-Opus-4.6,terminus-kira-env-bootstrap 1.1.0,claude-opus-4-6,anthropic,yes,445,89,0.764,35,2026-03-26,2026-03-26
+Mux__Claude-Opus-4.5,mux unknown,claude-opus-4-5,anthropic,yes,89,89,0.5843,8,2026-01-16,2026-01-16
+Mux__Claude-Opus-4.6,mux unknown,claude-opus-4-6,anthropic,yes,445,89,0.6652,46,2026-02-09,2026-02-10
+Mux__GPT-5.2,mux unknown,gpt-5.2,openai,yes,89,89,0.6067,12,2026-01-16,2026-01-16
+Mux__GPT-5.3-Codex,mux unknown,gpt-5.3-codex,openai,yes,445,89,0.7461,36,2026-02-11,2026-02-12
+NexAU-AHE__gpt-5.5,nexau unknown,gpt-5.5,openai,yes,445,89,0.8449,10,2026-05-01,2026-05-06
+OB-1_GPT-5.3-Codex-Claude-Opus-4.5-Claude-Opus-4.6,ob1-cli unknown,gpt-5.3-codex;claude-opus-4-6;claude-opus-4-5,openai;anthropic;anthropic,yes,445,89,0.7236,2,2026-02-21,2026-02-25
+OB-1_GPT-5.4-GPT-5.3-Codex-Claude-Opus-4.5-Claude-Opus-4.6,ob1-cli unknown,gpt-5.4;gpt-5.3-codex;claude-opus-4-6;claude-opus-4-5,openai;openai;anthropic;anthropic,yes,445,89,0.8247,1,2026-03-06,2026-03-10
+OpenCode__Claude-Opus-4.5,opencode unknown,claude-opus-4-5,anthropic,yes,89,89,0.5169,5,2026-01-11,2026-01-12
+OpenSage__GPT-5.3-Codex,sage unknown,gpt-5.3-codex,OpenAI,yes,445,89,0.7843,54,2026-03-04,2026-03-08
+OpenSage__Gemini-3-Pro-Preview,sage unknown,gemini-3-pro-preview,Google,yes,445,89,0.6517,25,2026-01-23,2026-02-13
+Polaris__Claude-Opus-4.7-GPT-5.5-Gemini-3.1-Pro,polaris 2.2.0 (Polaris);polaris unknown,claude-opus-4-7;gpt-5.5;gemini-3.1-pro-preview,anthropic;openai;google,yes,445,89,0.8202,2,2026-05-07,2026-05-07
+Simplai-Agent__Claude-Sonnet-4.6,terminal-agent 0.3.0,claude-sonnet-4-6,anthropic,yes,445,89,0.5213,90,2026-04-17,2026-04-17
+Simple-Codex__GPT-5.3-Codex,simple_codex unknown,gpt-5.3-codex,openai,yes,445,89,0.7461,92,2026-02-05,2026-02-05
+Terminus-KIRA__Claude-Opus-4.6,terminus-3-3 3.3.0,claude-opus-4-6,anthropic,yes,445,89,0.7438,81,2026-02-13,2026-02-13
+Terminus-KIRA__Gemini-3.1-Pro-Preview,terminus-3-3 3.3.0,gemini-3.1-pro-preview,Google,yes,445,89,0.7483,43,2026-02-20,2026-02-20
+Terminus2__Claude-Opus-4.6,terminus-2 2.0.0,claude-opus-4-6,anthropic,yes,445,89,0.6292,81,2026-02-06,2026-02-06
+Terminus2__DeepSeek-V3.2,terminus-2 2.0.0,deepseek-v3.2,deepseek,yes,445,89,0.3955,91,2026-02-07,2026-02-08
+Terminus2__GLM-4.7,terminus-2 2.0.0,glm-4.7,z-ai,yes,445,89,0.3303,161,2026-01-26,2026-01-27
+Terminus2__GLM-5,terminus-2 2.0.0,glm-5,z-ai,yes,445,89,0.5191,111,2026-02-14,2026-02-14
+Terminus2__GPT-5.3-Codex,terminus-2 2.0.0,gpt-5.3-codex,openai,yes,445,89,0.6472,92,2026-02-05,2026-02-05
+Terminus2__Kimi-k2.5,terminus-2 2.0.0,kimi-k2.5,kimi,yes,445,89,0.4247,101,2026-01-27,2026-01-28
+Terminus2__Minimax-m2.5,terminus-2 2.0.0,minimax-m2.5,Minimax,yes,445,89,0.4225,181,2026-02-17,2026-02-18
+WOZCODE__Claude-Opus-4-7,claude-wozcode-plugin unknown,claude-opus-4-7,anthropic,yes,445,89,0.8022,35,2026-04-19,2026-04-20
+Wecode__GPT-5.5,wecode-installed-thin wecode-cli 0.0.0,gpt-5.5,openai,yes,445,89,0.8809,101,2026-04-26,2026-04-29
+WozCode__Claude-Opus-4.6,claude-wozcode-plugin unknown,claude-opus-4-6,anthropic,yes,445,89,0.6809,52,2026-03-28,2026-03-29
+cchuter__minimax-m2.5,cchuter unknown,minimax-m2.5,minimax,yes,445,89,0.4225,178,2026-03-09,2026-03-15
+clnkr__GPT-5.5,clnkr 0.3.11,gpt-5.5,openai,yes,445,89,0.6607,39,2026-05-06,2026-05-07
+copilot-cli__claude-opus-4.6,copilot-cli unknown,claude-opus-4.6,anthropic,yes,445,89,0.6045,98,2026-04-02,2026-04-03
+dakou__qwen3-coder-480b,aone-agent 1.18.72-pre,Qwen/Qwen3-Coder-480B-A35B-Instruct-FP8,modelscope,yes,445,89,0.2719,95,2025-12-26,2025-12-26
+grok-cli__grok-4.20-0309-reasoning,grok-cli 1.1.1,grok-4.20-0309-reasoning,xai,yes,496,89,0.4214,186,2026-04-01,2026-04-01
+harness-agent__minimax-m2-7-highspeed,harness-agent unknown,MiniMax-M2.7-highspeed,minimax,yes,445,89,0.4247,130,2026-04-27,2026-05-02
+hookele__gpt5.1-codex-mini,hookele 0.0.1,gpt-5.1-codex-mini,openai,yes,445,89,0.6112,14,2026-01-15,2026-02-06
+just-another-coding-agent__GLM-5,just-another-coding-agent unknown,glm-5,zhipu,yes,445,89,0.4742,128,2026-03-28,2026-04-05
+little-coder__qwen3.5-9b,little-coder 0.1.24,Qwen/Qwen3.5-9B,llamacpp,yes,445,89,0.0921,8,2026-04-26,2026-04-27
+little-coder__qwen3.6-35b-a3b,little-coder 0.1.13;little-coder 0.1.14,Qwen/Qwen3.6-35B-A3B,llamacpp,yes,445,89,0.2382,15,2026-04-23,2026-04-26
+logos-latest__claude-opus-4.7,logos unknown,,,missing,445,89,0.836,43,2026-04-21,2026-04-21
+logos-ts__claude-opus-4.7,logos unknown,,,missing,445,89,0.8,200,2026-04-18,2026-04-19
+logos__claude-opus-4.6,logos unknown,claude-opus-4.6,anthropic,yes,445,89,0.6629,133,2026-04-07,2026-04-08
+pilot-real__claude-opus-4-6,pilot-real unknown,claude-opus-4-6,anthropic,yes,445,89,0.8202,6,2026-03-25,2026-03-28
+spoox-o-m__GPT-5-Nano,spoox-m unknown,gpt-5-nano,openai,yes,445,89,0.218,235,2026-03-22,2026-03-24
+spoox-o-m__GPT-5.3-Codex,spoox-m unknown,gpt-5.3-codex,openai,yes,445,89,0.7146,114,2026-03-15,2026-03-17
+terminus-2__AfterQuery-GPT-OSS-20B,terminus-2 2.0.0,gpt-oss-20b-rl,afterquery,yes,445,89,0.1685,200,2026-03-30,2026-03-30
+vix__claude-opus-4-7,vix v0.1.22;vix unknown,claude-opus-4-7,anthropic,yes,445,89,0.8989,57,2026-04-30,2026-05-01

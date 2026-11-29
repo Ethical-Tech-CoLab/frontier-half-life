@@ -138,11 +138,14 @@ test('F03 renders every release pair from the derived data and keeps censored re
   const html = await read('docs/equivalency.html');
   const agent = parseCSV(await read('data/derived/agent-history-pairs.csv')).rows.filter((row) => row.variant === 'released-checkpoints');
   const coding = [...parseCSV(await read('data/derived/coding-history-pairs.csv')).rows, ...parseCSV(await read('data/derived/coding-pro-pairs.csv')).rows,
-    ...parseCSV(await read('data/derived/coding-pro-board-pairs.csv')).rows.filter((row) => row.group === 'v2/full/mini-swe-agent')];
+    ...parseCSV(await read('data/derived/coding-pro-board-pairs.csv')).rows.filter((row) => row.group === 'v2/full/mini-swe-agent'),
+    ...parseCSV(await read('data/derived/agent-tb2-pairs.csv')).rows];
   assert.match(html, /id="release-pairs"/);
   assert.match(html, /id="pro-pairs"/);
   assert.match(html, /href="evidence\.html#cl-060"/);
   assert.match(html, /id="pro-v2-pairs"/);
+  assert.match(html, /id="tb2-pairs"/);
+  assert.match(html, /href="evidence\.html#cl-063"/);
   assert.match(html, /href="evidence\.html#cl-062"/);
   assert.match(html, /<a href="equivalency.html" data-site-link aria-current="page">Equivalency<\/a>/);
   assert.equal((html.match(/<tr data-status="/g) ?? []).length, agent.length + coding.length);

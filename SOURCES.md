@@ -416,6 +416,7 @@ These records support the [rubric selections](research/WORKLOAD-RUBRICS.md#selec
     - the website's 2.1 snapshot (`terminal-bench-website/lib/terminal-bench-2-1-leaderboard-snapshot.ts`, 2026-07-14) lists GLM-5.1 only under Claude Code;
     - the 4.x submissions in `harbor-framework/terminal-bench` use native harnesses.
   - No Terminal-Bench pair can be evaluated from reachable data.
+- **Superseded (2026-11-29):** the 2.0 leaderboard's per-trial data turned out to be public on Hugging Face (Apache-2.0) and mirrored on GitHub. Eight Terminus 2 submissions, including five open-weight models, are evaluated in [SRC-039](#src-039).
 - **Feeds:** Rubric selections §0.2; [agent tranche §5](research/PHASE1-AGENT-HISTORY.md#ph1a-coverage).
 
 <a id="src-032"></a>
@@ -524,6 +525,23 @@ These records support the [rubric selections](research/WORKLOAD-RUBRICS.md#selec
 - **Limit:** To be confirmed against vendor pages before publication.
 - **Side finding:** The Muse Spark Open licence was missing in CL-059. It is now indexed as the "Muse Model License with limited commercial terms". The commercial-availability tranche has not been re-run.
 - **Feeds:** CL-061, CL-062.
+
+<a id="src-039"></a>
+## SRC-039 — Terminal-Bench 2.0 leaderboard submissions, per-trial (pinned extract)
+
+- **Source:** Hugging Face dataset `harborframework/terminal-bench-2-leaderboard` (Apache-2.0), revision `572b2614be2c0cb2527e14f5b1e4026f1072e6c1`. Read from the GitHub mirror `prime-radiant-inc/terminal-bench-analysis@a15c7a4`. A 72-file sample matched Hugging Face byte for byte.
+- **Local copy:** [data/raw/terminal-bench-2](data/raw/terminal-bench-2/SOURCE.md):
+  - 3,560 Terminus 2 trials with whitelisted fields only;
+  - one row per submission for all 75 submissions.
+- **Access:** 2026-11-29. The mirror tarball came through the GitHub API; the metadata files and the integrity sample came through GitHub Actions (`capture-web` runs 46224860231 and 46225052248). Release dates for GPT-5.3-Codex (2026-02-05), Claude Opus 4.6 (2026-02-05) and GLM-4.7 (December 2025) are from Wikipedia pages captured in the same runs.
+- **Observed:**
+  - Eight submissions ran the neutral Terminus 2 harness. The frontier models are Claude Opus 4.6 and GPT-5.3-Codex; the open models are DeepSeek-V3.2, GLM-4.7, Kimi K2.5, GLM-5 and MiniMax-M2.5; the eighth is a fine-tune.
+  - Timeouts end 18–41% of trials. Settings and endpoints vary by submitter.
+  - GLM-5 ran from a local checkpoint on a private endpoint.
+  - Cost is recorded for two models only.
+- **Limit:** Self-submitted, with submitter-chosen settings. No Terminus 2 row exists for a model released after 2026-02-12.
+- **Use:** Secondary agent set ([note](research/PHASE1-AGENT-TERMINAL-BENCH.md)), plus the first measured cost-per-success figures (W2).
+- **Feeds:** CL-058, CL-063.
 
 ## Remaining source streams
 

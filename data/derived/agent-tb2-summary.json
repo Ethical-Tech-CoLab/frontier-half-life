@@ -1,0 +1,70 @@
+{
+  "rubric": "0.4.2",
+  "source": "SRC-039",
+  "task_set": "Terminal-Bench 2.0 (89 tasks, 5 trials each), Terminus 2 harness 2.0.0",
+  "role": "secondary agent set",
+  "cutoff": "2026-11-30",
+  "follow_up_end": "2026-03-30",
+  "delta_points": 8,
+  "status": "Published leaderboard submissions, paired by task; settings and endpoints vary by submitter; GLM-5 enters as a sensitivity only (checkpoint not established).",
+  "references": [
+    "GPT-5.3-Codex"
+  ],
+  "confirmed": {
+    "events": 0,
+    "references": 1,
+    "median_days": null,
+    "median_months": null,
+    "ci_lower_months": null,
+    "ci_upper_months": "not reached",
+    "within_6_months": 0,
+    "t14_label": "insufficient references",
+    "report_only_references": 0
+  },
+  "nominal": {
+    "events": 0,
+    "references": 1,
+    "median_days": null,
+    "median_months": null,
+    "ci_lower_months": null,
+    "ci_upper_months": "not reached",
+    "within_6_months": 0,
+    "t14_label": "insufficient references",
+    "report_only_references": 0
+  },
+  "confirmed_at_study_cutoff": {
+    "events": 0,
+    "references": 1,
+    "median_days": null,
+    "median_months": null,
+    "ci_lower_months": null,
+    "ci_upper_months": "not reached",
+    "within_6_months": 0,
+    "t14_label": "insufficient references",
+    "report_only_references": 0
+  },
+  "sensitivities": {
+    "leaderboard": {
+      "events": 0,
+      "references": 1,
+      "median_days": null,
+      "median_months": null,
+      "ci_lower_months": null,
+      "ci_upper_months": "not reached",
+      "within_6_months": 0,
+      "t14_label": "insufficient references",
+      "report_only_references": 0
+    },
+    "infrastructure_excluded": {
+      "events": 0,
+      "references": 1,
+      "median_days": null,
+      "median_months": null,
+      "ci_lower_months": null,
+      "ci_upper_months": "not reached",
+      "within_6_months": 0,
+      "t14_label": "insufficient references",
+      "report_only_references": 0
+    }
+  }
+}

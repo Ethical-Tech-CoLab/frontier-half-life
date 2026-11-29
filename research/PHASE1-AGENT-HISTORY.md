@@ -87,7 +87,9 @@ The author approved all four recommendations as part of rubric `0.4.1` and appro
 **Observation for the next rubric review (no change proposed now):** with follow-up ending at a source's last observation, a label can rest on very few matches, as in §3. A minimum number of matches, or of references followed for at least six months, would make labels sturdier.
 
 <a id="ph1a-coverage"></a>
-## 5. Terminal-Bench (secondary set): no evaluable pairs
+## 5. Terminal-Bench (secondary set): no evaluable pairs — superseded 2026-11-29
+
+**Update:** the 2.0 leaderboard's per-trial data are public on Hugging Face and mirrored on GitHub. The Terminus 2 rows are evaluated in the [Terminal-Bench tranche](PHASE1-AGENT-TERMINAL-BENCH.md) (SRC-039, CL-063). The original note, kept for the record:
 
 The rubric admits only Terminal-Bench 2.0 rows run with the neutral Terminus 2 harness. Those rows are served from the Harbor hub API, which is unreachable from this environment and not mirrored on GitHub. In the data that is committed (2.1 submissions, the website's 2.1 snapshot and the 4.x submissions), every Terminus 2 row is a closed model, and open models appear only under vendor or third-party harnesses ([SRC-031](../SOURCES.md#src-031)). Comparing across harnesses would break the rubric's protocol match, so the secondary agent clock is **not evaluable** from reachable data. This is a coverage gap, not a finding about catch-up. Hub access from another environment would close it.
 

@@ -14,7 +14,8 @@ import { promisify } from 'node:util';
 const run = promisify(execFile);
 const HEADERS = ['content-type', 'last-modified', 'etag', 'date', 'x-robots-tag', 'cache-control'];
 const sha256 = (data) => createHash('sha256').update(data).digest('hex');
-export const slug = (url) => url.replace(/^https?:\/\//, '').replace(/[^a-z0-9]+/gi, '_').replace(/^_|_$/g, '').slice(0, 120);
+// Readable prefix plus a hash of the full URL, so long URLs that share a prefix cannot overwrite each other.
+export const slug = (url) => `${url.replace(/^https?:\/\//, '').replace(/[^a-z0-9]+/gi, '_').replace(/^_|_$/g, '').slice(0, 100)}_${createHash('sha256').update(url).digest('hex').slice(0, 10)}`;
 
 async function raw(url) {
   const response = await fetch(url, { redirect: 'follow', headers: { 'User-Agent': 'Mozilla/5.0 (compatible; frontier-half-life research capture; +https://github.com/Ethical-Tech-CoLab/frontier-half-life)' } });

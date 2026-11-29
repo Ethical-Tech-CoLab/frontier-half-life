@@ -23,7 +23,7 @@ test('SWE-Bench Pro aggregate outputs are current and the pinned rows match thei
   assert.deepEqual(Object.keys(summary.groups).sort(), ['v1/public/swe-agent', 'v2/full/mini-swe-agent']);
   for (const group of Object.values(summary.groups)) assert.equal(group.confirmed.t14_label, 'insufficient references');
   const v2 = summary.groups['v2/full/mini-swe-agent'];
-  assert.deepEqual([v2.saturated_references, v2.non_flagship_references, v2.confirmed.references, v2.confirmed.report_only_references], [2, 2, 0, 2]);
+  assert.deepEqual([v2.saturated_references, v2.non_flagship_references, v2.confirmed.references, v2.confirmed.report_only_references], [2, 1, 0, 2]);
   assert.match(v2.exposure_flag, /exposure/);
   assert.equal(summary.groups['v1/public/swe-agent'].confirmed.references, 3);
 });

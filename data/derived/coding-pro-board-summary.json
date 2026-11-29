@@ -92,7 +92,7 @@
         "report_only_references": 2
       },
       "saturated_references": 2,
-      "non_flagship_references": 2,
+      "non_flagship_references": 1,
       "exposure_flag": "publisher reports likely training-time exposure on the V2 public set (SRC-037)"
     }
   },
