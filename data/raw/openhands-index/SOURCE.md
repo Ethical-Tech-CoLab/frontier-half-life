@@ -12,7 +12,7 @@
   - `swe-bench-instances.csv` holds 17,000 rows, one per (model, instance), with resolved (1/0) and cost in USD as recorded.
   - `MANIFEST.csv` holds checksums.
 - **Not kept:** the index's other task sets (SWT-bench, GAIA, commit0, SWE-bench multimodal). They are not in rubric `0.4.2`.
-- **Checks:** every model's per-instance resolved share reproduces its published score within 0.2 points (Gemini 3.1 Pro: 77.0 against 76.8).
+- **Checks:** every model's per-instance resolved share reproduces its published score within 0.2 points (Gemini 3.1 Pro: 77.0 against 76.8). Summed per-instance costs do not always reproduce the published cost per instance. Nineteen of 34 models differ by more than 1%, all but two of them lower, by up to 9.7% (MiniMax-M3). The project uses the per-instance records (see the [note](../../../research/PHASE1-CODING-OPENHANDS.md#oh-cost)).
 - **Observed:**
   - **Versions vary.** OpenHands versions run from v1.8.3 (most January 2026 runs) to v1.28.0 (June 2026).
   - **Dates.** Release dates are the index maintainers' entries; their guide requires a sourced quote.
