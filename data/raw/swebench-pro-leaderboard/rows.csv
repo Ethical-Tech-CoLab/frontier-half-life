@@ -1,0 +1,62 @@
+board,tab,rank,label,harness,model_label,effort,company,score_pct,ci_half_width_pct,posted,api_id,deprecated,capture_sha256
+v1,public,1,Muse Spark 1.1*,mini-swe-agent,Muse Spark 1.1,,meta,61.5,3.1,2026-07-09,,false,08adff611702383ef5c8830ec7209437e792ddff3d51a6e1a829056eedb1abcb
+v1,public,2,gpt-5.4 (xHigh)*,mini-swe-agent,gpt-5.4,xHigh,openai,59.1,3.56,2026-04-08,,false,08adff611702383ef5c8830ec7209437e792ddff3d51a6e1a829056eedb1abcb
+v1,public,3,Muse Spark*,mini-swe-agent,Muse Spark,,meta,55,3.6,2026-04-08,,false,08adff611702383ef5c8830ec7209437e792ddff3d51a6e1a829056eedb1abcb
+v1,public,4,claude-opus-4-6 (thinking)*,mini-swe-agent,claude-opus-4-6,thinking,anthropic,51.9,3.61,2026-04-08,,false,08adff611702383ef5c8830ec7209437e792ddff3d51a6e1a829056eedb1abcb
+v1,public,5,gemini-3.1-pro (thinking)*,mini-swe-agent,gemini-3.1-pro,thinking,google,46.1,3.6,2026-04-08,,false,08adff611702383ef5c8830ec7209437e792ddff3d51a6e1a829056eedb1abcb
+v1,public,6,claude-opus-4-5-20251101,swe-agent,claude-opus-4-5-20251101,,anthropic,45.89,3.6,2025-12-11,,false,08adff611702383ef5c8830ec7209437e792ddff3d51a6e1a829056eedb1abcb
+v1,public,7,claude-4-5-Sonnet,swe-agent,claude-4-5-Sonnet,,anthropic,43.6,3.6,2025-09-19,,false,08adff611702383ef5c8830ec7209437e792ddff3d51a6e1a829056eedb1abcb
+v1,public,8,gemini-3-pro-preview,swe-agent,gemini-3-pro-preview,,google,43.3,3.6,2025-11-26,,false,08adff611702383ef5c8830ec7209437e792ddff3d51a6e1a829056eedb1abcb
+v1,public,9,claude-4-Sonnet,swe-agent,claude-4-Sonnet,,anthropic,42.7,3.59,2025-09-19,,false,08adff611702383ef5c8830ec7209437e792ddff3d51a6e1a829056eedb1abcb
+v1,public,10,gpt-5-2025-08-07 (High),swe-agent,gpt-5-2025-08-07,High,openai,41.78,3.49,2025-11-26,,false,08adff611702383ef5c8830ec7209437e792ddff3d51a6e1a829056eedb1abcb
+v1,public,11,gpt-5.2-codex,swe-agent,gpt-5.2-codex,,openai,41.04,3.57,2026-01-27,,false,08adff611702383ef5c8830ec7209437e792ddff3d51a6e1a829056eedb1abcb
+v1,public,12,claude-4-5-haiku,swe-agent,claude-4-5-haiku,,anthropic,39.45,3.55,2025-09-19,,false,08adff611702383ef5c8830ec7209437e792ddff3d51a6e1a829056eedb1abcb
+v1,public,13,qwen3-coder-480b-a35b,swe-agent,qwen3-coder-480b-a35b,,alibaba,38.7,3.55,2026-01-27,,false,08adff611702383ef5c8830ec7209437e792ddff3d51a6e1a829056eedb1abcb
+v1,public,14,minimax-2.1,swe-agent,minimax-2.1,,minimax,36.81,3.55,2026-01-12,,false,08adff611702383ef5c8830ec7209437e792ddff3d51a6e1a829056eedb1abcb
+v1,public,15,gemini-3-flash,swe-agent,gemini-3-flash,,google,34.63,3.55,2026-01-12,,false,08adff611702383ef5c8830ec7209437e792ddff3d51a6e1a829056eedb1abcb
+v1,public,16,gpt-5.2,swe-agent,gpt-5.2,,openai,29.94,2.15,2026-01-27,,false,08adff611702383ef5c8830ec7209437e792ddff3d51a6e1a829056eedb1abcb
+v1,public,17,kimi-k2-instruct,swe-agent,kimi-k2-instruct,,moonshot,27.67,3.25,2025-09-19,,false,08adff611702383ef5c8830ec7209437e792ddff3d51a6e1a829056eedb1abcb
+v1,public,18,qwen3-235b-a22b,swe-agent,qwen3-235b-a22b,,alibaba,21.41,2.25,2026-01-27,,false,08adff611702383ef5c8830ec7209437e792ddff3d51a6e1a829056eedb1abcb
+v1,public,19,gpt-oss-120b,swe-agent,gpt-oss-120b,,openai,16.2,2.67,2026-01-27,,false,08adff611702383ef5c8830ec7209437e792ddff3d51a6e1a829056eedb1abcb
+v1,public,20,deepseek-v3p2,swe-agent,deepseek-v3p2,,deepseek,15.56,2.63,2026-01-27,,false,08adff611702383ef5c8830ec7209437e792ddff3d51a6e1a829056eedb1abcb
+v1,public,21,gemma-3-27b-it,swe-agent,gemma-3-27b-it,,google,11.38,2.15,2026-01-27,,false,08adff611702383ef5c8830ec7209437e792ddff3d51a6e1a829056eedb1abcb
+v1,public,22,llama3-1-405b-instruct,swe-agent,llama3-1-405b-instruct,,meta,11.18,2.15,2026-01-27,,false,08adff611702383ef5c8830ec7209437e792ddff3d51a6e1a829056eedb1abcb
+v1,public,23,glm-4.6,swe-agent,glm-4.6,,zai,9.67,2.15,2026-01-27,,false,08adff611702383ef5c8830ec7209437e792ddff3d51a6e1a829056eedb1abcb
+v1,public,24,llama4-maverick-17b-instruct,swe-agent,llama4-maverick-17b-instruct,,meta,5.24,1.24,2026-01-27,,false,08adff611702383ef5c8830ec7209437e792ddff3d51a6e1a829056eedb1abcb
+v1,public,25,codestral-2405,swe-agent,codestral-2405,,mistral,1.51,1.51,2026-01-27,,false,08adff611702383ef5c8830ec7209437e792ddff3d51a6e1a829056eedb1abcb
+v2,full,1,Claude Opus 5 (Claude Code) xhigh,claude-code,Claude Opus 5,xhigh,anthropic,99.4,0.4,2026-10-07,,false,0d2cafc2c9efe0bb480bee2c53cdaa928e5dc3e9eb2da23d5b524f15deb678fa
+v2,full,2,Gemini 4 Argon (mini-swe-agent) high,mini-swe-agent,Gemini 4 Argon,high,google,99.22,0.45,2026-10-14,openai/gemini/gemini-4-argon,false,0d2cafc2c9efe0bb480bee2c53cdaa928e5dc3e9eb2da23d5b524f15deb678fa
+v2,full,2,Claude Fable 5.1 (Claude Code) high,claude-code,Claude Fable 5.1,high,anthropic,99.1,0.5,2026-10-07,,false,0d2cafc2c9efe0bb480bee2c53cdaa928e5dc3e9eb2da23d5b524f15deb678fa
+v2,full,3,Kimi K3 (mini-swe-agent) max,mini-swe-agent,Kimi K3,max,moonshot,97.7,0.9,2026-10-07,,false,0d2cafc2c9efe0bb480bee2c53cdaa928e5dc3e9eb2da23d5b524f15deb678fa
+v2,full,4,Inkling 2 Small (mini-swe-agent) xhigh,mini-swe-agent,Inkling 2 Small,xhigh,thinkingmachines,97.66,1.46,2026-11-06,,false,0d2cafc2c9efe0bb480bee2c53cdaa928e5dc3e9eb2da23d5b524f15deb678fa
+v2,full,5,GPT 6 Astra (Codex) high,codex,GPT 6 Astra,high,openai,96.9,1.1,2026-10-07,,false,0d2cafc2c9efe0bb480bee2c53cdaa928e5dc3e9eb2da23d5b524f15deb678fa
+v2,full,5,Muse Wonder 1.0 (mini-swe-agent) xhigh,mini-swe-agent,Muse Wonder 1.0,xhigh,meta,96.73,1.12,2026-10-14,openai/meta_ai/muse-wonder-1.0,false,0d2cafc2c9efe0bb480bee2c53cdaa928e5dc3e9eb2da23d5b524f15deb678fa
+v2,full,6,MiniMax M3.1 Flash (mini-swe-agent) xhigh,mini-swe-agent,MiniMax M3.1 Flash,xhigh,minimax,96.57,1.16,2026-11-02,openai/fireworks_ai/minimax-m3p1-flash,false,0d2cafc2c9efe0bb480bee2c53cdaa928e5dc3e9eb2da23d5b524f15deb678fa
+v2,full,6,GPT 6.1 Sol (mini-swe-agent) xhigh,mini-swe-agent,GPT 6.1 Sol,xhigh,openai,96.11,1.24,2026-10-07,gpt-6.1-sol,false,0d2cafc2c9efe0bb480bee2c53cdaa928e5dc3e9eb2da23d5b524f15deb678fa
+v2,full,7,Claude Sonnet 5.5 (mini-swe-agent) xhigh,mini-swe-agent,Claude Sonnet 5.5,xhigh,anthropic,95.79,1.3,2026-10-12,anthropic/claude-sonnet-5-5,false,0d2cafc2c9efe0bb480bee2c53cdaa928e5dc3e9eb2da23d5b524f15deb678fa
+v2,full,7,GLM 5.3 (mini-swe-agent) max,mini-swe-agent,GLM 5.3,max,zai,95.6,1.3,2026-10-07,,false,0d2cafc2c9efe0bb480bee2c53cdaa928e5dc3e9eb2da23d5b524f15deb678fa
+v2,full,8,GPT 5.6 Sol (Codex) xhigh,codex,GPT 5.6 Sol,xhigh,openai,95.5,1.4,2026-10-07,,false,0d2cafc2c9efe0bb480bee2c53cdaa928e5dc3e9eb2da23d5b524f15deb678fa
+v2,full,8,Muse Spark Open (mini-swe-agent) xhigh,mini-swe-agent,Muse Spark Open,xhigh,meta,95.02,1.43,2026-10-16,openai/fireworks_ai/muse-spark-open,false,0d2cafc2c9efe0bb480bee2c53cdaa928e5dc3e9eb2da23d5b524f15deb678fa
+v2,full,9,Gemini 3.8 Flash (mini-swe-agent) high,mini-swe-agent,Gemini 3.8 Flash,high,google,94.86,1.46,2026-10-07,,false,0d2cafc2c9efe0bb480bee2c53cdaa928e5dc3e9eb2da23d5b524f15deb678fa
+v2,full,10,Claude Sonnet 5 (Claude Code) xhigh,claude-code,Claude Sonnet 5,xhigh,anthropic,93.15,1.71,2026-10-07,,false,0d2cafc2c9efe0bb480bee2c53cdaa928e5dc3e9eb2da23d5b524f15deb678fa
+v2,full,11,GPT 5.6 Terra (Codex) xhigh,codex,GPT 5.6 Terra,xhigh,openai,92.37,1.81,2026-10-07,,false,0d2cafc2c9efe0bb480bee2c53cdaa928e5dc3e9eb2da23d5b524f15deb678fa
+v2,full,12,Inkling (mini-swe-agent) xhigh,mini-swe-agent,Inkling,xhigh,thinkingmachines,89.88,2.1,2026-10-07,,false,0d2cafc2c9efe0bb480bee2c53cdaa928e5dc3e9eb2da23d5b524f15deb678fa
+v2,full,13,Claude Haiku 5.5 (mini-swe-agent) high,mini-swe-agent,Claude Haiku 5.5,high,anthropic,87.23,2.36,2026-10-08,claude-haiku-5-5,false,0d2cafc2c9efe0bb480bee2c53cdaa928e5dc3e9eb2da23d5b524f15deb678fa
+v2,hard,1,Claude Opus 5 (Claude Code) xhigh,claude-code,Claude Opus 5,xhigh,anthropic,98,0,2026-09-22,,false,0d2cafc2c9efe0bb480bee2c53cdaa928e5dc3e9eb2da23d5b524f15deb678fa
+v2,hard,2,Claude Fable 5.1 (Claude Code) high,claude-code,Claude Fable 5.1,high,anthropic,92.2,0,2026-09-22,,false,0d2cafc2c9efe0bb480bee2c53cdaa928e5dc3e9eb2da23d5b524f15deb678fa
+v2,hard,3,Gemini 4 Argon (mini-swe-agent) high,mini-swe-agent,Gemini 4 Argon,high,google,92.16,0,2026-10-14,openai/gemini/gemini-4-argon,false,0d2cafc2c9efe0bb480bee2c53cdaa928e5dc3e9eb2da23d5b524f15deb678fa
+v2,hard,4,GPT 6 Astra (Codex) high,codex,GPT 6 Astra,high,openai,90.2,0,2026-09-22,,false,0d2cafc2c9efe0bb480bee2c53cdaa928e5dc3e9eb2da23d5b524f15deb678fa
+v2,hard,4,Muse Wonder 1.0 (mini-swe-agent) xhigh,mini-swe-agent,Muse Wonder 1.0,xhigh,meta,90.2,0,2026-10-14,openai/meta_ai/muse-wonder-1.0,false,0d2cafc2c9efe0bb480bee2c53cdaa928e5dc3e9eb2da23d5b524f15deb678fa
+v2,hard,6,Claude Sonnet 5 (Claude Code) xhigh,claude-code,Claude Sonnet 5,xhigh,anthropic,88.2,0,2026-09-22,,false,0d2cafc2c9efe0bb480bee2c53cdaa928e5dc3e9eb2da23d5b524f15deb678fa
+v2,hard,6,Kimi K3 (mini-swe-agent) max,mini-swe-agent,Kimi K3,max,moonshot,88.2,0,2026-09-22,,false,0d2cafc2c9efe0bb480bee2c53cdaa928e5dc3e9eb2da23d5b524f15deb678fa
+v2,hard,8,GPT 5.6 Terra (Codex) xhigh,codex,GPT 5.6 Terra,xhigh,openai,86.3,0,2026-09-22,,false,0d2cafc2c9efe0bb480bee2c53cdaa928e5dc3e9eb2da23d5b524f15deb678fa
+v2,hard,8,Inkling 2 Small (mini-swe-agent) xhigh,mini-swe-agent,Inkling 2 Small,xhigh,thinkingmachines,86.27,0,2026-11-06,,false,0d2cafc2c9efe0bb480bee2c53cdaa928e5dc3e9eb2da23d5b524f15deb678fa
+v2,hard,9,MiniMax M3.1 Flash (mini-swe-agent) xhigh,mini-swe-agent,MiniMax M3.1 Flash,xhigh,minimax,84.31,0,2026-11-02,openai/fireworks_ai/minimax-m3p1-flash,false,0d2cafc2c9efe0bb480bee2c53cdaa928e5dc3e9eb2da23d5b524f15deb678fa
+v2,hard,10,GLM 5.3 (mini-swe-agent) max,mini-swe-agent,GLM 5.3,max,zai,84.3,0,2026-09-22,,false,0d2cafc2c9efe0bb480bee2c53cdaa928e5dc3e9eb2da23d5b524f15deb678fa
+v2,hard,11,GPT 5.6 Sol (Codex) xhigh,codex,GPT 5.6 Sol,xhigh,openai,82.4,0,2026-09-22,,false,0d2cafc2c9efe0bb480bee2c53cdaa928e5dc3e9eb2da23d5b524f15deb678fa
+v2,hard,12,Muse Spark Open (mini-swe-agent) xhigh,mini-swe-agent,Muse Spark Open,xhigh,meta,82.35,0,2026-10-16,openai/fireworks_ai/muse-spark-open,false,0d2cafc2c9efe0bb480bee2c53cdaa928e5dc3e9eb2da23d5b524f15deb678fa
+v2,hard,13,Claude Sonnet 5.5 (mini-swe-agent) xhigh,mini-swe-agent,Claude Sonnet 5.5,xhigh,anthropic,70.59,0,2026-10-12,anthropic/claude-sonnet-5-5,false,0d2cafc2c9efe0bb480bee2c53cdaa928e5dc3e9eb2da23d5b524f15deb678fa
+v2,hard,14,Gemini 3.8 Flash (mini-swe-agent) high,mini-swe-agent,Gemini 3.8 Flash,high,google,58.8,0,2026-09-22,,false,0d2cafc2c9efe0bb480bee2c53cdaa928e5dc3e9eb2da23d5b524f15deb678fa
+v2,hard,15,Inkling (mini-swe-agent) xhigh,mini-swe-agent,Inkling,xhigh,thinkingmachines,56.9,0,2026-09-22,,false,0d2cafc2c9efe0bb480bee2c53cdaa928e5dc3e9eb2da23d5b524f15deb678fa
+v2,hard,16,Claude Haiku 5.5 (mini-swe-agent) high,mini-swe-agent,Claude Haiku 5.5,high,anthropic,52.94,13.01,2026-10-08,claude-haiku-5-5,false,0d2cafc2c9efe0bb480bee2c53cdaa928e5dc3e9eb2da23d5b524f15deb678fa
+v2,hard,17,Claude Haiku 4.5 (Claude Code) xhigh,claude-code,Claude Haiku 4.5,xhigh,anthropic,25.5,0,2026-09-22,,false,0d2cafc2c9efe0bb480bee2c53cdaa928e5dc3e9eb2da23d5b524f15deb678fa

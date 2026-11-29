@@ -1,0 +1,4 @@
+page,url,final_url,captured_at,status,raw_bytes,raw_sha256
+v1,https://labs.scale.com/leaderboard/swe_bench_pro,https://labs.scale.com/leaderboard/swe_bench_pro,2026-11-29T03:45:36.983Z,200,154140,08adff611702383ef5c8830ec7209437e792ddff3d51a6e1a829056eedb1abcb
+v2,https://labs.scale.com/leaderboard/swe_bench_pro_public_v2,https://labs.scale.com/leaderboard/swe_bench_pro_public_v2,2026-11-29T03:47:14.943Z,200,148097,0d2cafc2c9efe0bb480bee2c53cdaa928e5dc3e9eb2da23d5b524f15deb678fa
+blog,https://labs.scale.com/blog/swe-bench-pro-v2,https://labs.scale.com/blog/swe-bench-pro-v2,2026-11-29T03:45:58.474Z,200,280416,412081e7360fde327073a4f2ff70bfd21f10cbd04ac4abe1d79bbf9c31fa8746

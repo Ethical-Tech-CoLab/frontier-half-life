@@ -1,0 +1,100 @@
+{
+  "rubric": "0.4.1",
+  "source": "SRC-037",
+  "cutoff": "2026-11-30",
+  "status": "Published aggregates, unpaired. Separate from the per-task V1 clock (CL-060). V2 public scores are near ceiling and the publisher reports likely training-time exposure.",
+  "groups": {
+    "v1/public/swe-agent": {
+      "tasks": 730,
+      "delta_points": 3,
+      "follow_up_end": "2026-01-27",
+      "references": [
+        "Claude Sonnet 4",
+        "Claude Sonnet 4.5",
+        "Claude Opus 4.5"
+      ],
+      "confirmed": {
+        "events": 0,
+        "references": 3,
+        "median_days": null,
+        "median_months": null,
+        "ci_lower_months": null,
+        "ci_upper_months": "not reached",
+        "within_6_months": 0,
+        "t14_label": "insufficient references"
+      },
+      "nominal": {
+        "events": 0,
+        "references": 3,
+        "median_days": null,
+        "median_months": null,
+        "ci_lower_months": null,
+        "ci_upper_months": "not reached",
+        "within_6_months": 0,
+        "t14_label": "insufficient references"
+      },
+      "confirmed_at_study_cutoff": {
+        "events": 0,
+        "references": 3,
+        "median_days": null,
+        "median_months": null,
+        "ci_lower_months": null,
+        "ci_upper_months": "not reached",
+        "within_6_months": 0,
+        "t14_label": "insufficient references"
+      },
+      "saturated_references": 0
+    },
+    "v2/full/mini-swe-agent": {
+      "tasks": 642,
+      "delta_points": 3,
+      "follow_up_end": "2026-11-06",
+      "references": [
+        "Claude Sonnet 5.5",
+        "GPT-6.1 Sol"
+      ],
+      "confirmed": {
+        "events": 2,
+        "references": 2,
+        "median_days": 16,
+        "median_months": 0.53,
+        "ci_lower_months": 0.53,
+        "ci_upper_months": 0.56,
+        "within_6_months": 2,
+        "t14_label": "insufficient references"
+      },
+      "nominal": {
+        "events": 2,
+        "references": 2,
+        "median_days": 16,
+        "median_months": 0.53,
+        "ci_lower_months": 0.53,
+        "ci_upper_months": 0.56,
+        "within_6_months": 2,
+        "t14_label": "insufficient references"
+      },
+      "confirmed_at_study_cutoff": {
+        "events": 2,
+        "references": 2,
+        "median_days": 16,
+        "median_months": 0.53,
+        "ci_lower_months": 0.53,
+        "ci_upper_months": 0.56,
+        "within_6_months": 2,
+        "t14_label": "insufficient references"
+      },
+      "saturated_references": 2
+    }
+  },
+  "not_evaluable": {
+    "v1/public/mini-swe-agent": "no: no open-weight model run with this harness",
+    "v2/full/claude-code": "no: no open-weight model run with this harness",
+    "v2/full/codex": "no: no open-weight model run with this harness",
+    "v2/hard/claude-code": "no: fewer than 80 tasks",
+    "v2/hard/mini-swe-agent": "no: fewer than 80 tasks",
+    "v2/hard/codex": "no: fewer than 80 tasks"
+  },
+  "excluded_rows": {
+    "gpt-oss-120b": "Published 16.20% equals the 50-call, $1-capped paper run (SRC-036), not the standard configuration"
+  }
+}

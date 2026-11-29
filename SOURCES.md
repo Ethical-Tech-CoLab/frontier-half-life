@@ -8,6 +8,7 @@
 1. **Literature tranche 01 reviewed.** The author reported reviewing [LITERATURE-TRANCHE-01.md](research/LITERATURE-TRANCHE-01.md). CL-040–CL-051 are recorded `verified` with reviewer and date, as the financial review was. Here `verified` means the claim accurately reports what the supplied text says; it does not mean the finding is independently established. Confidence, classification and the other caveats are unchanged, and relayed figures remain relays. The coordinator inferred this scope from the review report; the author may narrow it.
 2. **Third-party results first; own runs paused.** The author directed that other projects' published results be researched and reused rather than running models ourselves, with own runs treated as a research task only where complex results are needed. Own runs are paused. The Phase 2 spend approval of 2026-11-28 stands but is not drawn on. A survey and proposed order of work are in [research/THIRD-PARTY-RESULTS.md](research/THIRD-PARTY-RESULTS.md) (T-043). Own runs return only as a scoped proposal for a gap no published source fills.
 3. **SWE-Bench Pro per-task data.** The author asked the coordinator to follow the maintainers' repository instructions. The public bucket allowed anonymous reads, so the data were fetched through GitHub Actions without an AWS account ([SRC-036](#src-036)). This supersedes item 3 of the [second 2026-11-28 set](#author-decisions-2026-11-28b).
+4. **SWE-Bench Pro 2026 gap: capture aggregates for now** (decided later the same day). Scale's published leaderboard aggregates were captured and pinned as [SRC-037](#src-037), and evaluated unpaired within one board, tab and harness at a time ([note §6](research/PHASE1-CODING-PRO.md#ph1p-board)). Asking the maintainers for per-task V2 results stays open for later.
 
 <a id="author-decisions-2026-11-28b"></a>
 **Author decisions, 2026-11-28, second set (yorkerhodes3):**
@@ -484,6 +485,38 @@ These records support the [rubric selections](research/WORKLOAD-RUBRICS.md#selec
 - **Limit:** Results stop in October 2025. Kimi K2 Instruct's standard run has a per-task file but no trajectories. Logged costs are not comparable across vendors.
 - **Use:** Primary coding benchmark clock ([note](research/PHASE1-CODING-PRO.md)).
 - **Feeds:** CL-058, CL-060.
+
+<a id="src-037"></a>
+## SRC-037 — Scale AI SWE-Bench Pro leaderboards and V2 blog (pinned aggregates)
+
+- **Source:** `labs.scale.com/leaderboard/swe_bench_pro` (V1: Public and Private tabs), `labs.scale.com/leaderboard/swe_bench_pro_public_v2` (V2: Full and HARD tabs) and `labs.scale.com/blog/swe-bench-pro-v2` (2026-09-22).
+- **Local copy:** [data/raw/swebench-pro-leaderboard](data/raw/swebench-pro-leaderboard/SOURCE.md). It holds 61 rows of factual fields: label, harness, effort, score, 95% half-width and posting date. It also holds the blog's resolved counts, and the SHA-256 of each capture.
+- **Access:** Captured 2026-11-29 by GitHub Actions (`capture-web`, runs 46221791359 and 46221903680), because the build sandbox cannot resolve scale.com. robots.txt allows `/leaderboard`. Scale's Website Terms license use "for your own internal purposes", so no page copies are committed, and publication is raised for the author.
+- **Observed:**
+  - The V1 board has been revised since the maintainers' per-task files (GPT-5 high: 41.78% on the board against 36.30% on GitHub). The V1 SWE-agent rows end on 2026-01-27; 2026 V1 rows used mini-swe-agent and include no open-weight model.
+  - On V2, the flagship models ran only in their vendors' harnesses: Claude Code for Claude Opus 5 and Fable 5.1, Codex for GPT-6 Astra and GPT-5.6. Open models ran in mini-swe-agent.
+  - Scores on the V2 public set lie between 87% and 99%. The blog reports a large public-versus-private gap and names training-time exposure as the more plausible cause.
+- **Limit:** Aggregates only, unpaired. Posting dates are not evaluation dates. Published V2 intervals are narrower than binomial ones.
+- **Use:** Published-aggregate SWE-Bench Pro clock ([note §6](research/PHASE1-CODING-PRO.md#ph1p-board)).
+- **Feeds:** CL-058, CL-061, CL-062.
+
+<a id="src-038"></a>
+## SRC-038 — Release and weight-date register for SWE-Bench Pro board models (indexed excerpts)
+
+- **URLs:**
+  - Claude Sonnet 5.5 (2026-09-28) and Claude Haiku 5.5 (2026-10-07): https://support.claude.com/en/articles/12138966-release-notes.md
+  - GPT-6.1 Sol (2026-09-29): https://openai.com/research/index/release/ and https://en.wikipedia.org/wiki/GPT-6.1
+  - GLM-5.3 (announced 2026-08-14; weights 2026-08-27 or 2026-08-28; the later date is used; custom MIT-style licence): https://www.llm-releases.com/models/glm-5-3 and https://docs.tokios.com/models/glm-5.3
+  - MiniMax M3.1 Flash (public launch 2026-10-19; weights 2026-10-23; MiniMax Community License): https://llmlineage.com/en/models/minimax-m3-1-flash and https://www.llm-releases.com/models/minimax-m3-1-flash
+  - Inkling 2 Small (announced 2026-11-05 with closed weights; weights released 2026-11-12; Apache-2.0 announced): https://thinkingmachines.ai/news/inkling-2-small/
+  - Muse Spark Open (weights 2026-10-15; "Muse Model License with limited commercial terms"): https://research.meta.ai/blog/muse-spark-open and https://pytorch.org/blog/muse-spark-open/
+  - MiniMax-M2.1 (weights 2025-12-23): https://epoch.ai/models/minimax-m2-1
+  - Gemma 3 (2025-03-12; release log 2025-03-10): https://aiwiki.ai/wiki/gemma
+- **Access:** Indexed search excerpts only; several are secondary sites. The other dates in the register come from SRC-032, SRC-033 and SRC-034.
+- **Use:** The `REGISTER` in `tools/evaluate-coding-pro-board.mjs`. Three open models have no sourced day-level weights date (Qwen3-235B-A22B, Llama 3.1 405B and Codestral 2405) and are "not comparable" (T11). Each scores more than 20 points below every reference.
+- **Limit:** To be confirmed against vendor pages before publication.
+- **Side finding:** The Muse Spark Open licence was missing in CL-059. It is now indexed as the "Muse Model License with limited commercial terms". The commercial-availability tranche has not been re-run.
+- **Feeds:** CL-061, CL-062.
 
 ## Remaining source streams
 

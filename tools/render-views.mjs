@@ -273,6 +273,11 @@ export function equivalencyBody(reviewStrip) {
   const proName = (value) => proNames.get(value) ?? value;
   const pro = parseCSV(derived('coding-pro-pairs.csv')).rows.map((row) => ({ ...row, reference: proName(row.reference), confirmed_model: proName(row.confirmed_model), nominal_model: proName(row.nominal_model) }));
   const proSummary = JSON.parse(derived('coding-pro-summary.json'));
+  const boardSummary = JSON.parse(derived('coding-pro-board-summary.json'));
+  const V2_GROUP = 'v2/full/mini-swe-agent';
+  const board = parseCSV(derived('coding-pro-board-pairs.csv')).rows.filter((row) => row.group === V2_GROUP)
+    .map((row) => ({ ...row, reference_resolved: Number(row.reference_score_pct) / 100 }));
+  const v1Board = boardSummary.groups['v1/public/swe-agent'];
   const proClosest = parseCSV(derived('coding-pro-gaps.csv')).rows.filter((row) => row.variant === 'primary' && row.timing === 'after reference')
     .sort((a, b) => Number(b.diff) - Number(a.diff))[0];
   const atCutoff = (summary) => `Censored at the study cutoff instead: “${escape(summary.confirmed_at_study_cutoff.t14_label)}”.`;
@@ -291,7 +296,11 @@ export function equivalencyBody(reviewStrip) {
       ${pairTable({ id: 'pro-pairs', title: 'SWE-Bench Pro, public set (primary coding set)', scoreKey: 'reference_resolved',
     caption: "Resolved rate on the 731-task V1 public set in the maintainers' standard configuration (SWE-agent, 250 calls, uncapped cost), rescored per task with the official rule; paired over the tasks both runs attempted; margin 3 points.",
     rows: pro, summary: proSummary.confirmed, end: proSummary.follow_up_end,
-    flags: `The closest open model, ${escape(proName(proClosest.open_model))}, trails ${escape(proName(proClosest.reference))} by ${Math.abs(100 * Number(proClosest.diff)).toFixed(1)} points on ${proClosest.common_tasks} common tasks. Per-task data end on ${escape(proSummary.follow_up_end)}: the maintainers' public bucket has no 2026 runs. ${atCutoff(proSummary)} ${claim('CL-060')}` })}
+    flags: `The closest open model, ${escape(proName(proClosest.open_model))}, trails ${escape(proName(proClosest.reference))} by ${Math.abs(100 * Number(proClosest.diff)).toFixed(1)} points on ${proClosest.common_tasks} common tasks. Per-task data end on ${escape(proSummary.follow_up_end)}: the maintainers' public bucket has no 2026 runs. ${atCutoff(proSummary)} Scale's published aggregates for the same configuration add ${v1Board.references.length - proSummary.references.length} reference and extend follow-up to ${escape(v1Board.follow_up_end)}, still with ${v1Board.confirmed.events} matches (“${escape(v1Board.confirmed.t14_label)}”). ${claim('CL-060')} · ${claim('CL-061')}` })}
+      ${pairTable({ id: 'pro-v2-pairs', title: 'SWE-Bench Pro V2, mini-swe-agent rows (published aggregates; saturated)', scoreKey: 'reference_resolved',
+    caption: "Scale's published resolved rates on the 642-task V2 public set, rows run with mini-swe-agent only (the vendors' flagships ran in Claude Code or Codex and cannot be paired); unpaired from the published intervals; margin 3 points.",
+    rows: board, summary: boardSummary.groups[V2_GROUP].confirmed, end: boardSummary.groups[V2_GROUP].follow_up_end,
+    flags: `Weak evidence: every score in this group lies between 87% and 99%, the publisher reports likely training-time exposure on the public set, and the references are not the vendors' flagships. ${escape(board[0].preexisting_matches.split(';').join(' and '))} were already within the margin before both releases. A report-only rule for saturated sets is proposed for rubric 0.4.2. ${claim('CL-062')}` })}
       ${pairTable({ id: 'agent-pairs', title: 'τ²-bench: airline, retail and telecom (primary agent set)', scoreKey: 'reference_pass1',
     caption: `Pooled pass^1 over ${agentSummary.adopted.tasks} tasks, gpt-5.2 user simulator, standard submissions; margin ${agentSummary.adopted.delta_points} points.`,
     rows: pick('adopted', 'released-checkpoints'), summary: agentSummary.adopted.confirmed, end: agentSummary.adopted.follow_up_end,
@@ -306,7 +315,7 @@ export function equivalencyBody(reviewStrip) {
     flags: `History only (T12): never the sole basis for dating a catch-up. ${claim('CL-055')}` })}
       <h3 class="table-title" id="coverage">What the benchmark clock cannot see yet</h3>
       <div class="cards">
-        <article class="card"><span class="step">SWE-Bench Pro · 2026</span><span class="status-label">No per-task data</span><p>The maintainers' public bucket stops at October 2025. 2026 rows exist only as aggregates on Scale's website, mostly on the revised V2 set under a locked protocol, so 2026 frontier releases are not on the primary coding clock.</p></article>
+        <article class="card"><span class="step">SWE-Bench Pro · 2026</span><span class="status-label">Aggregates only</span><p>The maintainers' public bucket stops at October 2025. 2026 results exist only as Scale's published aggregates, shown above for the one harness that ran both open and Anthropic or OpenAI models. The flagships ran in their vendors' own harnesses, so they have no same-harness open comparison.</p></article>
         <article class="card"><span class="step">Terminal-Bench 2.0 · secondary agents</span><span class="status-label">Not evaluable</span><p>Rows run with the neutral Terminus 2 harness are served only from an unreachable hub; committed data has no open model under it.</p></article>
         <article class="card"><span class="step">ffx-0.4 · extraction</span><span class="status-label">Gold reviewed · frozen</span><p>A 90-instance set built from the attested filings, checked by the financial reviewer. No model has been run on it yet.</p></article>
       </div>
@@ -314,7 +323,7 @@ export function equivalencyBody(reviewStrip) {
         <div class="gate-note"><h3>What a match here does not mean</h3><p>It is not workload or commercial catch-up. Scores are published single submissions; release dates are submitter-reported; open-weight status comes from indexed model cards. Infrastructure errors count as failures in the τ²-bench rows.</p></div>
         <div class="gate-note"><h3>Rules applied (rubric 0.4.1)</h3><p>A T14 label needs at least five references; an interval limit that is not reached makes the label inconclusive; follow-up ends at the earlier of the study cutoff and the source's last evaluation, with the study-cutoff reading reported beside it. No primary set can decide the four-to-six-month hypothesis yet. ${docLink('research/WORKLOAD-RUBRICS.md#selections', 'Rubric ↗')}</p></div>
       </div>
-      <p class="caption">Static fallback: ${docLink('research/PHASE1-CODING-PRO.md', 'Primary coding tranche ↗')} · ${docLink('research/PHASE1-AGENT-HISTORY.md', 'Agent tranche ↗')} · ${docLink('research/PHASE1-CODING-HISTORY.md', 'Coding history ↗')} · <a href="../data/derived/agent-history-pairs.csv">Agent pairs (CSV)</a> · <a href="../data/derived/coding-history-pairs.csv">Coding pairs (CSV)</a> · <a href="../data/derived/coding-pro-pairs.csv">SWE-Bench Pro pairs (CSV)</a> · ${siteLink('paper.html#p04', 'Return to P04 →')}</p>
+      <p class="caption">Static fallback: ${docLink('research/PHASE1-CODING-PRO.md', 'Primary coding tranche ↗')} · ${docLink('research/PHASE1-AGENT-HISTORY.md', 'Agent tranche ↗')} · ${docLink('research/PHASE1-CODING-HISTORY.md', 'Coding history ↗')} · <a href="../data/derived/agent-history-pairs.csv">Agent pairs (CSV)</a> · <a href="../data/derived/coding-history-pairs.csv">Coding pairs (CSV)</a> · <a href="../data/derived/coding-pro-pairs.csv">SWE-Bench Pro pairs (CSV)</a> · <a href="../data/derived/coding-pro-board-pairs.csv">SWE-Bench Pro aggregate pairs (CSV)</a> · ${siteLink('paper.html#p04', 'Return to P04 →')}</p>
     </section>
   </main>`;
 }
