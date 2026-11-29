@@ -160,7 +160,7 @@ Operational electricity, historical emissions accounting, fixed-grid marginal re
 - Of eleven capacity arrangements, one is located to a county: Amazon's Project Rainier has a site in St. Joseph County, Indiana.
 - One is located to states: Fluidstack's data centers are in Texas and New York.
 - One is located only to the country: Broadcom's equipment leases, through the prospectus's statement that Anthropic's own (Direct) data-center projects are "primarily in the United States". That statement does not cover capacity bought as a cloud service.
-- The other eight, including every cloud arrangement but Amazon's and CoreWeave's announced agreement, have no location in any source.
+- The other eight, every cloud arrangement except Amazon's plus CoreWeave's announced agreement, have no location in any source.
 - No source gives any site's capacity or share of Anthropic's load.
 
 So an Anthropic emission factor cannot be computed, and this draft does not compute one.

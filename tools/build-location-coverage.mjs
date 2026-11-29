@@ -31,9 +31,9 @@ export function validate(rows, { captures, claims, states, filing }) {
       if (row.evidence || row.states) problems.push(`${id}: an unlocated row carries no evidence quote or states`);
     } else if (!row.evidence) problems.push(`${id}: evidence quote missing`);
     if (row.source.startsWith('research/')) {
-      const [file, range] = row.source.split('#L');
+      const [file, range = ''] = row.source.split('#L');
       const [first, last = first] = range.split('-L').map(Number);
-      const text = normalize(filing.lines.slice(first - 1, last).join(' '));
+      const text = range ? normalize(filing.lines.slice(first - 1, last).join(' ')) : '';
       if (file !== filing.file || !row.evidence || !text.includes(normalize(row.evidence))) problems.push(`${id}: filing locator does not hold the quote`);
     } else if (row.source) {
       const capture = captures.find((c) => c.url === row.source);

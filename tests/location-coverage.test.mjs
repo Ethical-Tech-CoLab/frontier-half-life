@@ -41,6 +41,7 @@ test('the location validator rejects unsupported levels, states and locators', a
   assert.match(validate(edit('Fluidstack', { states: 'TX;ZZ' }), context).join(), /state ZZ not in eGRID/);
   assert.match(validate(edit('Microsoft', { location_level: 'state' }), context).join(), /states must be given/);
   assert.match(validate(edit('Broadcom equipment leases', { source: `${filingFile}#L1` }), context).join(), /filing locator does not hold the quote/);
+  assert.match(validate(edit('Broadcom equipment leases', { source: filingFile }), context).join(), /filing locator does not hold the quote/);
   assert.match(validate(edit('Amazon', { evidence: '' }), context).join(), /evidence quote missing/);
 });
 
