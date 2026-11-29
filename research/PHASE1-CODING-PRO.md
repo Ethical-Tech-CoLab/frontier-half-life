@@ -38,7 +38,7 @@ A second workflow step read the Hugging Face dataset's full history. This gives 
 
    The two scorers agree on 98.2–98.9% of tasks. In the standard runs, however, our rescoring credits 8–13 more tasks per model than the maintainers' files do, on the same reports. Mixing the two scorers would therefore bias a comparison by one to two points.
 3. **Attempted tasks, paired.** A task counts as attempted when the run has a trajectory for it; an attempted task without a test report is a failure, as in the official scorer. Claude Sonnet 4 attempted only 563 of 731 tasks. Each comparison is paired over the tasks both runs attempted, and δ comes from that count (3 points throughout).
-4. **Frontier references (T9).** The same rule as the other tranches: an Anthropic or OpenAI model that beats every earlier one, scored over its own attempted tasks. Claude Sonnet 4 (44.1%) and Claude Sonnet 4.5 (45.2%) qualify. GPT-5 (38.1%) and Claude Haiku 4.5 (40.9%) do not. The maintainers' files give the same two references.
+4. **Frontier references (T9).** The same rule as the other tranches: an Anthropic or OpenAI model that beats every earlier one, scored over its own attempted tasks. Claude Sonnet 4 (44.0%) and Claude Sonnet 4.5 (45.2%) qualify. GPT-5 (38.1%) and Claude Haiku 4.5 (40.9%) do not. The maintainers' files give the same two references.
 5. **Dates.** Release dates and open-weight status are taken as reported in the pinned SWE-bench Bash Only metadata ([SRC-032](../SOURCES.md#src-032)): Kimi K2 Instruct 2025-07-11 and GLM-4.5 2025-07-28, both open weights.
 6. **Follow-up (T13).** Follow-up ends at the source's last observation, 2025-10-22, the last standard run. The reading censored at the 2026-11-30 study cutoff is reported beside it.
 
@@ -47,7 +47,7 @@ A second workflow step read the Hugging Face dataset's full history. This gives 
 
 | Run (released) | Scorer | Attempted | Resolved | Maintainers' file | Published |
 | --- | --- | ---: | ---: | ---: | ---: |
-| Claude Sonnet 4 (2025-05-22) — **reference** | rescored | 563 | 44.1% | 42.7% | 42.70% |
+| Claude Sonnet 4 (2025-05-22) — **reference** | rescored | 563 | 44.0% | 42.7% | 42.70% |
 | Kimi K2 Instruct (2025-07-11, open) | maintainers' | 729 | 27.7% | 27.7% | 27.67% |
 | GLM-4.5 (2025-07-28, open) | rescored | 730 | 36.6% | — | 35.52% |
 | GPT-5, high (2025-08-07) | rescored | 730 | 38.1% | 36.4% | 36.30% |
@@ -59,7 +59,7 @@ A second workflow step read the Hugging Face dataset's full history. This gives 
 | Claude Sonnet 4 (2025-05-22) | GLM-4.5, 563 common tasks | −6.9 pts (−10.1) | not observed by 2025-10-22: censored at 153 days (5.0 months); 557 days at the study cutoff |
 | Claude Sonnet 4.5 (2025-09-29) | none released after it in the data | — | not observed by 2025-10-22: censored at 23 days; 427 days at the study cutoff |
 
-Kimi K2 Instruct trails Claude Sonnet 4 by 15.0 points (lower bound −18.4, maintainers' scorer, 561 common tasks). Released before Claude Sonnet 4.5, GLM-4.5 and Kimi K2 trail it by 8.6 and 16.1 points, so neither is a pre-existing match.
+Kimi K2 Instruct trails Claude Sonnet 4 by 15.0 points (lower bound −18.4, maintainers' scorer, 561 common tasks). Released before Claude Sonnet 4.5, GLM-4.5 and Kimi K2 trail it by 8.6 and 16.0 points, so neither is a pre-existing match.
 
 | Summary | Matches / references | Kaplan–Meier median | T14 label (`0.4.1`) |
 | --- | --- | --- | --- |
