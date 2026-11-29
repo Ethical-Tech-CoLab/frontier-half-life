@@ -1,0 +1,7 @@
+reference,reference_released,reference_resolved,delta,confirmed_model,confirmed_released,confirmed_lag_days,confirmed_diff,confirmed_lower_bound,nominal_model,nominal_released,nominal_lag_days,status,censored_days,censored_days_at_study_cutoff,preexisting_matches,flag
+Claude Sonnet 4.5,2025-09-29,0.742,0.03,MiniMax-M2.7,2026-03-18,170,0.014,-0.0125,DeepSeek-V3.2-Reasoner,2025-12-01,63,confirmed match,,,,contamination-flagged history (T12)
+Claude Opus 4.5,2025-11-24,0.766,0.03,,,,,,MiniMax-M2.7,2026-03-18,114,not observed by 2026-06-12,200,371,,contamination-flagged history (T12)
+Claude Opus 4.6,2026-02-05,0.768,0.03,,,,,,MiniMax-M2.7,2026-03-18,41,not observed by 2026-06-12,127,298,,contamination-flagged history (T12)
+Claude Opus 4.7,2026-04-16,0.816,0.03,,,,,,,,,not observed by 2026-06-12,57,228,,contamination-flagged history (T12)
+Claude Opus 4.8,2026-05-28,0.838,0.03,,,,,,,,,not observed by 2026-06-12,15,186,,contamination-flagged history (T12)
+Claude Fable 5,2026-06-09,0.958,0.03,,,,,,,,,report only (saturated): not observed by 2026-06-12,3,174,,contamination-flagged history (T12)

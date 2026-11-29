@@ -1,0 +1,35 @@
+model,org,released_index,open_weight,openhands_version,submitted,resolved,frontier_reference,cost_usd_total,zero_cost_instances,cost_per_resolved_usd,input_price_per_mtok,output_price_per_mtok
+Qwen3-Coder-480B,Alibaba,2025-07-23,true,v1.8.3,2026-01-26,0.624,false,612.19,0,1.962,1,5
+Claude Sonnet 4.5,Anthropic,2025-09-29,false,v1.8.3,2026-01-26,0.742,true,575.28,0,1.551,3,15
+Kimi-K2-Thinking,Moonshot AI,2025-11-06,true,v1.8.3,2026-01-26,0.692,false,928.95,2,2.685,0.6,2.5
+Gemini-3-Pro,Google,2025-11-18,false,v1.8.3,2026-01-26,0.706,false,475.65,2,1.347,2,12
+Claude Opus 4.5,Anthropic,2025-11-24,false,v1.8.3,2026-01-27,0.766,true,897.65,0,2.344,5,25
+DeepSeek-V3.2-Reasoner,DeepSeek,2025-12-01,true,v1.8.3,2026-01-27,0.716,false,77.31,0,0.216,0.55,2.19
+GPT-5.2,OpenAI,2025-12-11,false,v1.8.3,2026-01-26,0.746,false,416.69,0,1.117,1.75,14
+Nemotron-3-Nano,NVIDIA,2025-12-15,true,v1.8.3,2026-01-27,0.342,false,115.9,0,0.678,0.05,0.2
+GPT-5.2-Codex,OpenAI,2025-12-18,false,v1.8.3,2026-01-26,0.738,false,464.32,0,1.258,1.75,14
+Gemini-3-Flash,Google,2025-12-22,false,v1.8.3,2026-01-26,0.746,false,206.86,0,0.555,0.5,3
+GLM-4.7,Z.ai,2025-12-22,true,v1.10.0,2026-02-01,0.734,false,255.45,2,0.696,0.28,1.11
+MiniMax-M2.1,MiniMax,2025-12-23,true,v1.8.3,2026-01-26,0.688,false,331.2,0,0.963,0.3,1.2
+Gemini-3.1-Pro,Google,2026-01-15,false,v1.27.0,2026-06-11,0.77,false,947.89,1,2.462,2,4
+Kimi-K2.5,Moonshot AI,2026-01-27,true,v1.8.3,2026-01-30,0.688,false,202.98,0,0.59,0.6,3
+Qwen3-Coder-Next,Alibaba,2026-02-02,true,v1.11.1,2026-02-06,0.666,false,667.26,27,,1,5
+Claude Opus 4.6,Anthropic,2026-02-05,false,v1.15.0,2026-03-26,0.768,true,385.97,0,1.005,5,25
+GLM-5,Z.ai,2026-02-11,true,v1.11.5,2026-02-18,0.734,false,521.17,95,,1,3.2
+MiniMax-M2.5,MiniMax,2026-02-11,true,v1.11.3,2026-02-11,0.726,false,153.3,0,0.422,0.15,1.2
+Claude Sonnet 4.6,Anthropic,2026-02-17,false,v1.11.5,2026-02-21,0.744,false,512.72,22,,3,15
+Qwen3.5-Flash,Alibaba,2026-02-24,true,v1.16.1,2026-04-12,0.62,false,1079.79,1,3.483,0.5,2.5
+GPT-5.4,OpenAI,2026-03-05,false,v1.18.1,2026-04-24,0.756,false,315.81,0,0.835,2.5,15
+Nemotron-3-Super,NVIDIA,2026-03-11,true,v1.16.1,2026-04-09,0.62,false,233.15,0,0.752,0.1,0.5
+MiniMax-M2.7,MiniMax,2026-03-18,true,v1.14.0,2026-03-23,0.756,false,89.75,0,0.237,0.3,1.2
+Qwen3.6-Plus,Alibaba,2026-04-01,false,v1.16.1,2026-04-04,0.742,false,768.95,0,2.073,0.5,3
+Trinity-Large-Thinking,Arcee,2026-04-01,true,v1.16.1,2026-04-10,0.568,false,344.24,3,1.212,0.25,0.9
+GLM-5.1,Z.ai,2026-04-07,true,v1.17.0,2026-04-21,0.75,false,766.37,2,2.044,1,3.2
+Claude Opus 4.7,Anthropic,2026-04-16,false,v1.24.0,2026-06-02,0.816,true,637.15,0,1.562,5,25
+Kimi-K2.6,Moonshot AI,2026-04-20,true,v1.18.1,2026-04-27,0.746,false,331.23,0,0.888,0.95,4
+GPT-5.5,OpenAI,2026-04-23,false,v1.18.1,2026-05-04,0.782,false,754.15,0,1.929,5,30
+DeepSeek-V4-Pro,DeepSeek,2026-04-24,true,v1.22.1,2026-05-16,0.732,false,19.75,0,0.054,0.435,0.87
+Gemini-3.5-Flash,Google,2026-05-19,false,v1.28.0,2026-06-12,0.786,false,779.45,2,1.983,1.5,9
+Claude Opus 4.8,Anthropic,2026-05-28,false,v1.24.0,2026-06-01,0.838,true,370.89,0,0.885,5,25
+MiniMax-M3,MiniMax,2026-06-01,true,v1.24.0,2026-06-03,0.764,false,76.75,0,0.201,0.6,2.4
+Claude Fable 5,Anthropic,2026-06-09,false,v1.28.0,2026-06-11,0.958,true,715.95,0,1.495,10,50

@@ -139,24 +139,25 @@ test('F03 renders every release pair from the derived data and keeps censored re
   const agent = parseCSV(await read('data/derived/agent-history-pairs.csv')).rows.filter((row) => row.variant === 'released-checkpoints');
   const coding = [...parseCSV(await read('data/derived/coding-history-pairs.csv')).rows, ...parseCSV(await read('data/derived/coding-pro-pairs.csv')).rows,
     ...parseCSV(await read('data/derived/coding-pro-board-pairs.csv')).rows.filter((row) => row.group === 'v2/full/mini-swe-agent'),
-    ...parseCSV(await read('data/derived/agent-tb2-pairs.csv')).rows];
+    ...parseCSV(await read('data/derived/agent-tb2-pairs.csv')).rows, ...parseCSV(await read('data/derived/coding-openhands-pairs.csv')).rows];
   assert.match(html, /id="release-pairs"/);
   assert.match(html, /id="pro-pairs"/);
   assert.match(html, /href="evidence\.html#cl-060"/);
   assert.match(html, /id="pro-v2-pairs"/);
   assert.match(html, /id="tb2-pairs"/);
+  assert.match(html, /id="openhands-pairs"/);
   assert.match(html, /href="evidence\.html#cl-063"/);
   assert.match(html, /href="evidence\.html#cl-062"/);
   assert.match(html, /<a href="equivalency.html" data-site-link aria-current="page">Equivalency<\/a>/);
   assert.equal((html.match(/<tr data-status="/g) ?? []).length, agent.length + coding.length);
-  const censored = [...agent, ...coding].filter((row) => row.confirmed_lag_days === '').length;
-  assert.equal((html.match(/data-status="censored"/g) ?? []).length, censored);
-  assert.equal((html.match(/Not observed by \d{4}-\d{2}-\d{2}/g) ?? []).length, censored);
+  const unmatched = [...agent, ...coding].filter((row) => row.confirmed_lag_days === '');
+  assert.equal((html.match(/data-status="censored"/g) ?? []).length, unmatched.filter((row) => !row.status.startsWith('report only')).length);
+  assert.equal((html.match(/Not observed by \d{4}-\d{2}-\d{2}/g) ?? []).length, unmatched.length);
   for (const row of [...agent, ...coding].filter((r) => r.confirmed_lag_days !== '')) assert.ok(html.includes(`<td class="num">${row.confirmed_lag_days}</td>`), row.reference);
   assert.equal((html.match(/<span class="status-label">Not evaluated(?: · [^<]+)?<\/span>/g) ?? []).length, 2, 'workload and commercial clocks');
   assert.match(html, /Not evaluated · availability met for \d+ of \d+/);
   for (const label of ['insufficient references', 'refuted', 'inconclusive']) assert.match(html, new RegExp(`T14 label \\(rubric 0\\.4\\.2\\): “${label}”`));
-  assert.equal((html.match(/data-status="report-only"/g) ?? []).length, 2, 'V2 references are report-only under 0.4.2');
+  assert.equal((html.match(/data-status="report-only"/g) ?? []).length, 3, 'V2 references and Claude Fable 5 are report-only under 0.4.2');
   assert.match(html, /href="\.\.\/data\/derived\/agent-history-pairs\.csv"/);
   assert.match(html, /href="evidence\.html#cl-056"/);
 });
