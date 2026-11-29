@@ -41,7 +41,7 @@
 | Claude Opus 4.6 (2026-02-05) | 61.1% | 62.9% | 40.4% | 81 / 0 |
 | **GPT-5.3-Codex (2026-02-05) — reference** | **63.6%** | 64.7% | 42.7% | 92 / 0 |
 | GLM-5 (2026-02-11, open; sensitivity only) | 49.7% | 51.9% | 31.5% | 108 / 3 |
-| MiniMax-M2.5 (2026-02-12, open) | 38.7% | 42.3% | 16.9% | 179 / 2 |
+| MiniMax-M2.5 (2026-02-12, open) | 38.7% | 42.2% | 16.9% | 179 / 2 |
 
 | Frontier reference | First open model after it | Difference (95% lower bound) | Status |
 | --- | --- | --- | --- |
@@ -49,7 +49,7 @@
 
 GLM-5 is shown as a sensitivity only: it trails the reference by 13.9 points (lower bound −19.1), so counting it would change nothing. All three scoring readings give the same statuses. One reference is below the five T14 requires: "insufficient references" (CL-063).
 
-**What this shows.** In February 2026, the open-weight models run under the neutral Terminus 2 harness trailed the reference by 22 to 31 points on terminal tasks, or by 14 to 31 points counting GLM-5's unconfirmed checkpoint. They were also less reliable: no open model solved more than 20.2% of tasks in all five trials (31.5% counting GLM-5), against 42.7% for the reference. On the per-task SWE-Bench Pro clock, the gap to the 2025 references was 7 to 16 points.
+**What this shows.** The open-weight models released by February 2026 and run under the neutral Terminus 2 harness trailed the reference by 22 to 31 points on terminal tasks, or by 14 to 31 points counting GLM-5's unconfirmed checkpoint. They were also less reliable: no open model solved more than 20.2% of tasks in all five trials (31.5% counting GLM-5), against 42.7% for the reference. On the per-task SWE-Bench Pro clock, the gap to the 2025 references was 7 to 16 points.
 
 **What it cannot show.** Settings and serving differ by submitter, so some of the gap may come from configuration rather than the model. No Terminus 2 row exists for any model released after February 2026, so the 2026 frontier is uncovered here too.
 

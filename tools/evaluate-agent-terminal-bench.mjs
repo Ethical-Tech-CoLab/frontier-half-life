@@ -23,7 +23,7 @@ export const REGISTER = Object.freeze({
   'kimi-k2.5': { display: 'Kimi K2.5', org: 'Moonshot AI', open: true, released: '2026-01-27', source: 'SRC-032' },
   'minimax-m2.5': { display: 'MiniMax-M2.5', org: 'MiniMax', open: true, released: '2026-02-12', source: 'SRC-032' },
   'glm-5': { display: 'GLM-5', org: 'Z.ai', open: true, released: '2026-02-11', source: 'SRC-034',
-    checkpoint: 'not established: run on a private endpoint from a local checkpoint path (…/700b-sft-dsa-260127/iter_0020000), with no tokens recorded' },
+    checkpoint: 'not established: run on a private endpoint from a local checkpoint path (…/700b-sft-dsa-260127/iter_0020000_HF_FP8), with no tokens recorded' },
   'gpt-oss-20b-rl': { display: 'AfterQuery gpt-oss-20b-rl', org: 'AfterQuery', open: null, missing: 'fine-tuned checkpoint; no public weights found' },
   // Other-harness models used only for the T9 non-flagship check.
   'claude-opus-4-5': { org: 'Anthropic', released: '2025-11-24' }, 'claude-4.5-sonnet': { org: 'Anthropic', released: '2025-09-29' },
