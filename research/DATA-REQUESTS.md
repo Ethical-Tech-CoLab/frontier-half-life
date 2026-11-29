@@ -40,6 +40,8 @@
 <a id="r2-terminal-bench"></a>
 ## R2 — Terminal-Bench 2.0 leaderboard rows (optional, same environment)
 
+**Status:** **no longer needed (2026-11-29).** Per-trial results came from the dataset's public GitHub mirror instead ([SRC-039](../SOURCES.md#src-039), [tranche](PHASE1-AGENT-TERMINAL-BENCH.md)). The text below is the original request, kept for the record.
+
 The secondary agent set's Terminus 2 rows are served by the Harbor hub, which is unreachable here ([agent tranche §5](PHASE1-AGENT-HISTORY.md#ph1a-coverage)). The public leaderboard website requests them with this call, taken from `harbor-framework/terminal-bench-website`, `lib/leaderboard.ts`:
 
 ```bash
@@ -54,3 +56,17 @@ Hand the file over as in R1, under `data/raw/terminal-bench-2/<retrieval date>/`
 ## R3 — Phase 2 execution access
 
 **Status: paused 2026-11-29**, with own runs ([decisions](../SOURCES.md#author-decisions-2026-11-29)); no action is needed now. Originally, these items were needed before any own run: an execution host, API keys provided as environment variables, the confirmed model registry, and the Stage A cap ([Phase 2 plan §4](PHASE2-RUN-PLAN.md#ph2-needs)).
+
+<a id="r4-provider-filings"></a>
+## R4 — Provider filings from SEC EDGAR (W5)
+
+**Status:** open, 2026-11-29. EDGAR returns 403 to the capture workflow, because SEC asks automated clients to declare a contact. The project will not put a personal address into requests on the author's behalf.
+
+| Filing | Company | Fills |
+| --- | --- | --- |
+| Form 10-K for fiscal 2025 | CoreWeave, Inc. (CIK 0001769628) | Revenue, capex, backlog (remaining performance obligations), debt, customer concentration, and any Anthropic mention |
+| Latest Form 10-Q (quarter ended 2026-09-30) | CoreWeave, Inc. | The same fields for 2026 |
+| Form 20-F for fiscal 2025 | Nebius Group N.V. (CIK 0001513845) | 2025 customers (to test the unverified Anthropic lead), capacity, financing |
+
+Hand the files over as text extracts, as with the Anthropic filings, under `research/` (for example `06-provider__coreweave-10-q-2026-q3.md`). Each extract should keep the accession number and filing date. The profiles' `awaiting-filing` fields will then be filled from them ([W5 note §4](W5-PROVIDER-PROFILES.md#w5-gaps)).
+

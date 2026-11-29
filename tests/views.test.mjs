@@ -10,16 +10,21 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const read = (path) => readFile(resolve(root, path), 'utf8');
 const text = (html) => html.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&#39;/g, "'");
 
-test('every dollar amount on the providers page traces to an extracted filing fact', async () => {
+test('every dollar amount on the providers page traces to an extracted filing fact or the provider register', async () => {
   const html = await read('docs/providers.html');
-  const main = text(html.slice(html.indexOf('<main'), html.indexOf('</main>')));
+  const split = html.indexOf('id="provider-candidates"');
+  const filing = text(html.slice(html.indexOf('<main'), split));
+  const profiles = text(html.slice(split, html.indexOf('</main>')));
   const values = new Set(parseCSV(await read('data/extracted/w1-filing-facts.csv')).rows.map((row) => row.value.replace(/,/g, '')));
-  const amounts = [...main.matchAll(/\$(\d+(?:\.\d+)?)(?:–(\d+(?:\.\d+)?))?B/g)].flatMap((match) => match.slice(1).filter(Boolean));
-  assert.ok(amounts.length >= 10, 'page states amounts');
-  for (const amount of amounts) {
+  const register = parseCSV(await read('data/extracted/w5-provider-profiles.csv')).rows.map((row) => row.value.replace(/,/g, '')).join(' ');
+  const amounts = (part) => [...part.matchAll(/\$(\d+(?:\.\d+)?)(?:–(\d+(?:\.\d+)?))?B/g)].flatMap((match) => match.slice(1).filter(Boolean));
+  assert.ok(amounts(filing).length >= 10, 'page states amounts');
+  for (const amount of amounts(filing)) {
     const derived = amount === '5.5';
     assert.ok(values.has(amount) || values.has(`${amount}.0`) || derived, `$${amount}B is not an extracted value`);
   }
+  const registered = new Set(amounts(register));
+  for (const amount of amounts(profiles)) assert.ok(values.has(amount) || registered.has(amount), `$${amount}B is not in the filings or the provider register`);
 });
 
 test('named arrangements are never totalled and research candidates keep unknown fields visible', async () => {
@@ -30,8 +35,17 @@ test('named arrangements are never totalled and research candidates keep unknown
   const candidates = html.slice(html.indexOf('id="provider-candidates"'));
   const rows = [...candidates.matchAll(/<tr><th scope="row">([^<]+)<\/th>/g)].map((match) => match[1]);
   assert.deepEqual(rows, ['CoreWeave', 'Nebius', 'Lambda', 'Crusoe', 'Together AI', 'Fireworks AI', 'Baseten']);
-  assert.equal((candidates.match(/Not named in the five primary documents/g) || []).length, 6);
-  assert.equal((candidates.match(/unknown · unknown · unknown · unknown/g) || []).length, 7);
+  const register = parseCSV(await read('data/extracted/w5-provider-profiles.csv')).rows;
+  const edge = (row) => row.field === 'anthropic_edge';
+  for (const [label, expected] of [['None found', register.filter((row) => edge(row) && row.status === 'not-disclosed').length],
+    ['Not disclosed', register.filter((row) => !edge(row) && row.status === 'not-disclosed').length],
+    ['Awaiting filing text', register.filter((row) => row.status === 'awaiting-filing').length]]) {
+    assert.equal((candidates.match(new RegExp(`<span class="cell-state">${label}</span>`, 'g')) || []).length, expected, label);
+  }
+  assert.equal((candidates.match(/absence is not evidence of no relationship/g) || []).length, 4, 'unfound relationships keep the FR-08 caveat');
+  assert.equal((candidates.match(/<td>/g) || []).length, 7 * 7, 'seven providers by seven columns');
+  assert.match(candidates, /Filed · 2026-11-10 · <a href="evidence\.html#cl-023" data-site-link>CL-023<\/a>/);
+  assert.match(candidates, /Company-announced · 2026-04-10/);
   assert.match(html, /CHK-11 pass/);
   assert.match(html, /href="paper\.html#p06" data-site-link/);
 });

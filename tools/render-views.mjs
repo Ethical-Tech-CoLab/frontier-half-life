@@ -5,6 +5,7 @@ import { SITE } from '../docs/assets/js/config.mjs';
 import { escape } from './markdown.mjs';
 import { loadResearch, docLink, siteLink, sourceLine } from './render-reader.mjs';
 import { parseCSV } from './csv.mjs';
+import { PROVIDERS, FIELDS as PROFILE_FIELDS, MISSING as PROFILE_MISSING } from './build-provider-profiles.mjs';
 import { readFileSync } from 'node:fs';
 import { evaluatePressure, summary, DEFAULT_THRESHOLD, REQUIRED_RUN, THRESHOLD_LIMITS } from '../docs/assets/js/stress.mjs';
 
@@ -34,15 +35,23 @@ const ARRANGEMENTS = [
   { name: 'Fluidstack', id: 'C-FLUIDSTACK', period: 'no amount stated in passage', kind: 'No amount stated', terms: 'Colocation, data-center development and operations services', lineage: 'Unchanged across versions' },
 ];
 
-const CANDIDATES = [
-  { name: 'CoreWeave', archetype: 'Infrastructure (neocloud)' },
-  { name: 'Nebius', archetype: 'Infrastructure (neocloud)' },
-  { name: 'Lambda', archetype: 'Infrastructure (neocloud)', named: 'CL-023' },
-  { name: 'Crusoe', archetype: 'Infrastructure (neocloud)' },
-  { name: 'Together AI', archetype: 'Managed inference' },
-  { name: 'Fireworks AI', archetype: 'Managed inference' },
-  { name: 'Baseten', archetype: 'Managed inference' },
-];
+const PROFILE_STATUS = { filed: 'Filed', 'company-announced': 'Company-announced', registry: 'Price registry', 'lead-unverified': 'Unverified lead', 'awaiting-filing': 'Awaiting filing text', 'not-disclosed': 'Not disclosed' };
+const PROFILE_COLUMNS = [['anthropic_edge'], ['capacity_active', 'capacity_contracted'], ['sites'], ['revenue', 'capex', 'contract_value'], ['financing'], ['open_model_hosting'], ['utilization']];
+const FIELD_LABEL = Object.fromEntries(PROFILE_FIELDS);
+
+function profileValue(row) {
+  const note = row.note ? `<span class="caption">${escape(row.note)}</span>` : '';
+  if (PROFILE_MISSING.includes(row.status)) return `<span class="cell-state">${row.field === 'anthropic_edge' && row.status === 'not-disclosed' ? 'None found' : PROFILE_STATUS[row.status]}</span>${note}`;
+  const source = row.source.startsWith('CL-') ? siteLink(`evidence.html#${row.source.toLowerCase()}`, row.source)
+    : row.source.startsWith('SRC-') ? docLink(`SOURCES.md#${row.source.toLowerCase()}`, row.source)
+      : `<a href="${escape(row.source)}" rel="noopener">source ↗</a>`;
+  return `${escape(row.value)} <span class="caption">${PROFILE_STATUS[row.status]} · ${row.as_of} · ${source}</span>${note}`;
+}
+
+function profileCell(rows, fields) {
+  if (fields.length === 1) return profileValue(rows.find((row) => row.field === fields[0]));
+  return `<dl class="profile-list">${fields.map((field) => `<dt>${escape(FIELD_LABEL[field])}</dt><dd>${profileValue(rows.find((row) => row.field === field))}</dd>`).join('')}</dl>`;
+}
 
 function bar(value, max, upper) {
   const width = (100 * value) / max;
@@ -59,6 +68,7 @@ function intro(eyebrow, title, accent, lead, meta) {
 
 export function providersBody(reviewStrip) {
   const { facts, checks } = loadResearch();
+  const profiles = parseCSV(readFileSync(new URL('../data/extracted/w5-provider-profiles.csv', import.meta.url), 'utf8')).rows;
   const aggregate = fact(facts, 'AGG-OBLIGATIONS', 'as of and subsequent to 2026-09-30');
   const conditional = fact(facts, 'OBL-CONDITIONAL', 'aggregate');
   const low = fact(facts, 'OBL-NO-FIXED', 'low');
@@ -80,11 +90,10 @@ export function providersBody(reviewStrip) {
   const value = (id, period, filing = FINAL) => fact(facts, id, period, filing).value;
   const aggA1 = value('AGG-OBLIGATIONS', 'as of and subsequent to 2026-09-30', A1);
   const subsequentDelta = (num(value('OBL-SUBSEQUENT', 'after 2026-09-30')) - num(value('OBL-SUBSEQUENT', 'after 2026-09-30', A1))).toFixed(1);
-  const lambda = value('C-LAMBDA', 'terms into 2034');
   const nscale = value('C-NSCALE', 'terms into 2033');
   return `<main id="main" class="wrap" tabindex="-1" data-research-content>
     ${intro('Providers and commitments / F05', 'Commitments are not', 'one number.',
-    `The final prospectus states about $${aggregate.value}B of compute and infrastructure commitments. That total mixes fixed tables, leases not yet commenced and post-quarter deals; it excludes variable arrangements; and about a fifth of it can be terminated or depends on conditions. Every value here is located in the filing text; the claims it supports were verified by the financial reviewer on 2026-11-28.`,
+    `The final prospectus states about $${aggregate.value}B of compute and infrastructure commitments. That total mixes fixed tables, leases not yet commenced and post-quarter deals; it excludes variable arrangements; and about a fifth of it can be terminated or depends on conditions. Every commitment value is located in the filing text, and the claims it supports were verified by the financial reviewer on 2026-11-28. The provider profiles below are mostly company announcements and registry counts, with one filed relationship and one unverified lead; they are not yet reviewed.`,
     'Filing captures through 2026-11-25 · Verified 2026-11-28 · No summed exposure across instruments')}
     ${reviewStrip}
     <section class="section" id="commitment-exposure" aria-labelledby="exposure-title">
@@ -112,13 +121,13 @@ export function providersBody(reviewStrip) {
       <p class="caption">Static fallback: ${docLink('research/W1-FILING-RECONSTRUCTION.md#w1-commitments', 'W1 §5 commitments ↗')} · Claims ${siteLink('evidence.html#cl-020', 'CL-020')} · ${siteLink('evidence.html#cl-021', 'CL-021')} · ${siteLink('evidence.html#cl-022', 'CL-022')} · ${siteLink('evidence.html#cl-023', 'CL-023')} · <a href="../data/extracted/w1-filing-facts.csv">Extracted facts (CSV)</a> · ${siteLink('paper.html#p06', 'Return to P06 →')}</p>
     </section>
     <section class="section" id="provider-candidates" aria-labelledby="candidates-title">
-      <div class="section-heading"><div><p class="eyebrow">Research candidates / FR-08</p><h2 id="candidates-title">Seven providers, one evidenced edge.</h2></div><p>The cohort is a research choice, not a list of Anthropic suppliers. Unknown fields stay visible rather than being filled in.</p></div>
-      <div class="table-wrap" role="region" tabindex="0" aria-labelledby="candidates-title"><table>
-        <thead><tr><th scope="col">Provider</th><th scope="col">Archetype</th><th scope="col">Relationship to Anthropic in the filings</th><th scope="col">Capacity · utilization · financing · locations</th></tr></thead>
+      <div class="section-heading"><div><p class="eyebrow">Research candidates / FR-08 / W5</p><h2 id="candidates-title">Seven providers, two sourced edges, many unknowns.</h2></div><p>The cohort is a research choice, not a list of Anthropic suppliers. Each value carries its status, date and source; a missing field says why it is missing. Definitions differ between companies, so the columns are not comparable and nothing is ranked.</p></div>
+      <div class="table-wrap" role="region" tabindex="0" aria-labelledby="candidates-title"><table class="profile-table">
+        <thead><tr><th scope="col">Provider</th><th scope="col">Relationship to Anthropic</th><th scope="col">Capacity</th><th scope="col">Sites</th><th scope="col">Financials</th><th scope="col">Latest financing</th><th scope="col">Hosts the open candidates</th><th scope="col">Utilization</th></tr></thead>
         <tbody>
-        ${CANDIDATES.map((c) => `<tr><th scope="row">${escape(c.name)}</th><td>${escape(c.archetype)}</td><td>${c.named ? `Named counterparty, about $${escape(lambda)}B; largest agreement currently terminable (${siteLink(`evidence.html#${c.named.toLowerCase()}`, c.named)})` : '<span class="cell-state">Not named in the five primary documents</span> — absence is not evidence of no relationship'}</td><td><span class="cell-state">unknown · unknown · unknown · unknown</span></td></tr>`).join('\n        ')}
+        ${PROVIDERS.map((p) => { const own = profiles.filter((row) => row.provider === p.name); return `<tr><th scope="row">${escape(p.name)}</th>${PROFILE_COLUMNS.map((fields) => `<td>${profileCell(own, fields)}</td>`).join('')}</tr>`; }).join('\n        ')}
         </tbody></table></div>
-      <p class="caption">Also named in the filings but not research candidates: Nscale (up to ~$${escape(nscale)}B) and Fluidstack (colocation services). Provider-side disclosures are still to be acquired (BACKLOG T-016).</p>
+      <p class="caption">${PROVIDERS.map((p) => `${escape(p.name)}: ${escape(p.archetype)}; ${escape(p.listing)}`).join(' · ')}. Also named in the filings but not research candidates: Nscale (up to ~$${escape(nscale)}B) and Fluidstack (colocation services). Company announcements are not audited filings; “Awaiting filing text” marks fields that CoreWeave's 10-K and 10-Q would answer (${docLink('research/DATA-REQUESTS.md#r4-provider-filings', 'data request R4')}). Static fallback: <a href="../data/extracted/w5-provider-profiles.csv">Profile register (CSV)</a> · ${docLink('research/W5-PROVIDER-PROFILES.md', 'W5 note ↗')} · Claims ${siteLink('evidence.html#cl-067', 'CL-067')} · ${siteLink('evidence.html#cl-068', 'CL-068')} · ${siteLink('evidence.html#cl-069', 'CL-069')}</p>
     </section>
   </main>`;
 }

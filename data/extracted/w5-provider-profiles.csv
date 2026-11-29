@@ -1,0 +1,71 @@
+provider,field,value,as_of,status,source,evidence,note
+CoreWeave,anthropic_edge,"Multi-year agreement; compute online ""starting later this year"" in a phased roll-out; no amount stated",2026-04-10,company-announced,https://www.coreweave.com/news/coreweave-announces-multi-year-agreement-with-anthropic,The multi-year agreement will bring compute online starting later this year.,"Not named in the S-1, its amendments or the final prospectus (424B4) by name search (CL-023)"
+CoreWeave,capacity_active,1.7+ GW of active power; 52 data centers,2026-11-29,company-announced,https://www.coreweave.com/ai-data-centers,"CoreWeave operates in 52 data centers across North America and Europe, with 1.7 GW+ of active power",Page undated; as-of is the capture date
+CoreWeave,capacity_contracted,4.6+ GW of contracted power capacity,2026-11-29,company-announced,https://www.coreweave.com/ai-data-centers,of contracted power capacity,Page undated; as-of is the capture date
+CoreWeave,sites,"North America and Europe; 240 MW planned in Navi Mumbai, India (AdaniConneX)",2026-11-29,company-announced,https://www.coreweave.com/news,planning a 240 MW deployment in Navi Mumbai,Newsroom summary; release date not captured
+CoreWeave,revenue,,,awaiting-filing,,,10-K/10-Q text requested (DATA-REQUESTS R4); EDGAR and the investor site returned 403 to the capture workflow
+CoreWeave,capex,,,awaiting-filing,,,10-K/10-Q text requested (DATA-REQUESTS R4); EDGAR and the investor site returned 403 to the capture workflow
+CoreWeave,contract_value,,,awaiting-filing,,,10-K/10-Q text requested (DATA-REQUESTS R4); EDGAR and the investor site returned 403 to the capture workflow
+CoreWeave,financing,,,awaiting-filing,,,10-K/10-Q text requested (DATA-REQUESTS R4); EDGAR and the investor site returned 403 to the capture workflow
+CoreWeave,open_model_hosting,1 of 7 open candidates listed,2026-11-28,registry,SRC-035,,Through its W&B Inference group (GLM-5.2)
+CoreWeave,utilization,,,not-disclosed,,,"Not in the captured releases, results or pages"
+Nebius,anthropic_edge,A secondary source names Anthropic as a 2025 customer; the Q3 2026 release and letter do not,2026-11-28,lead-unverified,https://en.wikipedia.org/wiki/Nebius_Group,"in 2025, its customer base includes tech companies Hewlett Packard, Microsoft, Meta and Anthropic","Wikipedia article, last edited 2026-11-28; to be checked against the 20-F (R4)"
+Nebius,capacity_active,,,not-disclosed,,,"The Q3 2026 letter reports its ""biggest quarter-over-quarter increase in active capacity"" without a figure in the text"
+Nebius,capacity_contracted,More than 4 GW of contracted power; 5 GW expected by year-end 2026,2026-11-12,company-announced,https://assets.nebius.com/assets/51f8e479-732f-4e56-bade-a6bde21024ab/SHL%20%282%29.pdf,We now have more than 4 GW contracted,
+Nebius,sites,"New owned sites deploying in 2027: Missouri (1.1 GW site under contract), Lappeenranta, a second Mäntsälä site and Alabama; 100 MW planned in Alberta; New Jersey capacity for Microsoft",2026-11-12,company-announced,https://assets.nebius.com/assets/51f8e479-732f-4e56-bade-a6bde21024ab/SHL%20%282%29.pdf,"Missouri, Lappeenranta, our second Mäntsälä site, and Alabama",Remaining New Jersey tranches for Microsoft rescheduled to 2Q27
+Nebius,revenue,$980.8M in Q3 2026 (+571% year on year; unaudited); 2026 expected at the low end of $3.0–3.4B,2026-11-12,company-announced,https://assets.nebius.com/assets/508584f1-b73d-484f-b64f-f96a5bc3b515/Nebius%20Q3%202026%20Financial%20Results%20Press%20Release.pdf,Revenues 146.1 980.8 571%,"Consolidated, including Avride and TripleTen"
+Nebius,capex,"$7,300.4M purchases of property, equipment and intangibles in Q3 2026; $40–45B anticipated for 2027",2026-11-12,company-announced,https://assets.nebius.com/assets/508584f1-b73d-484f-b64f-f96a5bc3b515/Nebius%20Q3%202026%20Financial%20Results%20Press%20Release.pdf,Purchases of property and equipment and intangible assets,"Q3 2026 column of the highlights table: (7,300.4). 2027 figure from the letter: ""We anticipate capex of $40-45 billion"""
+Nebius,contract_value,Annual contract value per MW above $25M for Q3 2026,2026-11-12,company-announced,https://assets.nebius.com/assets/51f8e479-732f-4e56-bade-a6bde21024ab/SHL%20%282%29.pdf,Annual contract value per MW exceeded $25 million,"A rate, not a backlog"
+Nebius,financing,"$3.5B senior secured facility from Citi, 364-day maturity",2026-10-22,company-announced,https://nebius.com/newsroom/nebius-secures-3-5-billion-financing-facility-with-citi,The facility has a 364-day maturity,
+Nebius,open_model_hosting,4 of 7 open candidates listed,2026-11-28,registry,SRC-035,,
+Nebius,utilization,,,not-disclosed,,,"Not in the captured releases, results or pages"
+Lambda,anthropic_edge,"About $41.3B of commitments, terms into 2034; the August 2026 agreement (about $34.9B) currently terminable by either party",2026-11-10,filed,CL-023,,Terminable status first disclosed in S-1/A No. 2 (W1 §5)
+Lambda,capacity_active,,,not-disclosed,,,"Not in the captured releases, results or pages"
+Lambda,capacity_contracted,,,not-disclosed,,,"Not in the captured releases, results or pages"
+Lambda,sites,"Lowndes County, Alabama (about $33.1B campus; construction from Q1 2027 for up to five years; power from Alabama Power pending approval); Mayes County, Oklahoma",2026-11-04,company-announced,https://lambda.com/blog/lambda-to-invest-33-billion-in-alabama-with-new-data-center,"announced plans to build a large-scale data center campus in Lowndes County, Alabama",Oklahoma release dated 2026-09-27
+Lambda,revenue,,,not-disclosed,,,"Not in the captured releases, results or pages"
+Lambda,capex,,,not-disclosed,,,"Not in the captured releases, results or pages"
+Lambda,contract_value,,,not-disclosed,,,"Not in the captured releases, results or pages"
+Lambda,financing,$1.008B investment-grade delayed-draw term loan backed by contracted cash flows from two hyperscale customers; second institutional facility after a loan closed 2026-08-27,2026-10-01,company-announced,https://lambda.com/blog/lambda-closes-1-billion-senior-secured-fixed-rate-financing,The financing is backed by contracted cash flows from two hyperscale customers,
+Lambda,open_model_hosting,0 of 7 open candidates listed,2026-11-28,registry,SRC-035,,Not a host group in the registry; absence there is not evidence of no hosting
+Lambda,utilization,,,not-disclosed,,,"Not in the captured releases, results or pages"
+Crusoe,anthropic_edge,,,not-disclosed,,,Not named in the registration documents (CL-023) or the captured pages; absence is not evidence of no relationship
+Crusoe,capacity_active,1 GW+ of gross capacity delivered and operational,2026-09-17,company-announced,https://www.crusoe.ai/resources/newsroom/crusoe-announces-series-f-funding,including 1 GW of gross capacity delivered and operational today,
+Crusoe,capacity_contracted,6 GW+ of gross contracted capacity across data centers and cloud,2026-09-17,company-announced,https://www.crusoe.ai/resources/newsroom/crusoe-announces-series-f-funding,6GW+ of gross contracted capacity across data centers and cloud,"""Gross"" is not defined in the release"
+Crusoe,sites,"Developer of Google's campus in Armstrong County, Texas; southeast Wyoming site acquired by Google",2026-11-06,company-announced,https://www.crusoe.ai/resources/newsroom/crusoe-wyoming-data-center-campus-update,its site in southeast Wyoming has been acquired by Google,Texas release dated 2026-09-28
+Crusoe,revenue,,,not-disclosed,,,"Not in the captured releases, results or pages"
+Crusoe,capex,,,not-disclosed,,,"Not in the captured releases, results or pages"
+Crusoe,contract_value,Over $140B total contracted value,2026-09-17,company-announced,https://www.crusoe.ai/resources/newsroom/crusoe-announces-series-f-funding,With over $140 billion in total contracted value (TCV),
+Crusoe,financing,$3.9B Series F (initial closing) at a $30.9B post-money valuation,2026-09-17,company-announced,https://www.crusoe.ai/resources/newsroom/crusoe-announces-series-f-funding,at a $30.9 billion post-money valuation,
+Crusoe,open_model_hosting,0 of 7 open candidates listed,2026-11-28,registry,SRC-035,,Not a host group in the registry; absence there is not evidence of no hosting
+Crusoe,utilization,,,not-disclosed,,,"Not in the captured releases, results or pages"
+Together AI,anthropic_edge,,,not-disclosed,,,Not named in the registration documents (CL-023) or the captured pages; absence is not evidence of no relationship
+Together AI,capacity_active,,,not-disclosed,,,Not in the captured blog and about pages
+Together AI,capacity_contracted,,,not-disclosed,,,Not in the captured blog and about pages
+Together AI,sites,,,not-disclosed,,,Not in the captured blog and about pages
+Together AI,revenue,,,not-disclosed,,,Not in the captured blog and about pages
+Together AI,capex,,,not-disclosed,,,Not in the captured blog and about pages
+Together AI,contract_value,,,not-disclosed,,,Not in the captured blog and about pages
+Together AI,financing,,,not-disclosed,,,Not in the captured blog and about pages
+Together AI,open_model_hosting,7 of 7 open candidates listed,2026-11-28,registry,SRC-035,,
+Together AI,utilization,,,not-disclosed,,,"Not in the captured releases, results or pages"
+Fireworks AI,anthropic_edge,,,not-disclosed,,,Not named in the registration documents (CL-023) or the captured pages; absence is not evidence of no relationship
+Fireworks AI,capacity_active,,,not-disclosed,,,Not in the captured blog and about pages
+Fireworks AI,capacity_contracted,,,not-disclosed,,,Not in the captured blog and about pages
+Fireworks AI,sites,,,not-disclosed,,,Not in the captured blog and about pages
+Fireworks AI,revenue,,,not-disclosed,,,Not in the captured blog and about pages
+Fireworks AI,capex,,,not-disclosed,,,Not in the captured blog and about pages
+Fireworks AI,contract_value,,,not-disclosed,,,Not in the captured blog and about pages
+Fireworks AI,financing,,,not-disclosed,,,Not in the captured blog and about pages
+Fireworks AI,open_model_hosting,5 of 7 open candidates listed,2026-11-28,registry,SRC-035,,
+Fireworks AI,utilization,,,not-disclosed,,,"Not in the captured releases, results or pages"
+Baseten,anthropic_edge,,,not-disclosed,,,Not named in the registration documents (CL-023) or the captured pages; absence is not evidence of no relationship
+Baseten,capacity_active,,,not-disclosed,,,Not in the captured blog and about pages
+Baseten,capacity_contracted,,,not-disclosed,,,Not in the captured blog and about pages
+Baseten,sites,,,not-disclosed,,,Not in the captured blog and about pages
+Baseten,revenue,,,not-disclosed,,,Not in the captured blog and about pages
+Baseten,capex,,,not-disclosed,,,Not in the captured blog and about pages
+Baseten,contract_value,,,not-disclosed,,,Not in the captured blog and about pages
+Baseten,financing,,,not-disclosed,,,Not in the captured blog and about pages
+Baseten,open_model_hosting,5 of 7 open candidates listed,2026-11-28,registry,SRC-035,,
+Baseten,utilization,,,not-disclosed,,,"Not in the captured releases, results or pages"

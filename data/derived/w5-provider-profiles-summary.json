@@ -1,0 +1,163 @@
+{
+  "cutoff": "2026-11-30",
+  "providers": 7,
+  "fields": 10,
+  "by_provider": {
+    "CoreWeave": {
+      "filed": 0,
+      "company-announced": 4,
+      "registry": 1,
+      "lead-unverified": 0,
+      "awaiting-filing": 4,
+      "not-disclosed": 1
+    },
+    "Nebius": {
+      "filed": 0,
+      "company-announced": 6,
+      "registry": 1,
+      "lead-unverified": 1,
+      "awaiting-filing": 0,
+      "not-disclosed": 2
+    },
+    "Lambda": {
+      "filed": 1,
+      "company-announced": 2,
+      "registry": 1,
+      "lead-unverified": 0,
+      "awaiting-filing": 0,
+      "not-disclosed": 6
+    },
+    "Crusoe": {
+      "filed": 0,
+      "company-announced": 5,
+      "registry": 1,
+      "lead-unverified": 0,
+      "awaiting-filing": 0,
+      "not-disclosed": 4
+    },
+    "Together AI": {
+      "filed": 0,
+      "company-announced": 0,
+      "registry": 1,
+      "lead-unverified": 0,
+      "awaiting-filing": 0,
+      "not-disclosed": 9
+    },
+    "Fireworks AI": {
+      "filed": 0,
+      "company-announced": 0,
+      "registry": 1,
+      "lead-unverified": 0,
+      "awaiting-filing": 0,
+      "not-disclosed": 9
+    },
+    "Baseten": {
+      "filed": 0,
+      "company-announced": 0,
+      "registry": 1,
+      "lead-unverified": 0,
+      "awaiting-filing": 0,
+      "not-disclosed": 9
+    }
+  },
+  "by_field": {
+    "anthropic_edge": {
+      "filed": 1,
+      "company-announced": 1,
+      "registry": 0,
+      "lead-unverified": 1,
+      "awaiting-filing": 0,
+      "not-disclosed": 4
+    },
+    "capacity_active": {
+      "filed": 0,
+      "company-announced": 2,
+      "registry": 0,
+      "lead-unverified": 0,
+      "awaiting-filing": 0,
+      "not-disclosed": 5
+    },
+    "capacity_contracted": {
+      "filed": 0,
+      "company-announced": 3,
+      "registry": 0,
+      "lead-unverified": 0,
+      "awaiting-filing": 0,
+      "not-disclosed": 4
+    },
+    "sites": {
+      "filed": 0,
+      "company-announced": 4,
+      "registry": 0,
+      "lead-unverified": 0,
+      "awaiting-filing": 0,
+      "not-disclosed": 3
+    },
+    "revenue": {
+      "filed": 0,
+      "company-announced": 1,
+      "registry": 0,
+      "lead-unverified": 0,
+      "awaiting-filing": 1,
+      "not-disclosed": 5
+    },
+    "capex": {
+      "filed": 0,
+      "company-announced": 1,
+      "registry": 0,
+      "lead-unverified": 0,
+      "awaiting-filing": 1,
+      "not-disclosed": 5
+    },
+    "contract_value": {
+      "filed": 0,
+      "company-announced": 2,
+      "registry": 0,
+      "lead-unverified": 0,
+      "awaiting-filing": 1,
+      "not-disclosed": 4
+    },
+    "financing": {
+      "filed": 0,
+      "company-announced": 3,
+      "registry": 0,
+      "lead-unverified": 0,
+      "awaiting-filing": 1,
+      "not-disclosed": 3
+    },
+    "open_model_hosting": {
+      "filed": 0,
+      "company-announced": 0,
+      "registry": 7,
+      "lead-unverified": 0,
+      "awaiting-filing": 0,
+      "not-disclosed": 0
+    },
+    "utilization": {
+      "filed": 0,
+      "company-announced": 0,
+      "registry": 0,
+      "lead-unverified": 0,
+      "awaiting-filing": 0,
+      "not-disclosed": 7
+    }
+  },
+  "anthropic_edges": [
+    {
+      "provider": "CoreWeave",
+      "status": "company-announced",
+      "as_of": "2026-04-10"
+    },
+    {
+      "provider": "Lambda",
+      "status": "filed",
+      "as_of": "2026-11-10"
+    }
+  ],
+  "captures": 22,
+  "failed_captures": [
+    "access attempt (CoreWeave EDGAR submissions)",
+    "access attempt (CoreWeave investor site)",
+    "access attempt (Nebius EDGAR submissions)"
+  ]
+}

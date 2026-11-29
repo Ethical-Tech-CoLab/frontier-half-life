@@ -18,6 +18,11 @@
 .lineage tbody th { font-weight: 600; min-width: 13rem; }
 .line-ref { font: .66rem/1 var(--font-mono); margin-left: .3rem; }
 .cell-state { color: var(--muted); font: .72rem/1.4 var(--font-mono); }
+.profile-table td { min-width: 11rem; vertical-align: top; }
+.profile-table td .caption { display: block; margin-top: .2rem; }
+.profile-list { margin: 0; }
+.profile-list dt { font-weight: 700; font-size: .78rem; }
+.profile-list dd { margin: 0 0 .45rem; }
 .claim-ref { font-family: var(--font-mono); font-size: .86em; white-space: nowrap; }
 .figure-ref { margin: 1.6rem 0; padding: 1.1rem 1.3rem; max-width: 46rem; background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; }
 .figure-ref p { font-size: .9rem; }
