@@ -56,6 +56,7 @@ so it remains readable without them.
 | [research/PHASE1-COMMERCIAL-AVAILABILITY.md](research/PHASE1-COMMERCIAL-AVAILABILITY.md) | Commercial-clock availability conditions (T8) for the open candidates, from a pinned price registry |
 | [research/THIRD-PARTY-RESULTS.md](research/THIRD-PARTY-RESULTS.md) | Survey of published third-party evaluation results: what they can replace, sources, proposed order, remaining gaps (T-043) |
 | [research/PHASE2-RUN-PLAN.md](research/PHASE2-RUN-PLAN.md) / [DATA-REQUESTS.md](research/DATA-REQUESTS.md) | Phase 2 own-run plan (paused 2026-11-29, nothing run) and data requests |
+| [research/LITERATURE-TRANCHE-02.md](research/LITERATURE-TRANCHE-02.md) / [research-model-gap.md](research/research-model-gap.md) | The author's open-model brief and its check against primary sources; published lag estimates; UKERC rebound review read in full |
 | [research/W6-LOCATION-COVERAGE.md](research/W6-LOCATION-COVERAGE.md) | W6 first pass: where Anthropic's capacity is (2 of 11 arrangements located below country level, 8 not at all), eGRID2023 factor sensitivity, LBNL boundaries |
 | [research/W5-PROVIDER-PROFILES.md](research/W5-PROVIDER-PROFILES.md) | W5 first pass: the seven provider candidates from their own disclosures, with each gap's reason; two sourced Anthropic edges (one filed, one company-announced) |
 | [research/W4-DEMAND-IDENTIFICATION.md](research/W4-DEMAND-IDENTIFICATION.md) | What would identify a demand elasticity; why the filing series cannot |

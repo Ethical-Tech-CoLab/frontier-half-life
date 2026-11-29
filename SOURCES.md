@@ -128,7 +128,12 @@ The ledger also contains explicitly `derived` algebra/synthetic fixtures with lo
 - **Limit:** It is not an estimate of AI workload demand elasticity.
 - **Next:** Read the report's definitions, empirical evidence, and limits; add peer-reviewed AI/service-demand evidence and competing findings.
 - **Additional discovery:** The indexed [UKERC project description](https://ukerc.ac.uk/project/the-rebound-effect-report/) uses cheaper driving as an example of direct rebound. Its [microeconomic working-paper record](https://ukerc.ac.uk/publications/the-rebound-effect-microeconomic-defintions-extensions-and-limitations/) explicitly limits its scope to direct rebound for one service. This helps separate the proposed task-demand identity from an economy-wide claim; full reports still need inspection.
-- **Feeds:** CL-008; paper P01/P05; W4.
+- **Read in full, 2026-11-29:** Steve Sorrell, UKERC Technology and Policy Assessment, October 2007 (123 pages), captured by the `capture-web` workflow. Executive-summary findings are located by page in [literature tranche 02 §6](research/LITERATURE-TRANCHE-02.md#lit02-ukerc):
+  - economy-wide rebound "at least 10% and often higher";
+  - direct rebound for household heating, cooling and transport "likely to be less than 30%";
+  - economy-wide rebound "may frequently exceed 50%", with little confidence in the estimates;
+  - backfire "cannot be considered to have been verified".
+- **Feeds:** CL-008, CL-076; paper P01/P05; W4.
 
 <a id="src-007"></a>
 ## SRC-007 — US data-center energy estimates
@@ -671,6 +676,66 @@ These records support the [rubric selections](research/WORKLOAD-RUBRICS.md#selec
   - New York's subregions from 242.1 (Upstate) to 1,180.7 (Long Island).
 - **Limit:** Annual generation-based averages. They are not hourly, marginal or long-run rates (SRC-012, SRC-013), and they are not Anthropic's emissions.
 - **Feeds:** CL-071.
+
+<a id="src-048"></a>
+## SRC-048 — Author-supplied brief: *Have Open Models Matched the Frontier?* (2026-11-28)
+
+- **File:** [research/research-model-gap.md](research/research-model-gap.md), added by the author in PR #37. It is prepared research from October and November 2026, with earlier context.
+- **Use:** a map of recent evidence on the open-closed gap. Each statement was checked against its primary source ([tranche 02](research/LITERATURE-TRANCHE-02.md#lit02-checks)): 17 of 21 verified, 2 discrepancies, 2 not captured.
+- **Limit:** a secondary synthesis. Its figures are used only through the primary sources they cite.
+- **Feeds:** CL-073, CL-074, CL-075.
+
+<a id="src-049"></a>
+## SRC-049 — Published open-closed lag estimates (captured)
+
+- **Pages:**
+  - Epoch AI, "Open models lag state-of-the-art closed models by 4 months" (2026-05-29);
+  - UK AI Security Institute, "How far behind the frontier are leading open weight models on cyber?" (2026-07-17);
+  - Mozilla, *State of Open Source AI* v1.1 (PDF, 2026-09).
+- **Access:** `capture-web`, 2026-11-29 ([captures](data/raw/literature-02/captures.csv)).
+- **Observed:**
+  - Epoch: an average lag of about four months since January 2026, and an ECI gap of 8 points (90% interval 7 to 11). Epoch notes the estimate may understate the gap.
+  - AISI: GLM-5.2 and DeepSeek V4-Pro perform like closed models released 4 to 7 months earlier, down from 6 to 10 months in most of 2025.
+  - Mozilla: about 4.4 months on METR time-horizon data.
+- **Limit:** frontier-to-frontier comparisons on indices or task suites. They are not the project's paired, margin-tested clocks.
+- **Feeds:** CL-073.
+
+<a id="src-050"></a>
+## SRC-050 — Artificial Analysis Intelligence Index v5 and leaderboard (captured)
+
+- **Pages:** the v5 announcement (2026-10-27) and the models leaderboard, captured 2026-11-29.
+- **Observed:**
+  - 60% of the index now rests on private or held-out test sets.
+  - The open-weights gap widened from 3 points to 12, and to 26 for released weights.
+  - On Terminal-Bench-Science, the best released-weight model scored 13% against GPT-6 Astra's 63%.
+  - On the leaderboard at capture: Claude Fable 5.2 (max) 64.8, Kimi K3.1 Pro 46.6.
+- **Limit:** a commercial index with its own weighting. v4 and v5 scores are on different scales.
+- **Feeds:** CL-074.
+
+<a id="src-051"></a>
+## SRC-051 — Task-specific parity and cost studies (captured)
+
+- **Pages:**
+  - Garg et al., "Unconstrained CTI-REALM with Open-Weights", arXiv 2610.14180 (2026-10-09);
+  - Vals AI, CyberOffense benchmark;
+  - Plotly, "Open Models vs. Closed Models in 2026" (2026-11-18);
+  - Helmcode Research, *The State of Open Models 2026*: press, summary and methodology (2026-11-24);
+  - Epoch AI, Kimi K3.1 Pro model page.
+- **Observed:**
+  - CTI-REALM: 26 models; an open model matched the strongest closed models at under a tenth of the cost, given enough turns.
+  - Vals: three-range averages of 77.1% (Claude Opus 5.5), 65.9% (GPT-6 Sol), 54.8% (DeepSeek V4.1 Flash 1017) and 53.8% (Kimi K3.1 Pro).
+  - Plotly: 42 against 43 of 43; closed models usually cheapest at a given accuracy.
+  - Helmcode: in 18 of 28 pairs the open model was cheaper per solved task, a median 2.6×; open models reach the best models' results 2 to 11 months later. Helmcode discloses a commercial interest.
+  - Epoch: Kimi K3.1 Pro ranks 20th of 247 on the ECI.
+- **Limit:** single benchmarks, some vendor-run. None is the project's rubric.
+- **Feeds:** CL-073, CL-075.
+
+<a id="src-052"></a>
+## SRC-052 — Stanford HAI, AI Index 2026, Technical Performance chapter page (captured)
+
+- **Observed:** "As of March 2026, the top closed model leads the top open model by 3.3%, up from 0.5% in August 2024" on the Arena leaderboard.
+- **Limit:** a preference leaderboard, not a task-success measure.
+- **Feeds:** CL-074.
 
 ## Remaining source streams
 
