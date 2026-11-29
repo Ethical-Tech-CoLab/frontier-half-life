@@ -1,4 +1,4 @@
-// Phase 1, primary coding set: benchmark clock on SWE-Bench Pro (public V1, 731 tasks) under rubric 0.4.1,
+// Phase 1, primary coding set: benchmark clock on SWE-Bench Pro (public V1, 731 tasks) under rubric 0.4.2,
 // from the per-task extract in data/raw/swebench-pro/ (SRC-036). Only the leaderboard's standard
 // configuration counts (250-call limit, uncapped cost; rubric §0.2). Every comparison is paired by task over
 // the tasks both runs attempted, with one scorer on both sides: our uniform rescoring of the bucket reports
@@ -6,7 +6,7 @@
 // Run: node tools/evaluate-coding-pro.mjs [--check]
 import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
-import { margin, pairedComparison, matchStatus, daysBetween, DAYS_PER_MONTH } from '../docs/assets/js/model/clocks.mjs';
+import { margin, pairedComparison, matchStatus, daysBetween, isSaturated, DAYS_PER_MONTH } from '../docs/assets/js/model/clocks.mjs';
 import { CUTOFF, RUBRIC, followUpEnd, summarize, csv, round } from './evaluate-coding-history.mjs';
 
 const RAW = new URL('../data/raw/swebench-pro/', import.meta.url);
@@ -85,7 +85,9 @@ export function evaluate(models, end, options = {}) {
     const describe = (hit) => (hit ? { model: hit.o.model, released: hit.o.released, lag: daysBetween(f.released, hit.o.released), diff: hit.cmp.diff, lower: hit.cmp.lower } : null);
     return { f, rows, end, censored: daysBetween(f.released, end),
       confirmed: describe(after.find(({ cmp }) => cmp.confirmed)), nominal: describe(after.find(({ cmp }) => cmp.nominal)),
-      preexisting: rows.filter(({ o, cmp }) => o.released <= f.released && cmp.confirmed).map(({ o }) => o.model) };
+      preexisting: rows.filter(({ o, cmp }) => o.released <= f.released && cmp.confirmed).map(({ o }) => o.model),
+      // T9 (0.4.2) needs another uncapped harness in the same source; the bucket's other runs are capped.
+      saturated: isSaturated(f.score), nonFlagship: null };
   });
 }
 

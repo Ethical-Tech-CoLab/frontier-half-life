@@ -1,14 +1,14 @@
 // Phase 1, coding history tranche: benchmark clock on SWE-bench Verified "Bash Only"
-// (mini-SWE-agent) under rubric 0.4.1. Contamination-flagged history (T12): never the
+// (mini-SWE-agent) under rubric 0.4.2. Contamination-flagged history (T12): never the
 // sole basis for dating a catch-up or deciding the four-to-six-month hypothesis.
 // Run: node tools/evaluate-coding-history.mjs [--check]
 import { readFile, readdir, writeFile, access } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
-import { margin, pairedComparison, unpairedComparison, matchStatus, daysBetween, kmMedian, hypothesisDecision, DAYS_PER_MONTH } from '../docs/assets/js/model/clocks.mjs';
+import { margin, pairedComparison, unpairedComparison, matchStatus, daysBetween, kmMedian, hypothesisDecision, isSaturated, DAYS_PER_MONTH } from '../docs/assets/js/model/clocks.mjs';
 
 const RAW = new URL('../data/raw/swebench-verified-bash-only/', import.meta.url);
 export const CUTOFF = '2026-11-30';
-export const RUBRIC = '0.4.1';
+export const RUBRIC = '0.4.2';
 // Same model under different tags (explicit, reviewable).
 export const ALIASES = Object.freeze({
   'claude-4-5-opus': 'claude-opus-4-5-20251101',
@@ -99,7 +99,7 @@ export function compare(o, f) {
   return unpairedComparison(o.resolved, o.n, f.resolved, f.n);
 }
 
-// T13 (rubric 0.4.1): follow-up ends at the earlier of the study cutoff and the source's last observation
+// T13 (rubric 0.4.1, kept in 0.4.2): follow-up ends at the earlier of the study cutoff and the source's last observation
 // (latest evaluation or clock date in the source), so a source that stopped publishing does not
 // lengthen censored follow-up.
 export function followUpEnd(dates, cutoff = CUTOFF) {
@@ -119,7 +119,7 @@ export function evaluatePairs(models, cutoff = CUTOFF) {
     const censored = daysBetween(f.released, cutoff);
     const describe = (hit) => (hit ? { model: hit.o.model, released: hit.o.released, lag: daysBetween(f.released, hit.o.released),
       diff: hit.cmp.diff, lower: hit.cmp.lower, method: hit.cmp.method, harness: hit.o.harness, effort: hit.o.effort } : null);
-    return { f, delta, confirmed: describe(confirmed), nominal: describe(nominal), censored, end: cutoff, preexisting };
+    return { f, delta, confirmed: describe(confirmed), nominal: describe(nominal), censored, end: cutoff, preexisting, saturated: isSaturated(f.resolved), nonFlagship: null };
   });
 }
 
@@ -130,14 +130,18 @@ export function csv(rows) {
   return `${header.join(',')}\n${rows.map((row) => header.map((key) => cell(row[key])).join(',')).join('\n')}\n`;
 }
 
+// Rubric 0.4.2: saturated (T1) and non-flagship (T9) references are report-only. They are shown with
+// their pairs but left out of the Kaplan–Meier summary and the T14 decision.
+export const reportOnly = (p) => Boolean(p.saturated || p.nonFlagship);
 export function summarize(pairs, key) {
-  const observations = pairs.map((p) => (p[key] ? { time: p[key].lag, event: true } : { time: p.censored, event: false }));
+  const decided = pairs.filter((p) => !reportOnly(p));
+  const observations = decided.map((p) => (p[key] ? { time: p[key].lag, event: true } : { time: p.censored, event: false }));
   const km = kmMedian(observations);
   const months = (days) => (days === null ? null : round(days / DAYS_PER_MONTH, 2));
   return { events: km.events, references: km.n, median_days: km.median, median_months: months(km.median),
     ci_lower_months: months(km.lower), ci_upper_months: km.upper === null ? 'not reached' : months(km.upper),
     within_6_months: observations.filter((o) => o.event && o.time <= 6 * DAYS_PER_MONTH).length,
-    t14_label: hypothesisDecision(km) };
+    t14_label: hypothesisDecision(km), report_only_references: pairs.length - decided.length };
 }
 
 export async function build() {

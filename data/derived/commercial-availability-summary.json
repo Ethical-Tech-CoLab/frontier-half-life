@@ -1,5 +1,5 @@
 {
-  "rubric": "0.4.1",
+  "rubric": "0.4.2",
   "cutoff": "2026-11-30",
   "source": "data/raw/litellm-prices (weekly extracts of BerriAI/litellm price registry)",
   "snapshots": 43,

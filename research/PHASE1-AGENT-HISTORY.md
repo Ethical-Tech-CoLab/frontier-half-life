@@ -3,7 +3,7 @@
 | Field | Value |
 | --- | --- |
 | Initial author / coordinator | yorkerhodes3 |
-| Prepared | 2026-11-28 under rubric `0.4.0`; re-evaluated the same day under [`0.4.1`](WORKLOAD-RUBRICS.md#change-log) |
+| Prepared | 2026-11-28 under rubric `0.4.0`; re-evaluated the same day under `0.4.1`, and under [`0.4.2`](WORKLOAD-RUBRICS.md#change-log) on 2026-11-29: no reference is saturated or non-flagship, so nothing changed |
 | Status | **Benchmark clock from published rows, unpaired.** Primary set: two references, label "insufficient references". Secondary set (`banking_knowledge`): label "refuted" on two matches, a fragile reading. Draft for review |
 | Data | [Pinned submissions](../data/raw/tau2-leaderboard/SOURCE.md): 46 text and legacy leaderboard rows at `sierra-research/tau2-bench@768f3d8`; SHA-256 checksums in `MANIFEST.csv` |
 | Reproduce | `node tools/evaluate-agent-history.mjs --check` (offline); refetch with `node tools/fetch-tau2-leaderboard.mjs` |

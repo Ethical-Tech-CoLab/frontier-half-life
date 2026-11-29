@@ -217,7 +217,7 @@ export function efficiencyBody(reviewStrip) {
 }
 
 // F03 (equivalency.html#release-pairs): benchmark-clock release pairs from the Phase 1
-// tranches under rubric 0.4.1. Censored references stay visible; each task set carries its own
+// tranches under the current rubric. Censored and report-only references stay visible; each task set carries its own
 // T14 label and sets are never pooled; the workload and commercial clocks are stated as not
 // evaluated rather than inferred from benchmark matches.
 const SCALE_DAYS = 400;
@@ -239,13 +239,16 @@ function pairRows(rows, scoreKey) {
     const lag = confirmed ? `${row.confirmed_lag_days}` : `${row.censored_days}+`;
     const match = confirmed ? `${escape(row.confirmed_model)} <span class="caption">(${escape(row.confirmed_released)}; ${Number(row.confirmed_diff) >= 0 ? '+' : ''}${(100 * Number(row.confirmed_diff)).toFixed(1)} pts, bound ${(100 * Number(row.confirmed_lower_bound)).toFixed(1)})</span>` : `<span class="status-label">${escape(row.status.replace(/^not/, 'Not'))}</span>`;
     const nominal = row.nominal_model ? `${escape(row.nominal_model)} <span class="caption">(${row.nominal_lag_days} d)</span>` : '—';
-    return `<tr data-status="${confirmed ? 'matched' : 'censored'}"><th scope="row">${escape(row.reference)} <span class="caption">${escape(row.reference_released)} · ${(100 * Number(row[scoreKey])).toFixed(1)}%</span></th><td class="bar-col">${lagBar(row)}</td><td class="num">${lag}</td><td>${match}</td><td>${nominal}</td></tr>`;
+    const reportOnly = row.status?.startsWith('report only');
+    const state = reportOnly ? 'report-only' : confirmed ? 'matched' : 'censored';
+    const note = reportOnly ? ` <span class="status-label">${escape(row.status.split(':')[0].replace(/^report/, 'Report'))}</span>` : '';
+    return `<tr data-status="${state}"><th scope="row">${escape(row.reference)} <span class="caption">${escape(row.reference_released)} · ${(100 * Number(row[scoreKey])).toFixed(1)}%</span>${note}</th><td class="bar-col">${lagBar(row)}</td><td class="num">${lag}</td><td>${match}</td><td>${nominal}</td></tr>`;
   }).join('\n          ');
 }
 
 const interval = (summary) => (summary.median_months === null ? 'median not reached' : `median ${months(summary.median_months)} months (95% interval ${months(summary.ci_lower_months)}–${months(summary.ci_upper_months)})`);
 
-function pairTable({ id, title, caption, rows, scoreKey, summary, end, flags }) {
+function pairTable({ id, title, caption, rows, scoreKey, summary, end, flags, rubric }) {
   return `<h3 class="table-title" id="${id}">${escape(title)}</h3>
       <div class="table-wrap" role="region" tabindex="0" aria-labelledby="${id}-caption"><table class="bar-table release-pairs">
         <caption id="${id}-caption">${escape(caption)} Bars run from the reference's release to its first confirmed open match (solid) or, when none was observed, to the end of follow-up on ${escape(end)} (hatched): the earlier of the study cutoff and the source's last evaluation. Markers sit at four and six months; scale 0–${SCALE_DAYS} days.</caption>
@@ -253,7 +256,7 @@ function pairTable({ id, title, caption, rows, scoreKey, summary, end, flags }) 
         <tbody>
           ${pairRows(rows, scoreKey)}
         </tbody></table></div>
-      <p class="caption"><strong>T14 label (rubric 0.4.1): “${escape(summary.t14_label)}”.</strong> Kaplan–Meier ${interval(summary)} · ${summary.events} of ${summary.references} references matched. ${flags}</p>`;
+      <p class="caption"><strong>T14 label (rubric ${escape(rubric)}): “${escape(summary.t14_label)}”.</strong> Kaplan–Meier ${interval(summary)} · ${summary.events} of ${summary.references} references matched${summary.report_only_references ? `; ${summary.report_only_references} more ${summary.report_only_references === 1 ? 'is' : 'are'} report-only and left out of the label` : ''}. ${flags}</p>`;
 }
 
 export function equivalencyBody(reviewStrip) {
@@ -293,23 +296,23 @@ export function equivalencyBody(reviewStrip) {
         <article class="card"><span class="step">Workload clock</span><span class="status-label">Not evaluated</span><h3>Needs matched workload results.</h3><p>Own runs are paused by the author's direction of 2026-11-29: published third-party results are surveyed first. No third-party source covers the extraction workload. ${docLink('research/THIRD-PARTY-RESULTS.md', 'Survey ↗')}</p></article>
         <article class="card"><span class="step">Commercial clock</span><span class="status-label">Not evaluated · availability met for ${availability.met_at_cutoff} of ${availability.models}</span><h3>Waits for the workload match.</h3><p>The clock is the later of a workload match and market availability (rubric T8). By ${escape(availability.last_snapshot)}, ${availability.met_at_cutoff} of the ${availability.models} open candidates had a commercial licence, at least two independent hosts with public per-token prices, ${availability.context_min / 1000}K context and a US host (registry proxy; dates are upper bounds). ${claim('CL-059')}</p></article>
       </div>
-      ${pairTable({ id: 'pro-pairs', title: 'SWE-Bench Pro, public set (primary coding set)', scoreKey: 'reference_resolved',
+      ${pairTable({ rubric: agentSummary.rubric, id: 'pro-pairs', title: 'SWE-Bench Pro, public set (primary coding set)', scoreKey: 'reference_resolved',
     caption: "Resolved rate on the 731-task V1 public set in the maintainers' standard configuration (SWE-agent, 250 calls, uncapped cost), rescored per task with the official rule; paired over the tasks both runs attempted; margin 3 points.",
     rows: pro, summary: proSummary.confirmed, end: proSummary.follow_up_end,
     flags: `The closest open model, ${escape(proName(proClosest.open_model))}, trails ${escape(proName(proClosest.reference))} by ${Math.abs(100 * Number(proClosest.diff)).toFixed(1)} points on ${proClosest.common_tasks} common tasks. Per-task data end on ${escape(proSummary.follow_up_end)}: the maintainers' public bucket has no 2026 runs. ${atCutoff(proSummary)} Scale's published aggregates for the same configuration add ${v1Board.references.length - proSummary.references.length} reference and extend follow-up to ${escape(v1Board.follow_up_end)}, still with ${v1Board.confirmed.events} matches (“${escape(v1Board.confirmed.t14_label)}”). ${claim('CL-060')} · ${claim('CL-061')}` })}
-      ${pairTable({ id: 'pro-v2-pairs', title: 'SWE-Bench Pro V2, mini-swe-agent rows (published aggregates; saturated)', scoreKey: 'reference_resolved',
-    caption: "Scale's published resolved rates on the 642-task V2 public set, rows run with mini-swe-agent only (the vendors' flagships ran in Claude Code or Codex and cannot be paired); unpaired from the published intervals; margin 3 points.",
+      ${pairTable({ rubric: agentSummary.rubric, id: 'pro-v2-pairs', title: 'SWE-Bench Pro V2, mini-swe-agent rows (published aggregates; saturated)', scoreKey: 'reference_resolved',
+    caption: "Scale's published resolved rates on the 642-task V2 public set, rows run with mini-swe-agent only (the vendors' flagships ran in Claude Code or Codex and cannot be paired); unpaired from the published intervals; margin 3 points. Report-only under rubric 0.4.2: both references are saturated and non-flagship, and the set is exposure-flagged.",
     rows: board, summary: boardSummary.groups[V2_GROUP].confirmed, end: boardSummary.groups[V2_GROUP].follow_up_end,
-    flags: `Weak evidence: every score in this group lies between 87.2% and 99.2%, the publisher reports likely training-time exposure on the public set, and the references are not the vendors' flagships. ${escape(board[0].preexisting_matches.split(';').join(' and '))} were already within the margin before both releases. A report-only rule for saturated sets is proposed for rubric 0.4.2. ${claim('CL-062')}` })}
-      ${pairTable({ id: 'agent-pairs', title: 'τ²-bench: airline, retail and telecom (primary agent set)', scoreKey: 'reference_pass1',
+    flags: `Shown for the record, not counted: every score in this group lies between 87.2% and 99.2%, the publisher reports likely training-time exposure on the public set, and ${escape(board.map((row) => row.stronger_vendor_model_elsewhere).join(' and '))} outscore the references in their vendors' own harnesses. ${escape(board[0].preexisting_matches.split(';').join(' and '))} were already within the margin before both releases. ${claim('CL-062')}` })}
+      ${pairTable({ rubric: agentSummary.rubric, id: 'agent-pairs', title: 'τ²-bench: airline, retail and telecom (primary agent set)', scoreKey: 'reference_pass1',
     caption: `Pooled pass^1 over ${agentSummary.adopted.tasks} tasks, gpt-5.2 user simulator, standard submissions; margin ${agentSummary.adopted.delta_points} points.`,
     rows: pick('adopted', 'released-checkpoints'), summary: agentSummary.adopted.confirmed, end: agentSummary.adopted.follow_up_end,
     flags: `Only two references are covered: no Anthropic or OpenAI release after GPT-5.2 has rows on these domains, and Claude Sonnet 4.5 is a reference by construction as the oldest closed model in the subset. ${claim('CL-056')}` })}
-      ${pairTable({ id: 'banking-pairs', title: 'τ²-bench: banking_knowledge, alltools retrieval (secondary agent set)', scoreKey: 'reference_pass1',
+      ${pairTable({ rubric: agentSummary.rubric, id: 'banking-pairs', title: 'τ²-bench: banking_knowledge, alltools retrieval (secondary agent set)', scoreKey: 'reference_pass1',
     caption: `Pass^1 over ${agentSummary.banking.tasks} tasks, same simulator and grader; margin ${agentSummary.banking.delta_points} points. Rows were evaluated through ${agentSummary.banking.follow_up_end}.`,
     rows: bankingRows, summary: agentSummary.banking.confirmed, end: agentSummary.banking.follow_up_end,
     flags: `Fragile: the label rests on ${agentSummary.banking.confirmed.events} matches, and the ${followed.length} unmatched references were followed for only ${followed[0]}–${followed.at(-1)} days. ${atCutoff(agentSummary.banking)} If Qwen 3.8 Max's later open checkpoint counted for the hosted model, ${qwen.confirmed.events} of ${qwen.confirmed.references} references would match (${interval(qwen.confirmed)}; “${escape(qwen.confirmed.t14_label)}”). ${claim('CL-057')} · ${claim('CL-058')}` })}
-      ${pairTable({ id: 'coding-pairs', title: 'SWE-bench Verified, Bash Only (contamination-flagged history)', scoreKey: 'reference_resolved',
+      ${pairTable({ rubric: agentSummary.rubric, id: 'coding-pairs', title: 'SWE-bench Verified, Bash Only (contamination-flagged history)', scoreKey: 'reference_resolved',
     caption: 'Resolved rate on 500 tasks in one minimal harness (mini-SWE-agent), kept as one protocol across harness versions; margin 3 points; paired by task where per-task files are trustworthy.',
     rows: coding, summary: codingSummary.confirmed, end: codingSummary.follow_up_end,
     flags: `History only (T12): never the sole basis for dating a catch-up. ${claim('CL-055')}` })}
@@ -321,7 +324,7 @@ export function equivalencyBody(reviewStrip) {
       </div>
       <div class="two-column compact">
         <div class="gate-note"><h3>What a match here does not mean</h3><p>It is not workload or commercial catch-up. Scores are published single submissions; release dates are submitter-reported; open-weight status comes from indexed model cards. Infrastructure errors count as failures in the τ²-bench rows.</p></div>
-        <div class="gate-note"><h3>Rules applied (rubric 0.4.1)</h3><p>A T14 label needs at least five references; an interval limit that is not reached makes the label inconclusive; follow-up ends at the earlier of the study cutoff and the source's last evaluation, with the study-cutoff reading reported beside it. No primary set can decide the four-to-six-month hypothesis yet. ${docLink('research/WORKLOAD-RUBRICS.md#selections', 'Rubric ↗')}</p></div>
+        <div class="gate-note"><h3>Rules applied (rubric ${escape(agentSummary.rubric)})</h3><p>A T14 label needs at least five references; an interval limit that is not reached makes the label inconclusive; follow-up ends at the earlier of the study cutoff and the source's last evaluation, with the study-cutoff reading reported beside it. Since 0.4.2, a reference scoring 90% or more, or one outscored by its own vendor's model in another harness, is report-only, and sets whose publisher reports training-time exposure are flagged like contamination. No primary set can decide the four-to-six-month hypothesis yet. ${docLink('research/WORKLOAD-RUBRICS.md#selections', 'Rubric ↗')}</p></div>
       </div>
       <p class="caption">Static fallback: ${docLink('research/PHASE1-CODING-PRO.md', 'Primary coding tranche ↗')} · ${docLink('research/PHASE1-AGENT-HISTORY.md', 'Agent tranche ↗')} · ${docLink('research/PHASE1-CODING-HISTORY.md', 'Coding history ↗')} · <a href="../data/derived/agent-history-pairs.csv">Agent pairs (CSV)</a> · <a href="../data/derived/coding-history-pairs.csv">Coding pairs (CSV)</a> · <a href="../data/derived/coding-pro-pairs.csv">SWE-Bench Pro pairs (CSV)</a> · <a href="../data/derived/coding-pro-board-pairs.csv">SWE-Bench Pro aggregate pairs (CSV)</a> · ${siteLink('paper.html#p04', 'Return to P04 →')}</p>
     </section>

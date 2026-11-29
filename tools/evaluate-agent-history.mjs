@@ -1,4 +1,4 @@
-// Phase 1, agent tranche: τ²-bench benchmark clock under rubric 0.4.1, from published
+// Phase 1, agent tranche: τ²-bench benchmark clock under rubric 0.4.2, from published
 // leaderboard rows (unpaired; trajectories are not reachable). The primary set pools the airline,
 // retail and telecom domains; banking_knowledge (alltools retrieval) is the secondary set.
 // Run: node tools/evaluate-agent-history.mjs [--check]

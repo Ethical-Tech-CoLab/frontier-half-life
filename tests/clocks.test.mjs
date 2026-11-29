@@ -81,3 +81,18 @@ test('frontier references are closed Anthropic/OpenAI models inside the window, 
   assert.equal(REFERENCE_WINDOW_START, '2025-01-01');
   assert.deepEqual(frontierReferences(models).map((m) => m.model), ['b', 'e']);
 });
+
+test('rubric 0.4.2: saturated and non-flagship references are report-only and leave the T14 decision', async () => {
+  const { isSaturated, SATURATION_CEILING } = await import('../docs/assets/js/model/clocks.mjs');
+  const { summarize } = await import('../tools/evaluate-coding-history.mjs');
+  assert.equal(SATURATION_CEILING, 0.9);
+  assert.equal(isSaturated(0.9), true);
+  assert.equal(isSaturated(0.8999), false);
+  const pairs = [
+    { confirmed: { lag: 100 }, censored: 300 },
+    { confirmed: { lag: 10 }, censored: 300, saturated: true },
+    { confirmed: null, censored: 50, nonFlagship: 'Stronger model (other harness)' },
+  ];
+  const s = summarize(pairs, 'confirmed');
+  assert.deepEqual([s.references, s.events, s.report_only_references, s.t14_label], [1, 1, 2, 'insufficient references']);
+});
