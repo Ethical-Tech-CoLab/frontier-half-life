@@ -32,7 +32,7 @@
 
 | Frontier reference (released, resolved) | First confirmed open match | First nominal match | Status |
 | --- | --- | --- | --- |
-| Claude Sonnet 4.5 (2025-09-29, 74.2%) | MiniMax-M2.7 (2026-03-18, 75.6%; +1.4 pts, bound −1.3), **170 d** | DeepSeek-V3.2-Reasoner (2025-12-01, 71.6%), 63 d | confirmed match |
+| Claude Sonnet 4.5 (2025-09-29, 74.2%) | MiniMax-M2.7 (2026-03-18, 75.6%; +1.4 pts, bound −1.25), **170 d** | DeepSeek-V3.2-Reasoner (2025-12-01, 71.6%), 63 d | confirmed match |
 | Claude Opus 4.5 (2025-11-24, 76.6%) | — | MiniMax-M2.7, 114 d | not observed by 2026-06-12: 200 d |
 | Claude Opus 4.6 (2026-02-05, 76.8%) | — | MiniMax-M2.7, 41 d | not observed: 127 d |
 | Claude Opus 4.7 (2026-04-16, 81.6%) | — | — | not observed: 57 d |
@@ -42,7 +42,7 @@
 | Summary (five references) | Matches | Kaplan–Meier median | 95% interval | T14 label |
 | --- | --- | ---: | --- | --- |
 | Confirmed (primary) | 1 | 5.6 months (170 d) | 5.6 – not reached | inconclusive |
-| Nominal | 3 | 2.1 months (63 d) | 1.4 – 3.8 months | refuted (faster than four months) |
+| Nominal | 3 | 2.1 months (63 d) | 1.3 – 3.7 months (41–114 d) | refuted (faster than four months) |
 
 **What this shows.** This is the first coding set in the project with enough references for a T14 label, and it is contamination-flagged.
 - **Confirmed rule:** open models caught Claude Sonnet 4.5 after 5.6 months. By June 2026 they had not caught any Claude Opus release from 4.5 on. The best open model then, MiniMax-M3 (76.4%, 2026-06-01), trailed Claude Opus 4.8 by 7.4 points.
@@ -73,7 +73,7 @@ Costs are as recorded at each run's provider prices. The index lists the list pr
 
 Two patterns stand out:
 - **At unchanged list prices, Claude Opus's cost per resolved instance fell from $2.34 to $0.89** between Opus 4.5 and Opus 4.8, while the resolved share rose 7.2 points. The fall was not steady: Opus 4.7 cost $1.56. This is efficiency per successful task, not per token. The harness also changed (v1.8.3 to v1.24.0), so it cannot all be credited to the model.
-- **Open models near the same quality cost about a tenth to a twentieth as much per resolved instance** at their list prices. That is the price gap the commercial clock and the rebound question depend on. These are list prices on the index's chosen providers, not like-for-like serving costs (T7, T8).
+- **Open models near the same quality range widely in cost per resolved instance.** Against Claude Opus 4.8's $0.89, Kimi-K2.6 costs the same, MiniMax-M3 about a quarter ($0.20), and DeepSeek-V4-Pro about a sixteenth ($0.05). That spread is what the commercial clock and the rebound question depend on. These are list prices on the index's chosen providers, not like-for-like serving costs (T7, T8).
 
 <a id="oh-issues"></a>
 ## 4. Issues raised for the author

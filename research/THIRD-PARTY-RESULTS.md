@@ -67,7 +67,7 @@ Labels: **[F]** fetched and inspected at the commit shown; **[I]** indexed searc
 Each step is its own tranche: pinned revision, checksums, source record, an evaluator under rubric `0.4.1` rules (one protocol, one scorer, paired by task where possible), tests and a reviewed PR.
 
 1. **Terminal-Bench 2.0 per-trial results — done 2026-11-29** ([tranche](PHASE1-AGENT-TERMINAL-BENCH.md), SRC-039, CL-063, CL-064). This is already the rubric's secondary agent set, now evaluable through the mirror. It adds reliability from five trials. The error policy is decided before scoring.
-2. **OpenHands Index.** A second coding protocol with 2026 releases, paired by instance. The SWE-bench Verified results stay contamination-flagged. SWT-bench and GAIA are not in rubric `0.4.1`; adding them needs amendment `0.4.2`.
+2. **OpenHands Index — done 2026-11-29** ([tranche](PHASE1-CODING-OPENHANDS.md), SRC-040, CL-065, CL-066). A second coding protocol with 2026 releases, paired by instance. The SWE-bench Verified results stay contamination-flagged. SWT-bench and GAIA are not in rubric `0.4.1`; adding them needs amendment `0.4.2`.
 3. **SWE-rebench leaderboard**, through Actions after a terms check. It brings fresh-task coding results with cost per problem. It is unpaired, and needs amendment `0.4.2`.
 4. **Vals finance aggregates**, after a terms check, as a labelled extraction proxy; never on the extraction clock itself.
 5. **LiveBench judgments**, if terms allow; to be decided after steps 1–3.

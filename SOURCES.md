@@ -543,6 +543,21 @@ These records support the [rubric selections](research/WORKLOAD-RUBRICS.md#selec
 - **Use:** Secondary agent set ([note](research/PHASE1-AGENT-TERMINAL-BENCH.md)), plus the first measured cost-per-success figures (W2).
 - **Feeds:** CL-058, CL-063.
 
+<a id="src-040"></a>
+## SRC-040 — OpenHands Index SWE-bench results, per-instance (pinned extract)
+
+- **Source:** `OpenHands/openhands-index-results` at commit `3015ac612e7196f428e6e8a3948965d32d9a3331` (2026-06-30). The README says MIT; there is no licence file.
+- **Local copy:** [data/raw/openhands-index](data/raw/openhands-index/SOURCE.md): 34 models' metadata, with list prices, and 17,000 per-instance resolved and cost rows on SWE-bench Verified.
+- **Access:** GitHub tarball, 2026-11-29.
+- **Observed:**
+  - One agent (OpenHands), with versions from v1.8.3 to v1.28.0.
+  - Every per-instance file reproduces its published score.
+  - Models run from 2025 to June 2026: Claude Sonnet 4.5 to Claude Opus 4.8 and Fable 5, GPT-5.2 to GPT-5.5, and the open models GLM-5.1, Kimi-K2.6, MiniMax-M3 and DeepSeek-V4-Pro.
+  - Three models have many zero-cost instances.
+- **Limit:** SWE-bench Verified is contaminated (CL-052). Release dates are the index maintainers'. Costs are at each run's provider prices.
+- **Use:** Contamination-flagged coding history in a second harness, and cost per resolved instance ([note](research/PHASE1-CODING-OPENHANDS.md)).
+- **Feeds:** CL-058, CL-065, CL-066.
+
 ## Remaining source streams
 
 Provider/counterparty filings and contracts; official model/system cards, release notes and price histories; task-evaluation results; inference-runtime/hardware measurements; regional grid/utility planning, interconnection, emissions, water, permitting, and community submissions remain acquisition tasks, **not completed research**. The first pass above is an evidence-discovery seed.

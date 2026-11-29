@@ -236,10 +236,11 @@ function lagBar(row) {
 function pairRows(rows, scoreKey) {
   return rows.map((row) => {
     const confirmed = row.confirmed_lag_days !== '';
-    const lag = confirmed ? `${row.confirmed_lag_days}` : `${row.censored_days}+`;
-    const match = confirmed ? `${escape(row.confirmed_model)} <span class="caption">(${escape(row.confirmed_released)}; ${Number(row.confirmed_diff) >= 0 ? '+' : ''}${(100 * Number(row.confirmed_diff)).toFixed(1)} pts, bound ${(100 * Number(row.confirmed_lower_bound)).toFixed(1)})</span>` : `<span class="status-label">${escape(row.status.replace(/^not/, 'Not'))}</span>`;
-    const nominal = row.nominal_model ? `${escape(row.nominal_model)} <span class="caption">(${row.nominal_lag_days} d)</span>` : '—';
     const reportOnly = row.status?.startsWith('report only');
+    const outcome = reportOnly ? row.status.slice(row.status.indexOf(':') + 1).trim() : row.status;
+    const lag = confirmed ? `${row.confirmed_lag_days}` : `${row.censored_days}+`;
+    const match = confirmed ? `${escape(row.confirmed_model)} <span class="caption">(${escape(row.confirmed_released)}; ${Number(row.confirmed_diff) >= 0 ? '+' : ''}${(100 * Number(row.confirmed_diff)).toFixed(1)} pts, bound ${(100 * Number(row.confirmed_lower_bound)).toFixed(1)})</span>` : `<span class="status-label">${escape(outcome.replace(/^not/, 'Not'))}</span>`;
+    const nominal = row.nominal_model ? `${escape(row.nominal_model)} <span class="caption">(${row.nominal_lag_days} d)</span>` : '—';
     const state = reportOnly ? 'report-only' : confirmed ? 'matched' : 'censored';
     const note = reportOnly ? ` <span class="status-label">${escape(row.status.split(':')[0].replace(/^report/, 'Report'))}</span>` : '';
     return `<tr data-status="${state}"><th scope="row">${escape(row.reference)} <span class="caption">${escape(row.reference_released)} · ${(100 * Number(row[scoreKey])).toFixed(1)}%</span>${note}</th><td class="bar-col">${lagBar(row)}</td><td class="num">${lag}</td><td>${match}</td><td>${nominal}</td></tr>`;
@@ -281,6 +282,8 @@ export function equivalencyBody(reviewStrip) {
   const board = parseCSV(derived('coding-pro-board-pairs.csv')).rows.filter((row) => row.group === V2_GROUP)
     .map((row) => ({ ...row, reference_resolved: Number(row.reference_score_pct) / 100 }));
   const v1Board = boardSummary.groups['v1/public/swe-agent'];
+  const openhands = parseCSV(derived('coding-openhands-pairs.csv')).rows;
+  const openhandsSummary = JSON.parse(derived('coding-openhands-summary.json'));
   const tb2 = parseCSV(derived('agent-tb2-pairs.csv')).rows.map((row) => ({ ...row, nominal_released: '' }));
   const tb2Summary = JSON.parse(derived('agent-tb2-summary.json'));
   const tb2Models = parseCSV(derived('agent-tb2-models.csv')).rows;
@@ -296,7 +299,7 @@ export function equivalencyBody(reviewStrip) {
     <section class="section" id="release-pairs" aria-labelledby="pairs-title">
       <div class="section-heading"><div><p class="eyebrow">F03 / Release-pair clocks</p><h2 id="pairs-title">Each frontier release, and the wait for an open match.</h2></div><p>A match means the open model's success rate is statistically no worse than the reference's within a margin that shrinks with task count (rubric T1–T2). Open models are dated by when their weights became downloadable, and count only when the evaluated system is the released checkpoint.</p></div>
       <div class="cards">
-        <article class="card"><span class="step">Benchmark clock</span><span class="status-label">Evaluated on published rows</span><h3>Five task sets, labelled separately.</h3><p>SWE-Bench Pro is the primary coding set and SWE-bench Verified contamination-flagged coding history; τ²-bench is the primary agent set, with its banking domain and Terminal-Bench 2.0 as secondary sets. Sets are never pooled.</p></article>
+        <article class="card"><span class="step">Benchmark clock</span><span class="status-label">Evaluated on published rows</span><h3>Five task sets, labelled separately.</h3><p>SWE-Bench Pro is the primary coding set and SWE-bench Verified (in two harnesses) contamination-flagged coding history; τ²-bench is the primary agent set, with its banking domain and Terminal-Bench 2.0 as secondary sets. Sets are never pooled.</p></article>
         <article class="card"><span class="step">Workload clock</span><span class="status-label">Not evaluated</span><h3>Needs matched workload results.</h3><p>Own runs are paused by the author's direction of 2026-11-29: published third-party results are surveyed first. No third-party source covers the extraction workload. ${docLink('research/THIRD-PARTY-RESULTS.md', 'Survey ↗')}</p></article>
         <article class="card"><span class="step">Commercial clock</span><span class="status-label">Not evaluated · availability met for ${availability.met_at_cutoff} of ${availability.models}</span><h3>Waits for the workload match.</h3><p>The clock is the later of a workload match and market availability (rubric T8). By ${escape(availability.last_snapshot)}, ${availability.met_at_cutoff} of the ${availability.models} open candidates had a commercial licence, at least two independent hosts with public per-token prices, ${availability.context_min / 1000}K context and a US host (registry proxy; dates are upper bounds). ${claim('CL-059')}</p></article>
       </div>
@@ -324,6 +327,10 @@ export function equivalencyBody(reviewStrip) {
     caption: 'Resolved rate on 500 tasks in one minimal harness (mini-SWE-agent), kept as one protocol across harness versions; margin 3 points; paired by task where per-task files are trustworthy.',
     rows: coding, summary: codingSummary.confirmed, end: codingSummary.follow_up_end,
     flags: `History only (T12): never the sole basis for dating a catch-up. ${claim('CL-055')}` })}
+      ${pairTable({ rubric: agentSummary.rubric, id: 'openhands-pairs', title: 'SWE-bench Verified, OpenHands agent (contamination-flagged history, second harness)', scoreKey: 'reference_resolved',
+    caption: 'Resolved rate on 500 tasks run with the OpenHands agent (versions v1.8.3 to v1.28.0, kept as one protocol); paired by task; margin 3 points. Claude Fable 5 is report-only as saturated.',
+    rows: openhands, summary: openhandsSummary.confirmed, end: openhandsSummary.follow_up_end,
+    flags: `History only (T12). Under the point-estimate rule, ${openhandsSummary.nominal.events} of ${openhandsSummary.nominal.references} references were matched (median ${months(openhandsSummary.nominal.median_months)} months, “${escape(openhandsSummary.nominal.t14_label)}”). ${claim('CL-065')}` })}
       <h3 class="table-title" id="coverage">What the benchmark clock cannot see yet</h3>
       <div class="cards">
         <article class="card"><span class="step">SWE-Bench Pro · 2026</span><span class="status-label">Aggregates only</span><p>The maintainers' public bucket stops at October 2025. 2026 results exist only as Scale's published aggregates, shown above for the one harness that ran both open and Anthropic or OpenAI models. The flagships ran in their vendors' own harnesses, so they have no same-harness open comparison.</p></article>
@@ -334,7 +341,7 @@ export function equivalencyBody(reviewStrip) {
         <div class="gate-note"><h3>What a match here does not mean</h3><p>It is not workload or commercial catch-up. Scores are published single submissions; release dates are submitter-reported; open-weight status comes from indexed model cards. Infrastructure errors count as failures in the τ²-bench rows.</p></div>
         <div class="gate-note"><h3>Rules applied (rubric ${escape(agentSummary.rubric)})</h3><p>A T14 label needs at least five references; an interval limit that is not reached makes the label inconclusive; follow-up ends at the earlier of the study cutoff and the source's last evaluation, with the study-cutoff reading reported beside it. Since 0.4.2, a reference scoring 90% or more, or one that a different model from its own vendor leads by more than the margin in another harness, is report-only, and sets whose publisher reports training-time exposure are flagged like contamination. No primary set can decide the four-to-six-month hypothesis yet. ${docLink('research/WORKLOAD-RUBRICS.md#selections', 'Rubric ↗')}</p></div>
       </div>
-      <p class="caption">Static fallback: ${docLink('research/PHASE1-CODING-PRO.md', 'Primary coding tranche ↗')} · ${docLink('research/PHASE1-AGENT-HISTORY.md', 'Agent tranche ↗')} · ${docLink('research/PHASE1-CODING-HISTORY.md', 'Coding history ↗')} · <a href="../data/derived/agent-history-pairs.csv">Agent pairs (CSV)</a> · <a href="../data/derived/coding-history-pairs.csv">Coding pairs (CSV)</a> · <a href="../data/derived/coding-pro-pairs.csv">SWE-Bench Pro pairs (CSV)</a> · <a href="../data/derived/coding-pro-board-pairs.csv">SWE-Bench Pro aggregate pairs (CSV)</a> · <a href="../data/derived/agent-tb2-pairs.csv">Terminal-Bench pairs (CSV)</a> · ${docLink('research/PHASE1-AGENT-TERMINAL-BENCH.md', 'Terminal-Bench tranche ↗')} · ${siteLink('paper.html#p04', 'Return to P04 →')}</p>
+      <p class="caption">Static fallback: ${docLink('research/PHASE1-CODING-PRO.md', 'Primary coding tranche ↗')} · ${docLink('research/PHASE1-AGENT-HISTORY.md', 'Agent tranche ↗')} · ${docLink('research/PHASE1-CODING-HISTORY.md', 'Coding history ↗')} · <a href="../data/derived/agent-history-pairs.csv">Agent pairs (CSV)</a> · <a href="../data/derived/coding-history-pairs.csv">Coding pairs (CSV)</a> · <a href="../data/derived/coding-pro-pairs.csv">SWE-Bench Pro pairs (CSV)</a> · <a href="../data/derived/coding-pro-board-pairs.csv">SWE-Bench Pro aggregate pairs (CSV)</a> · <a href="../data/derived/agent-tb2-pairs.csv">Terminal-Bench pairs (CSV)</a> · <a href="../data/derived/coding-openhands-pairs.csv">OpenHands pairs (CSV)</a> · ${docLink('research/PHASE1-AGENT-TERMINAL-BENCH.md', 'Terminal-Bench tranche ↗')} · ${siteLink('paper.html#p04', 'Return to P04 →')}</p>
     </section>
   </main>`;
 }
