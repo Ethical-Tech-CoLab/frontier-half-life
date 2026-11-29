@@ -1,0 +1,22 @@
+# Terminal-Bench 2.0 per-trial results — pinned extract (SRC-039)
+
+- **Source:** the Hugging Face dataset `harborframework/terminal-bench-2-leaderboard`, revision `572b2614be2c0cb2527e14f5b1e4026f1072e6c1` (last modified 2026-05-15).
+  - **Licence:** Apache-2.0, per the dataset card. Leaderboard submissions closed on 2026-05-14.
+  - **Submission rules:** each submission needs a `metadata.yaml`, at least five trials per task, and no timeout or resource overrides.
+- **Retrieved:** 2026-11-29.
+  - **Files:** every `result.json` came from the GitHub mirror `prime-radiant-inc/terminal-bench-analysis` at commit `a15c7a4f32e2af96641179661cb0b27df7551aa9`, whose `last_fetch_sha.txt` names that revision. The mirror carries no licence of its own; it copies the Apache-2.0 dataset and redacts secret-shaped strings.
+  - **Integrity check:** 72 sampled `result.json` files were fetched from Hugging Face itself (every 50th trial of each Terminus 2 submission). All are byte-identical to the mirror's. Workflow `capture-web` run [46225052248](https://github.com/Ethical-Tech-CoLab/frontier-half-life/actions/runs/46225052248).
+  - **Metadata:** each submission's `metadata.yaml` was fetched from Hugging Face (run [46224860231](https://github.com/Ethical-Tech-CoLab/frontier-half-life/actions/runs/46224860231)). Two submissions have none.
+- **Extraction:** `tools/extract-terminal-bench.mjs`.
+  - `trials.csv` has one row per trial for the eight Terminus 2 submissions, 3,560 trials: 89 tasks × 5 trials each. Fields: reward, exception type, agent and version, model name, whitelisted settings, tokens, cost where recorded, start time, and the SHA-256 of the source file.
+  - Endpoints, keys and local paths are never copied. A private endpoint or a local checkpoint path is recorded only as a true/false flag.
+  - `submissions.csv` has one row per submission for all 75 submissions, in every harness. Fields: harness, declared models, trials, mean reward (missing rewards counted as 0), exceptions, and first and last run dates. It is used for the T9 check.
+  - `MANIFEST.csv` holds SHA-256 checksums of both files.
+- **Observed:**
+  - **Timeouts are common.** `AgentTimeoutError` ends 81–184 of each model's 445 trials. In 2–16 of those trials per model the verifier still passed.
+  - **Infrastructure errors carry no reward:** sandbox errors (`DaytonaError`), test or verifier setup errors, and missing reward files. There are 0–18 per model.
+  - **Settings vary by submitter.** Reasoning effort is xhigh for GPT-5.3-Codex and high for Claude Opus 4.6, GLM-4.7 and MiniMax-M2.5. GLM-5 ran at temperature 0.7.
+  - **GLM-4.7, Kimi K2.5 and MiniMax-M2.5 ran through a custom endpoint** (model names ending `:cloud`).
+  - **GLM-5 ran on a private endpoint from a local checkpoint path** (`…/700b-sft-dsa-260127/iter_0020000_HF_FP8`), with no tokens recorded. Whether that was the released checkpoint is not established (rubric T10).
+  - **Only two submissions record cost:** Claude Opus 4.6 ($293.61 over 445 trials) and DeepSeek-V3.2 ($13.67).
+- **Use:** secondary agent set, Terminus 2 rows only (rubric §0.2). See the [note](../../../research/PHASE1-AGENT-TERMINAL-BENCH.md), `tools/evaluate-agent-terminal-bench.mjs`, and CL-063.

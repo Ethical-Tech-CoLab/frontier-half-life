@@ -103,12 +103,13 @@ export function groups(rows) {
   return [...out.values()];
 }
 
-// T9 (rubric 0.4.2): a reference is non-flagship when the same board and tab show a higher-scoring model
-// from the same vendor, released on or before it, run in another harness. Returns that model, or null.
-export function strongerElsewhere(f, setRows) {
+// T9 (rubric 0.4.2): a reference is non-flagship when the same board and tab show a different model from the
+// same vendor, released on or before it, run in another harness and ahead by more than δ (the margin keeps
+// harness effects and noise from triggering the rule). Returns that model, or null.
+export function strongerElsewhere(f, setRows, delta = margin(TASKS[`${f.board}/${f.tab}`])) {
   const vendor = f.company;
   const better = setRows.filter((row) => row.harness !== f.harness && row.company === vendor && !REGISTER[row.model_label]?.open
-    && REGISTER[row.model_label]?.released && REGISTER[row.model_label].released <= f.released && row.score > f.score)
+    && row.model_label !== f.key && REGISTER[row.model_label]?.released && REGISTER[row.model_label].released <= f.released && row.score > f.score + delta)
     .sort((a, b) => b.score - a.score)[0];
   return better ? `${REGISTER[better.model_label].display} (${better.harness}, ${round(better.score * 100, 2)}%)` : null;
 }

@@ -74,14 +74,14 @@ test('claim ledger is well formed, references resolve, and nothing is verified w
 });
 
 test('research Markdown links added for W1 resolve to files and explicit anchors', async () => {
-  for (const path of ['research/W1-FILING-RECONSTRUCTION.md', 'research/W4-DEMAND-IDENTIFICATION.md', 'research/PHASE1-CODING-HISTORY.md', 'research/PHASE1-CODING-PRO.md', 'research/PHASE1-AGENT-HISTORY.md', 'research/PHASE2-RUN-PLAN.md', 'research/PHASE1-COMMERCIAL-AVAILABILITY.md', 'research/THIRD-PARTY-RESULTS.md', 'research/DATA-REQUESTS.md', 'research/WORKLOAD-RUBRICS.md', 'paper/PAPER-DRAFT.md']) {
+  for (const path of ['research/W1-FILING-RECONSTRUCTION.md', 'research/W4-DEMAND-IDENTIFICATION.md', 'research/PHASE1-CODING-HISTORY.md', 'research/PHASE1-CODING-PRO.md', 'research/PHASE1-AGENT-HISTORY.md', 'research/PHASE1-AGENT-TERMINAL-BENCH.md', 'research/PHASE2-RUN-PLAN.md', 'research/PHASE1-COMMERCIAL-AVAILABILITY.md', 'research/THIRD-PARTY-RESULTS.md', 'research/DATA-REQUESTS.md', 'research/WORKLOAD-RUBRICS.md', 'paper/PAPER-DRAFT.md']) {
     const text = await read(path);
     const base = resolve(root, path, '..');
     for (const [, target] of text.matchAll(/\]\(((?:\.\.\/|[\w-]+\/|[\w-]+\.)[^)\s]*)\)/g)) {
       if (target.startsWith('http')) continue;
       const [file, fragment] = target.split('#');
       const contents = await readFile(resolve(base, file), 'utf8');
-      if (fragment && /W1-FILING|W4-DEMAND|PHASE1-CODING|PHASE1-CODING-PRO|PHASE1-AGENT|PHASE2-RUN-PLAN|PHASE1-COMMERCIAL-AVAILABILITY|THIRD-PARTY-RESULTS|DATA-REQUESTS|WORKLOAD-RUBRICS|PAPER-DRAFT|SOURCES|LITERATURE-TRANCHE|INDEPENDENT-EVIDENCE/.test(file)) {
+      if (fragment && /W1-FILING|W4-DEMAND|PHASE1-CODING|PHASE1-CODING-PRO|PHASE1-AGENT|PHASE1-AGENT-TERMINAL-BENCH|PHASE2-RUN-PLAN|PHASE1-COMMERCIAL-AVAILABILITY|THIRD-PARTY-RESULTS|DATA-REQUESTS|WORKLOAD-RUBRICS|PAPER-DRAFT|SOURCES|LITERATURE-TRANCHE|INDEPENDENT-EVIDENCE/.test(file)) {
         assert.ok(contents.includes(`<a id="${fragment}"></a>`), `${path}: ${target}`);
       }
     }
